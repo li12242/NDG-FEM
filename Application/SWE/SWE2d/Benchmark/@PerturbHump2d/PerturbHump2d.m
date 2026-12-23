@@ -1,4 +1,4 @@
-classdef PerturbHump2d < SWEWDPreBlanaced2d
+classdef PerturbHump2d < SWEWDPreBalanced2d
     
     properties( Constant )
         gra = 9.81
@@ -8,7 +8,7 @@ classdef PerturbHump2d < SWEWDPreBlanaced2d
     methods
         function obj = PerturbHump2d(N, M, cellType)
             [ mesh ] = makeUniformMesh(N, M, cellType);
-            obj = obj@SWEWDPreBlanaced2d();
+            obj = obj@SWEWDPreBalanced2d();
             obj.initPhysFromOptions( mesh );
             obj.fext = obj.setInitialField( );
         end

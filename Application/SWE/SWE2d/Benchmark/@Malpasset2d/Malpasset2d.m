@@ -1,4 +1,4 @@
-classdef Malpasset2d < SWEPreBlanaced2d
+classdef Malpasset2d < SWEPreBalanced2d
     
     properties( Constant )
         hmin = 1e-1
@@ -41,7 +41,7 @@ classdef Malpasset2d < SWEPreBlanaced2d
     
     methods
         function obj = Malpasset2d( N )
-            obj = obj@SWEPreBlanaced2d();
+            obj = obj@SWEPreBalanced2d();
             mesh = readTriMeshFile( N, obj.trianglefile );
             %mesh = makeGmshFileUMeshUnion2d( N, obj.gmshfile );
             obj.initPhysFromOptions( mesh );

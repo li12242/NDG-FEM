@@ -1,4 +1,4 @@
-classdef SDBAbstractTest < SWEPreBlanaced2d
+classdef SDBAbstractTest < SWEPreBalanced2d
     
     methods
         function obj = SDBAbstractTest

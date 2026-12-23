@@ -1,4 +1,4 @@
-function CoutourFlux( obj )
+function ContourFlux( obj )
 Ng = 50; tol = 0;
 xg = linspace( 0+tol, 1-tol, Ng );
 yg = linspace( 0+tol, 1-tol, Ng );

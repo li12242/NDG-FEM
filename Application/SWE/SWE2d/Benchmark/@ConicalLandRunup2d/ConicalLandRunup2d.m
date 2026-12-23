@@ -1,5 +1,5 @@
 
-classdef ConicalLandRunup2d < SWEWDPreBlanaced2d
+classdef ConicalLandRunup2d < SWEWDPreBalanced2d
     
     properties(Constant)
         %> wet/dry depth threshold
@@ -20,7 +20,7 @@ classdef ConicalLandRunup2d < SWEWDPreBlanaced2d
         function obj = ConicalLandRunup2d(N, M, cellType)
             [ mesh ] = makeUniformMesh(N, M, cellType);
             %[ mesh ] = readGmshFile( N );
-            obj = obj@SWEWDPreBlanaced2d();
+            obj = obj@SWEWDPreBalanced2d();
             obj.initPhysFromOptions( mesh );
         end
         

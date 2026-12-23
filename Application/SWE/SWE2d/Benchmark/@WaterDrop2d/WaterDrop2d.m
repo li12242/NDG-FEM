@@ -1,4 +1,4 @@
-classdef WaterDrop2d < SWEPreBlanaced2d
+classdef WaterDrop2d < SWEPreBalanced2d
     %WATERDROP2D Summary of this class goes here
     %   Detailed explanation goes here
     
@@ -10,7 +10,7 @@ classdef WaterDrop2d < SWEPreBlanaced2d
     methods
         function obj = WaterDrop2d(N, M, cellType)
             [ mesh ] = makeUniformMesh(N, M, cellType);
-            obj = obj@SWEPreBlanaced2d();
+            obj = obj@SWEPreBalanced2d();
             obj.initPhysFromOptions( mesh );
         end
     end

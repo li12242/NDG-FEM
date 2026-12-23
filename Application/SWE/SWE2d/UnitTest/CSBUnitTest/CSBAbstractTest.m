@@ -1,4 +1,4 @@
-classdef CSBAbstractTest < SWEPreBlanaced2d
+classdef CSBAbstractTest < SWEPreBalanced2d
     
     methods
         function checkVolumeTerm( obj, m, k )

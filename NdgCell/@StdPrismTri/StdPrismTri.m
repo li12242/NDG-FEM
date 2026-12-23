@@ -74,7 +74,7 @@ classdef StdPrismTri < handle
         function obj = StdPrismTri(Nh, Nz)
             obj.N = Nh;
             obj.Nz = Nz;
-            EvaluaetNodeCoor( obj, Nh, Nz );
+            EvaluateNodeCoor( obj, Nh, Nz );
             
             [ obj.Nq, obj.rq, obj.sq, obj.tq, obj.wq ] ...
                 = obj.quad_coor_func( Nh, Nz );

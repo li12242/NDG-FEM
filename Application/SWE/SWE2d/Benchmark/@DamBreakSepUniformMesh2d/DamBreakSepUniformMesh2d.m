@@ -1,4 +1,4 @@
-classdef DamBreakSepUniformMesh2d < SWEPreBlanaced2d
+classdef DamBreakSepUniformMesh2d < SWEPreBalanced2d
     %DAMBREAKSEPUNIFORMMESH2D Summary of this class goes here
     %   Detailed explanation goes here
     
@@ -19,7 +19,7 @@ classdef DamBreakSepUniformMesh2d < SWEPreBlanaced2d
     methods
         function obj = DamBreakSepUniformMesh2d(N, M, cellType)
             [ mesh ] = makeUniformMesh(N, M, cellType);
-            obj = obj@SWEPreBlanaced2d();
+            obj = obj@SWEPreBalanced2d();
             obj.initPhysFromOptions( mesh );
         end
         

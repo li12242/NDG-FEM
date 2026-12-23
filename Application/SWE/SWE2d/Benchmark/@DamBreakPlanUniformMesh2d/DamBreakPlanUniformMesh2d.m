@@ -13,7 +13,7 @@
 %> This class is part of the NDGOM software. 
 %> @author li12242, Tianjin University, li12242@tju.edu.cn
 % ======================================================================
-classdef DamBreakPlanUmiformMesh2d < SWEPreBlanaced2d
+classdef DamBreakPlanUniformMesh2d < SWEPreBalanced2d
     
     properties(Constant)
         %> wet/dry depth threshold
@@ -27,9 +27,9 @@ classdef DamBreakPlanUmiformMesh2d < SWEPreBlanaced2d
     end
     
     methods
-        function obj = DamBreakPlanUmiformMesh2d(N, M, cellType)
+        function obj = DamBreakPlanUniformMesh2d(N, M, cellType)
             [ mesh ] = makeUniformMesh(N, M, cellType);
-            obj = obj@SWEPreBlanaced2d();
+            obj = obj@SWEPreBalanced2d();
             obj.initPhysFromOptions( mesh );
         end        
     end

@@ -1,4 +1,4 @@
-classdef TsunamiRunup2d < SWEPreBlanaced2d
+classdef TsunamiRunup2d < SWEPreBalanced2d
 
     properties(Constant)
         gra = 9.81

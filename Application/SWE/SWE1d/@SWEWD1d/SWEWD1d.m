@@ -1,4 +1,4 @@
-classdef SWEWD1d < SWEPreBlanaced1d
+classdef SWEWD1d < SWEPreBalanced1d
     
     methods
         function [ E ] = matEvaluateFlux( obj, mesh, fphys )
