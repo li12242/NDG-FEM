@@ -55,7 +55,7 @@ classdef AdvAbstractConstFlow1d < NdgPhysMat
     end
     
     methods( Abstract, Access = protected )
-        [ fext ] = getExtFunc( mesh, time );
+        [ fext ] = getExtFunc( obj, mesh, time );
     end
     
 end
