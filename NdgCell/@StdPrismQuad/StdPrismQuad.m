@@ -70,9 +70,18 @@ classdef StdPrismQuad < handle
     
     methods
         % construction function of triangular prism reference element
-        function obj = StdPrismQuad(Nh, Nz)
-            obj.N = Nh; 
-            obj.Nz = Nz;
+        function obj = StdPrismQuad(Nh, Nz) %#ok<INUSD>
+            % The quad prism reference cell is not implemented yet, so the
+            % constructor fails loudly instead of returning an empty shell
+            % object whose fields are silently left blank. The commented
+            % block below sketches the intended assembly sequence.
+            msgID = 'StdPrismQuad:notImplemented';
+            msgtext = ['The quad prism cell is not implemented yet. ', ...
+                'Use enumStdCell.PrismTri for 3-D simulations.'];
+            ME = MException(msgID, msgtext);
+            throwAsCaller(ME);
+%             obj.N = Nh;
+%             obj.Nz = Nz;
 %             [ obj.Np, obj.Nph, obj.Npz, obj.r, obj.s, obj.t ] ...
 %                 = obj.node_coor_func( Nh, Nz );
 %             
