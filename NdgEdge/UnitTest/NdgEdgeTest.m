@@ -1,82 +1,102 @@
+%> ======================================================================
+%> @brief Unit test for the 2d edge assembly on a mixed triangle/quad
+%> mesh union read from a Gmsh file.
+%>
+%> The test verifies that
+%>   - the two faces connected by each inner edge share the same
+%>     vertices (edge connectivity),
+%>   - the paired interpolation nodes on both sides of each inner and
+%>     boundary edge coincide geometrically (node pairing / flip logic
+%>     of assembleNodeProject).
+% ======================================================================
+%> This function is part of the NDG-FEM software.
+%> @author li12242, Tianjin University, li12242@tju.edu.cn
+% ======================================================================
 classdef NdgEdgeTest < matlab.unittest.TestCase
 
     properties(MethodSetupParameter)
-        %> test edge types
-        type = { ...
-            %'NdgEdge1d', ...
-            'NdgEdge2d', ...
-            }
         %> test cell orders
-        order = {3,4,5}
+        order = {3, 4, 5}
     end
-    
+
     properties(Constant)
         %> tolerance
         tol = 1e-9;
-        %> mixed file name
-        mixfile2d = 'mesh2d/MixMesh.msh';
     end
-    
+
     properties
         meshUnion
     end
-    
+
     methods(TestMethodSetup)
-        %> get the StdCell object
-        function set_test_edge(test, type, order)
-            switch type
-                case 'NdgEdge1d'
-                case 'NdgEdge2d'
-                    test.meshUnion = makeGmshFileUMeshUnion2d( order, test.mixfile2d );
-            end% switch
+        %> build the mixed mesh union for the current order
+        function set_test_edge(test, order)
+            testDir = fileparts(mfilename('fullpath'));
+            mixfile = fullfile(testDir, 'mesh2d', 'MixMesh.msh');
+            test.meshUnion = makeGmshFileUMeshUnion2d(order, mixfile);
         end% func
     end
-    
+
     methods(Test, ParameterCombination = 'sequential')
-        function testEdgeConnect( test )
+        %> the two faces connected by each inner edge must share the
+        %> same vertices
+        function testEdgeConnect(test)
             mesh = test.meshUnion;
             for n1 = 1:numel(mesh)
-                Nedge = numel(mesh(n1).edgeUnion);
-                for e = 1:Nedge
-                    edge = mesh(n1).edgeUnion(e);
-                    n2 = edge.FToM;
-                    for m = 1:edge.M
-                        k1 = edge.FToE(1, m);
-                        k2 = edge.FToE(2, m);
-                        f1 = edge.FToF(1, m);
-                        f2 = edge.FToF(2, m);
-                        loc_v1 = mesh(n1).cell.FToV(:, f1);
-                        loc_v2 = mesh(n2).cell.FToV(:, f2);
-                        v1 = sort( mesh(n1).EToV(loc_v1, k1) );
-                        v2 = sort( mesh(n2).EToV(loc_v2, k2) );
-                        test.verifyEqual(v1, v2, 'AbsTol', test.tol);
-                    end
+                edge = mesh(n1).InnerEdge;
+                for e = 1:edge.Ne
+                    k1 = edge.FToE(1, e);
+                    k2 = edge.FToE(2, e);
+                    f1 = edge.FToF(1, e);
+                    f2 = edge.FToF(2, e);
+                    loc_v1 = mesh(n1).cell.FToV(:, f1);
+                    loc_v2 = mesh(n1).cell.FToV(:, f2);
+                    v1 = sort(mesh(n1).EToV(loc_v1, k1));
+                    v2 = sort(mesh(n1).EToV(loc_v2, k2));
+                    test.verifyEqual(v1, v2, 'AbsTol', test.tol);
                 end
             end
         end
-        
-        function testInterpolationMatrix( test )
+
+        %> the paired interpolation nodes on both sides of each inner
+        %> edge must coincide geometrically
+        function testInnerFaceNodeMatching(test)
             mesh = test.meshUnion;
             for n1 = 1:numel(mesh)
-                Nedge = numel( mesh(n1).edgeUnion );
-                for e = 1:Nedge
-                    edge = mesh(n1).edgeUnion(e);
-                    n2 = edge.FToM;
-                    IntMat = edge.IntM;
-                    for m = 1:edge.M
-                        k1 = edge.FToE(1, m);
-                        k2 = edge.FToE(2, m);
-                        p1 = edge.FToN1(:, m);
-                        p2 = edge.FToN2(:, m);
-                        
-                        x1 = mesh(n1).x(p1,k1);
-                        x2 = mesh(n2).x(p2,k2);
-                        temp = IntMat*x2;
-                        test.verifyEqual( x1, temp, 'AbsTol', test.tol);
-                    end
+                edge = mesh(n1).InnerEdge;
+                for e = 1:edge.Ne
+                    k1 = edge.FToE(1, e);
+                    k2 = edge.FToE(2, e);
+                    p1 = edge.FToN1(:, e);
+                    p2 = edge.FToN2(:, e);
+                    test.verifyEqual(mesh(n1).x(p1, k1), ...
+                        mesh(n1).x(p2, k2), 'AbsTol', test.tol);
+                    test.verifyEqual(mesh(n1).y(p1, k1), ...
+                        mesh(n1).y(p2, k2), 'AbsTol', test.tol);
                 end
             end
-        end% func
+        end
+
+        %> the paired interpolation nodes on both sides of each
+        %> boundary (halo) edge must coincide geometrically, including
+        %> the cross-mesh faces of the mixed mesh union
+        function testBoundaryFaceNodeMatching(test)
+            mesh = test.meshUnion;
+            for n1 = 1:numel(mesh)
+                edge = mesh(n1).BoundaryEdge;
+                for e = 1:edge.Ne
+                    m1 = edge.FToM(1, e);
+                    m2 = edge.FToM(2, e);
+                    k1 = edge.FToE(1, e);
+                    k2 = edge.FToE(2, e);
+                    p1 = edge.FToN1(:, e);
+                    p2 = edge.FToN2(:, e);
+                    test.verifyEqual(mesh(m1).x(p1, k1), ...
+                        mesh(m2).x(p2, k2), 'AbsTol', test.tol);
+                    test.verifyEqual(mesh(m1).y(p1, k1), ...
+                        mesh(m2).y(p2, k2), 'AbsTol', test.tol);
+                end
+            end
+        end
     end
 end
-
