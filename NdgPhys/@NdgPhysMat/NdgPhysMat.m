@@ -91,7 +91,15 @@ classdef NdgPhysMat < NdgPhys
         %> The temporal discrete function will solve the function with the
         %> specific temporal discrete methods, which is defined in option
         %> by the name 'temporalDiscreteType'.
-        function matEvaluateTemporalDiscrete( obj )            
+        %
+        %> The output file is created lazily at the start of the
+        %> temporal integration, so that merely building the benchmark
+        %> (e.g. for inspecting the model) does not clobber a previous
+        %> output of the same case name.
+        function matEvaluateTemporalDiscrete( obj )
+            if isempty( obj.outputFile )
+                obj.outputFile = initOutput( obj, obj.meshUnion );
+            end
             switch obj.getOption('temporalDiscreteType')
                 case enumTemporalDiscrete.Euler
                     % call the Euler temporal discrete function

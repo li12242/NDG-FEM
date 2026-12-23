@@ -6,12 +6,12 @@ classdef NdgBJ2d < NdgBJAbstract
         end
         
         function fphys = matLimit( obj, fphys, fieldId )
-            [ fvmin, fvmax, cvar ] = obj.matEvaluateVertAverage( ...
+            [ ~, fvmin, fvmax, cvar ] = obj.matEvaluateVertAverage( ...
                 fphys, ...
                 fieldId ...
                 );
             
-            for m = obj.Nmesh
+            for m = 1:obj.Nmesh
                 fphys{m}(:,:,fieldId) = mxBJ2d(...
                     fphys{m}(:,:,fieldId), ...
                     obj.meshUnion(m).x, ...
@@ -29,7 +29,7 @@ classdef NdgBJ2d < NdgBJAbstract
             end
         end
         
-        function ws = assembleEdgeWeiths( obj )
+        function ws = assembleEdgeWeights( obj )
             ws = cell( obj.Nmesh );
             for m = 1:obj.Nmesh
                 mesh = obj.meshUnion(m);

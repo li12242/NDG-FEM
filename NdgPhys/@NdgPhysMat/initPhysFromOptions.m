@@ -20,9 +20,11 @@ function initPhysFromOptions( obj, mesh )
         end
     end
 
-    % Setup the output NetCDF file object
-    obj.outputFile = initOutput( obj, mesh );
-    
+    % The output file is created lazily at the start of the
+    % temporal integration (see matEvaluateTemporalDiscrete), so that
+    % merely building the benchmark does not clobber a previous
+    % output of the same case name.
+
     % initilize the solver methods
     [ obj.advectionSolver, obj.viscositySolver ] = initSolver( obj );
 
