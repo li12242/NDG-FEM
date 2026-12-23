@@ -10,7 +10,8 @@ classdef AdvRotationShockUniformMesh2d < AdvRotationUniformMesh2d
         function fphys = setInitialField( obj )
             fphys = cell( obj.Nmesh, 1 );
             for m = 1:obj.Nmesh
-                fphys{m} = getExtFunc(obj, obj.meshUnion(m), 0);
+                mesh = obj.meshUnion( m );
+                fphys{m} = getExtFunc(obj, mesh.x, mesh.y, 0);
             end
         end
         
@@ -30,37 +31,39 @@ classdef AdvRotationShockUniformMesh2d < AdvRotationUniformMesh2d
         end
         
         
-        function [ x, y, r ] = getRelativeDistanceToExactPosition( obj, mesh, theta, time )
+        function [ x, y, r ] = getRelativeDistanceToExactPosition( obj, xi, yi, theta, time )
+            %XI,YI the evaluation coordinates; X,Y the exact position of the shape
             theta = theta + obj.w*time;
             x = obj.x0 + obj.rd*cos(theta);
             y = obj.y0 + obj.rd*sin(theta);
-            r  = sqrt( (mesh.x-x).^2+(mesh.y-y).^2 )./obj.r0;
+            r  = sqrt( (xi-x).^2+(yi-y).^2 )./obj.r0;
         end
         
         %> the exact function
-        function f_ext = getExtFunc(obj, mesh, time)
-            f_ext = zeros( mesh.cell.Np, mesh.K, obj.Nfield );
+        function f_ext = getExtFunc(obj, x, y, time)
+            [ Np, K ] = size( x );
+            f_ext = zeros( Np, K, obj.Nfield );
             
-            temp = zeros( mesh.cell.Np, mesh.K );
+            temp = zeros( Np, K );
             % The slotted cylinder
             theta = pi/2;
-            [ x, y, r ]  = obj.getRelativeDistanceToExactPosition(mesh, theta, time);
-            ind = ( r<=1.0) & ( (abs(mesh.x - x)>= 0.025) | (mesh.y-y>=0.1) );
+            [ x, y, r ]  = obj.getRelativeDistanceToExactPosition(x, y, theta, time);
+            ind = ( r<=1.0) & ( (abs(x - x)>= 0.025) | (y-y>=0.1) );
             temp(ind) = 1;
             % The cone
             theta = -3*pi/4;
-            [ ~, ~, r ]  = obj.getRelativeDistanceToExactPosition(mesh, theta, time);
+            [ ~, ~, r ]  = obj.getRelativeDistanceToExactPosition(x, y, theta, time);
             ind = ( r<=1.0);
             temp(ind) = 1 - r(ind);
             % The hump
             theta = -pi/4;
-            [ ~, ~, r ]  = obj.getRelativeDistanceToExactPosition(mesh, theta, time);
+            [ ~, ~, r ]  = obj.getRelativeDistanceToExactPosition(x, y, theta, time);
             ind = ( r<=1.0);
             temp(ind) = (1 + cos( r(ind)*pi ))*0.25;
             
             f_ext(:,:,1) = temp;
-            f_ext(:,:,2) = obj.w.* (- mesh.y);
-            f_ext(:,:,3) = obj.w.*( mesh.x );
+            f_ext(:,:,2) = obj.w.* (- y);
+            f_ext(:,:,3) = obj.w.*( x );
         end% func
     end
     

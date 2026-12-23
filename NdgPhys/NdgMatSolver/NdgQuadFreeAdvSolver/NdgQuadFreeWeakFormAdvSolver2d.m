@@ -1,9 +1,9 @@
-classdef NdgQuadFreeWeakFormAdvSolver2d < NdgQuadFreeWeakFormSlver & ...
+classdef NdgQuadFreeWeakFormAdvSolver2d < NdgQuadFreeWeakFormSolver & ...
         NdgAbstractAdvSolver
     
     methods
         function obj = NdgQuadFreeWeakFormAdvSolver2d( phys )
-            obj = obj@NdgQuadFreeWeakFormSlver( phys );
+            obj = obj@NdgQuadFreeWeakFormSolver( phys );
             obj = obj@NdgAbstractAdvSolver( phys );
         end
         
