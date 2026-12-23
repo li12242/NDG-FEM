@@ -1,19 +1,25 @@
+function NdgClear
+% NdgClear Remove the NDG-FEM paths and delete all compiled mex files.
+%
+%   The removal is anchored to the repository root, so it can be invoked
+%   from any working directory.
+
+rootPath = fileparts( mfilename('fullpath') );
+
 fprintf('\n----------------------------------------------------------\n')
 fprintf('%s:: Clear environment path.\n', mfilename);
-rmpath( genpath( 'lib' ) );
-rmpath( genpath( 'NdgCell' ) );
-rmpath( genpath( 'NdgMesh') );
-rmpath( genpath( 'NdgEdge') );
-rmpath( genpath( 'NdgPhys') );
-rmpath( genpath( 'Utilities') );
-rmpath( genpath( 'NdgNetCDF') );
-rmpath( genpath( 'NdgLimiter') );
-rmpath( genpath( 'PostProcess') );
-rmpath( genpath( 'Advection') );
-rmpath( genpath( 'SWE') );
-fprintf('\n----------------------------------------------------------\n')
 
-fprintf('%s:: Clear mex files.\n', mfilename);
-NdgConfigure -clear
+modules = {'NdgCell', 'NdgMesh', 'NdgEdge', 'NdgPhys', 'NdgLimiter', ...
+    'Utilities', 'Application', 'lib'};
+for i = 1:numel(modules)
+    rmpath( genpath( fullfile(rootPath, modules{i}) ) );
+end
+rmpath( rootPath );
+
 fprintf('\n----------------------------------------------------------\n')
-fprintf('%s:: Finish all the setup process.\n\n', mfilename);
+fprintf('%s:: Clear mex files.\n', mfilename);
+NdgConfigure('-clear');
+
+fprintf('\n----------------------------------------------------------\n')
+fprintf('%s:: Finish all the clearing process.\n\n', mfilename);
+end
