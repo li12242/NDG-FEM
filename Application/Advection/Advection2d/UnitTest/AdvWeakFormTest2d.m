@@ -91,6 +91,39 @@ classdef AdvWeakFormTest2d < matlab.unittest.TestCase
                 'the interior trace must stay the eidP value' );
         end
 
+        function testConstFlowClampedSurfaceValueUsesExternalField(testCase)
+            %> the constant-flow solvers must mirror the variable-flow
+            %> ones: the Clamped faces take the exterior trace from the
+            %> external field, on both the mesh-based (weak-form) and
+            %> the edge-based (strong-form) paths.
+            adv = buildInTempFolder( @() ConstAdvSinUniformMesh2d( ...
+                2, 4, enumStdCell.Tri ) );
+            mesh = adv.meshUnion(1);
+            edge = mesh.BoundaryEdge;
+            fphys = adv.fphys{1};
+            fext = ones( edge.Nfp, edge.Ne );
+
+            %> mesh-based path
+            [~, fp] = adv.matEvaluateSurfaceValue( mesh, fphys, fext );
+            clamped = mesh.eidtype == int8( enumBoundaryCondition.Clamped );
+            testCase.verifyGreaterThan( sum(clamped(:)), 0, ...
+                'the benchmark mesh must have Clamped faces' );
+            testCase.verifyEqual( fp(clamped), ones(nnz(clamped), 1), ...
+                'the Clamped trace must be fext' );
+            inner = mesh.eidtype == int8( enumBoundaryCondition.Inner );
+            testCase.verifyEqual( fp(inner), fphys( mesh.eidP(inner) ), ...
+                'the interior trace must stay the eidP value' );
+
+            %> edge-based path
+            fM = zeros( edge.Nfp, edge.Ne );
+            fP = zeros( edge.Nfp, edge.Ne );
+            [~, fP] = adv.matImposeBoundaryCondition( edge, edge.nx, ...
+                edge.ny, fM, fP, fext );
+            ind = edge.ftype == enumBoundaryCondition.Clamped;
+            testCase.verifyEqual( fP(:, ind), fext(:, ind), ...
+                'the edge-based Clamped trace must be fext' );
+        end
+
         function testStrongWeakFormsAgree(testCase)
             %> for a linear advection with the exact divergence-free
             %> velocity field the weak form must reproduce the strong
