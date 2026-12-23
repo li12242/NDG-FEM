@@ -55,7 +55,11 @@ classdef NdgMesh1d < NdgMesh
         
         % assemble mesh connection
         function ConnectMeshUnion( obj, meshId, meshUnion )
-            
+            %> For a standalone mesh every neighbouring element belongs
+            %> to the same (its own) mesh. This also fills EToM, which
+            %> the mesh-union consumers (e.g. the TVB limiter) rely on;
+            %> it stayed empty when this stub was left blank.
+            obj.EToM = ones( obj.cell.Nface, obj.K ) * meshId;
         end
     end
     
