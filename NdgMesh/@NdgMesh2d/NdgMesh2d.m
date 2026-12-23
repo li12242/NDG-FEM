@@ -14,6 +14,13 @@ classdef NdgMesh2d < NdgMesh
         eidM, eidP, eidtype
     end
     
+    %> handle of the drawn surface and the cached sub-element
+    %> triangulation used by draw
+    properties ( SetAccess = protected, Hidden )
+        figureHandle
+        drawTri
+    end
+    
     methods( Hidden, Access = protected )
         
         function obj = assembleJacobiFactor(obj)
