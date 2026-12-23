@@ -63,33 +63,41 @@ classdef TidalRiverChannel2d < SWEConventional2d
         function matUpdateExternalField( obj, time, fphys )
             for m = 1:obj.Nmesh
                 a = 1 - 1./exp( time/obj.T/2 );
-                mesh = obj.meshUnion(m);
+                edge = obj.meshUnion(m).BoundaryEdge;
                 [ obj.fext{m}(:,:,1), obj.fext{m}(:,:,2) ] ...
-                    = obj.setOBC( mesh.x, time );
+                    = obj.setOBC( edge.xb, time );
                 
                 if time < obj.T/2
-                    obj.fext{m}(:, :, 1) = a.* ( obj.fext{m}(:, :, 1) - obj.H ) + obj.H;
+                    obj.fext{m}(:, :, 1) = a.*( obj.fext{m}(:, :, 1) - obj.H ) + obj.H;
                     obj.fext{m}(:, :, 2) = a.* obj.fext{m}(:, :, 2);
                 end
             end
         end
         
-        %> Set open boundary condition
-        function [h, hu] = setOBC( obj, x, time )
-            h = zeros( size(x) );
-            hu = zeros( size(x) );
+        %> Set open boundary condition on the boundary edge nodes
+        function [h, hu] = setOBC( obj, xb, time )
+            % xb contains the x coordinate of all the boundary edge
+            % nodes of the mesh, see NdgHaloEdge2d/assembleNodeProject
+            h = obj.H * ones( size(xb) );
+            hu = zeros( size(xb) );
             
             w = 2 * pi / obj.T;
             c = sqrt( obj.gra * obj.H );
             k = w/c;
+            tol = 1e-6 * ( obj.ChRight - obj.ChLeft );
             
-            temp = cos( k .* x(:, 1) - w * time );
+            temp = cos( k .* xb - w * time );
             eta = obj.delta * obj.H;
-            h(:, 1) = eta * temp + obj.H;
-            u = eta * sqrt( obj.gra/obj.H ) * temp;
-            hu(:, 1) = h(:, 1) .* u;
             
-            hu(:, end) = obj.dischargeRate;
+            % left boundary: tidal elevation and velocity
+            left = ( xb <= obj.ChLeft + tol );
+            h(left) = eta * temp(left) + obj.H;
+            u = eta * sqrt( obj.gra/obj.H ) * temp(left);
+            hu(left) = h(left) .* u;
+            
+            % right boundary: river discharge
+            right = ( xb >= obj.ChRight - tol );
+            hu(right) = obj.dischargeRate;
         end
     end
 end

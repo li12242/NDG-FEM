@@ -8,10 +8,14 @@ classdef TidalRiverChannelRegion2d < TidalRiverChannel2d
     end
     
     properties
-        LeftResult
-        RightResult
         largeResult
         largeTime
+    end
+    
+    properties ( Access = private )
+        %> nested results on the boundary edge nodes of each mesh,
+        %> Ntime x Nvar x (Nfp*Ne)
+        boundaryResult
     end
     
     methods( Access = protected, Static  )
@@ -25,9 +29,11 @@ classdef TidalRiverChannelRegion2d < TidalRiverChannel2d
         function obj = TidalRiverChannelRegion2d( N, M, largeSolver )
             obj = obj@TidalRiverChannel2d( N, M );
             
+            % the nested results are read from the output of the
+            % large domain solver
             obj.largeResult = NdgPostProcess( ...
                 largeSolver.meshUnion, ...
-                'TidalRiverChannelLarge2d.1');
+                largeSolver.getOption('outputCaseName') );
             obj.largeTime = obj.largeResult.time{1};
             obj.AccessLargeResult();
         end
@@ -73,17 +79,16 @@ classdef TidalRiverChannelRegion2d < TidalRiverChannel2d
     
     methods( Access = private )
         function AccessLargeResult( obj )
-            vbLeftNodeX = obj.meshUnion.x( :, 1 );
-            vbLeftNodeY = obj.meshUnion.y( :, 1 );
-            obj.LeftResult = ...
-                obj.largeResult.interpolateOutputResultToGaugePoint ...
-                (vbLeftNodeX, vbLeftNodeY, vbLeftNodeY);
-            
-            vbRightNodeX = obj.meshUnion.x( :, end );
-            vbRightNodeY = obj.meshUnion.y( :, end );
-            obj.RightResult = ...
-                obj.largeResult.interpolateOutputResultToGaugePoint ...
-                (vbRightNodeX, vbRightNodeY, vbRightNodeY);
+            % interpolate the large domain results on all the boundary
+            % edge nodes of the regional mesh, see
+            % NdgHaloEdge2d/assembleNodeProject for the node layout
+            obj.boundaryResult = cell( obj.Nmesh, 1 );
+            for m = 1:obj.Nmesh
+                edge = obj.meshUnion(m).BoundaryEdge;
+                obj.boundaryResult{m} = ...
+                    obj.largeResult.interpolateOutputResultToGaugePoint ...
+                    ( edge.xb(:), edge.yb(:), edge.yb(:) );
+            end
         end
         
         function mesh = makeUniformMesh( obj, N, M )
@@ -108,7 +113,7 @@ classdef TidalRiverChannelRegion2d < TidalRiverChannel2d
         
         function matUpdateExternalField( obj, time, fphys )
             % find previous input boundary time step
-            [ idP ] = find( obj.largeTime < time, 1, 'last' );
+            [ idP ] = find( obj.largeTime <= time, 1, 'last' );
             % find next input boundary time step
             [ idN ] = find( obj.largeTime > time, 1, 'first' );
             
@@ -123,11 +128,19 @@ classdef TidalRiverChannelRegion2d < TidalRiverChannel2d
                 idN = numel( obj.largeTime );
                 delta_time_N = 0;
             else
-                delta_time_N = abs( time - obj.largeTime(idN) );
+                delta_time_N = abs( obj.largeTime(idN) - time );
             end
             
-            alpha_P = delta_time_P / ( delta_time_P + delta_time_N );
-            alpha_N = delta_time_N / ( delta_time_P + delta_time_N );
+            if ( delta_time_P + delta_time_N ) == 0
+                % time coincides with the last recorded step
+                alpha_P = 0.5;
+                alpha_N = 0.5;
+            else
+                % linear interpolation between the two surrounding steps:
+                % the nearer step gets the larger weight
+                alpha_P = delta_time_N / ( delta_time_P + delta_time_N );
+                alpha_N = delta_time_P / ( delta_time_P + delta_time_N );
+            end
             
             obj.AccessBoundaryLargeResult( idP, idN, alpha_P, alpha_N );
         end
@@ -144,7 +157,7 @@ classdef TidalRiverChannelRegion2d < TidalRiverChannel2d
             option('temporalDiscreteType') = enumTemporalDiscrete.RK22;
             option('limiterType') = enumLimiter.None;
             option('equationType') = enumDiscreteEquation.Strong;
-            option('integralType') = enumDiscreteIntegral.GaussQuadrature;
+            option('integralType') = enumDiscreteIntegral.QuadratureFree;
             option('CoriolisType') = enumSWECoriolis.None;
             option('WindType') = enumSWEWind.None;
             option('FrictionType') = enumSWEFriction.None;
@@ -153,28 +166,16 @@ classdef TidalRiverChannelRegion2d < TidalRiverChannel2d
     
     methods( Access = private )
         function AccessBoundaryLargeResult( obj, idP, idN, alphaP, alphaN )
-            LeftBoundaryResultP = obj.LeftResult( idP, :, : );
-            LeftBoundaryResultN = obj.LeftResult( idN, :, : );
-            
-            RightBoundaryResultP = obj.RightResult( idP, :, : );
-            RightBoundaryResultN = obj.RightResult( idN, :, : );
-            
             for m = 1:obj.Nmesh
-                for fld = 1:3
-                    temp = alphaP .* LeftBoundaryResultP(:, fld, :) + ...
-                        alphaN .* LeftBoundaryResultN(:, fld, :);
-                    obj.fext{m}(1, 1, fld) = temp(:, :, 1);
-                    obj.fext{m}(2, 1, fld) = temp(:, :, 2);
-                    obj.fext{m}(3, 1, fld) = temp(:, :, 3);
-                    obj.fext{m}(4, 1, fld) = temp(:, :, 4);
-                    
-                    
-                    temp = alphaP .* RightBoundaryResultP(:, fld, :) + ...
-                        alphaN .* RightBoundaryResultN(:, fld, :);
-                    obj.fext{m}(1, end, fld) = temp(:, :, 1);
-                    obj.fext{m}(2, end, fld) = temp(:, :, 2);
-                    obj.fext{m}(3, end, fld) = temp(:, :, 3);
-                    obj.fext{m}(4, end, fld) = temp(:, :, 4);
+                edge = obj.meshUnion(m).BoundaryEdge;
+                resP = obj.boundaryResult{m}( idP, :, : ); % 1 x Nvar x Ng
+                resN = obj.boundaryResult{m}( idN, :, : );
+                temp = alphaP .* resP + alphaN .* resN;
+                
+                [ Nfp, Ne ] = size( edge.xb );
+                for fld = 1:obj.Nvar
+                    obj.fext{m}(:,:,fld) = ...
+                        reshape( temp(1, fld, :), Nfp, Ne );
                 end
             end
         end
