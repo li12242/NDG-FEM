@@ -15,12 +15,12 @@ end
 %Friction Term
 if obj.option.isKey('FrictionType') % the option exist
     switch obj.getOption('FrictionType')
-        case SWEFrictionType.None
+        case enumSWEFriction.None
             obj.frictionSolver = NonFrictionTermSolver();
-        case SWEFrictionType.Linear
+        case enumSWEFriction.Linear
             t = obj.getOption('FrictionCoefficient_r');
             obj.frictionSolver = LinearFrictionTermSolver1d(t);
-        case SWEFrictionType.Manning
+        case enumSWEFriction.Manning
             n = obj.getOption('FrictionCoefficient_n');
             obj.frictionSolver = ManningFrictionSolver1d(n);
     end
@@ -30,11 +30,11 @@ end
 
 % Numerical flux
 if obj.option.isKey('NumFluxType')
-    if obj.getOption('NumFluxType') == SWENumFluxType.HLL
+    if obj.getOption('NumFluxType') == enumSWENumFlux.HLL
         obj.numfluxSolver = SWEHLLNumFluxSolver1d( );
-    elseif( obj.getOption('NumFluxType') == SWENumFluxType.LF )
+    elseif( obj.getOption('NumFluxType') == enumSWENumFlux.LF )
         obj.numfluxSolver = SWELFNumFluxSolver1d( );
-    elseif( obj.getOption('NumFluxType') == SWENumFluxType.ROE )
+    elseif( obj.getOption('NumFluxType') == enumSWENumFlux.ROE )
         obj.numfluxSolver = SWERoeNumFluxSolver1d( );
     end
 else
@@ -43,9 +43,9 @@ end
 
 if obj.option.isKey('SWELimiterType')
     switch obj.getOption('SWELimiterType')
-        case SWELimiterType.OnDepth
+        case enumSWELimiter.OnDepth
             obj.limiterSolver = SWEDepthLimiter1d();
-        case SWELimiterType.OnElevation
+        case enumSWELimiter.OnElevation
             obj.limiterSolver = SWEElevationLimiter1d();
     end
 else

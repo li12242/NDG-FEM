@@ -17,7 +17,7 @@ classdef TidalRiverChannelRegion2d < TidalRiverChannel2d
     methods( Access = protected, Static  )
         %> set open boundary condition
         function obtype = setOpenBoundaryCondition( )
-            obtype = [ NdgEdgeType.Flather, NdgEdgeType.NonLinearFlatherDepth ];
+            obtype = [ enumBoundaryCondition.Flather, enumBoundaryCondition.NonLinearFlatherDepth ];
         end
     end
     
@@ -88,7 +88,7 @@ classdef TidalRiverChannelRegion2d < TidalRiverChannel2d
         
         function mesh = makeUniformMesh( obj, N, M )
             obtype = obj.setOpenBoundaryCondition();
-            bctype = [ NdgEdgeType.SlipWall, NdgEdgeType.SlipWall, ...
+            bctype = [ enumBoundaryCondition.SlipWall, enumBoundaryCondition.SlipWall, ...
                 obtype(1), obtype(2) ];
             mesh = makeUniformQuadMesh(N, ...
                 [-obj.ChLength, 0], [0, obj.ChWidth], M, 1, bctype);
@@ -137,18 +137,17 @@ classdef TidalRiverChannelRegion2d < TidalRiverChannel2d
             outputIntervalNum = 500;
             option('startTime') = 0.0;
             option('finalTime') = ftime;
-            option('obcType') = NdgBCType.None;
-            option('outputIntervalType') = NdgIOIntervalType.DeltaTime;
+            option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = ftime/outputIntervalNum;
-            option('outputNetcdfCaseName') = ...
+            option('outputCaseName') = ...
                 [mfilename, '.', num2str(obj.meshUnion.cell.N)];
-            option('temporalDiscreteType') = NdgTemporalDiscreteType.RK22;
-            option('limiterType') = NdgLimiterType.None;
-            option('equationType') = NdgDiscreteEquationType.Strong;
-            option('integralType') = NdgDiscreteIntegralType.GaussQuadrature;
-            option('CoriolisType') = SWECoriolisType.None;
-            option('WindType') = SWEWindType.None;
-            option('FrictionType') = SWEFrictionType.None;
+            option('temporalDiscreteType') = enumTemporalDiscrete.RK22;
+            option('limiterType') = enumLimiter.None;
+            option('equationType') = enumDiscreteEquation.Strong;
+            option('integralType') = enumDiscreteIntegral.GaussQuadrature;
+            option('CoriolisType') = enumSWECoriolis.None;
+            option('WindType') = enumSWEWind.None;
+            option('FrictionType') = enumSWEFriction.None;
         end
     end
     

@@ -28,6 +28,9 @@ classdef NdgTVBAbstract < NdgAbstractLimiter
                 hca{m} = zeros(mesh.cell.Nface, mesh.K);
                 ind = ( mesh.EToM == m );
                 hca{m}( ind ) = hc{m}( mesh.EToE( ind ) );
+                % cross-mesh neighbour averages are only available for
+                % meshes assembled with the legacy edgeUnion API
+                if ( isprop( mesh, 'edgeUnion' ) && ~isempty( mesh.edgeUnion ) )
                 for e = 1:numel(mesh.edgeUnion)
                     edge = mesh.edgeUnion(e);
                     m2 = edge.FToM;
@@ -39,6 +42,7 @@ classdef NdgTVBAbstract < NdgAbstractLimiter
                         
                         hca{m}(f1, k1) = hc{m2}(k2);
                     end
+                end
                 end
             end
         end% func

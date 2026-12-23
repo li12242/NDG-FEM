@@ -17,7 +17,7 @@ classdef StressWindTermSolver < AbstractWindTermSolver
             for m = 1:physClass.Nmesh
                 
                 mesh = physClass.meshUnion(m);
-                ind = (mesh.EToR == int8(NdgRegionType.Wet));
+                ind = (mesh.EToR == int8(enumSWERegion.Wet));
 
                 
                 % frhs = frhs + tx/rouwater

@@ -105,16 +105,14 @@ classdef CSBAbstractTest < SWEPreBlanaced2d
             outputIntervalNum = 2;
             option('startTime') = 0.0;
             option('finalTime') = ftime;
-            option('temporalDiscreteType') = NdgTemporalIntervalType.DeltaTime;
-            option('obcType') = NdgBCType.None;
-            option('outputIntervalType') = NdgIOIntervalType.DeltaTime;
+            option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = ftime/outputIntervalNum;
-            option('outputNetcdfCaseName') = mfilename;
-            option('temporalDiscreteType') = NdgTemporalDiscreteType.RK45;
-            option('integralType') = NdgDiscreteIntegralType.QuadratureFree;
-            option('equationType') = NdgDiscreteEquationType.Strong;
+            option('outputCaseName') = mfilename;
+            option('temporalDiscreteType') = enumTemporalDiscrete.RK45;
+            option('integralType') = enumDiscreteIntegral.QuadratureFree;
+            option('equationType') = enumDiscreteEquation.Strong;
             option('WellBlancedType') = true;
-            option('limiterType') = NdgLimiterType.Vert;
+            option('limiterType') = enumLimiter.Vert;
         end
     end
 end

@@ -53,18 +53,16 @@ classdef DamBreakPlanUmiformMesh2d < SWEPreBlanaced2d
             outputIntervalNum = 50;
             option('startTime') = 0.0;
             option('finalTime') = ftime;
-            option('temporalDiscreteType') = NdgTemporalIntervalType.DeltaTime;
-            option('obcType') = NdgBCType.None;
-            option('outputIntervalType') = NdgIOIntervalType.DeltaTime;
+            option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = ftime/outputIntervalNum;
-            option('outputNetcdfCaseName') = mfilename;
-            option('temporalDiscreteType') = NdgTemporalDiscreteType.RK45;
-            option('limiterType') = NdgLimiterType.Vert;
-            option('equationType') = NdgDiscreteEquationType.Strong;
-            option('integralType') = NdgDiscreteIntegralType.QuadratureFree;
-            option('CoriolisType') = CoriolisType.None;
-            option('WindType') = WindType.None;
-            option('FrictionType') = FrictionType.None;
+            option('outputCaseName') = mfilename;
+            option('temporalDiscreteType') = enumTemporalDiscrete.RK45;
+            option('limiterType') = enumLimiter.Vert;
+            option('equationType') = enumDiscreteEquation.Strong;
+            option('integralType') = enumDiscreteIntegral.QuadratureFree;
+            option('CoriolisType') = enumSWECoriolis.None;
+            option('WindType') = enumSWEWind.None;
+            option('FrictionType') = enumSWEFriction.None;
         end
     end
     
@@ -72,20 +70,20 @@ end
 
 function [ mesh ] = makeUniformMesh(N, M, type)
 bctype = [...
-    NdgEdgeType.ZeroGrad, ...
-    NdgEdgeType.ZeroGrad, ...
-    NdgEdgeType.ClampedVel, ...
-    NdgEdgeType.ClampedVel];
+    enumBoundaryCondition.ZeroGrad, ...
+    enumBoundaryCondition.ZeroGrad, ...
+    enumBoundaryCondition.ClampedVel, ...
+    enumBoundaryCondition.ClampedVel];
 
 xlim = [-15, 15];
 ylim = [-2, 2];
-if (type == NdgCellType.Tri)
+if (type == enumStdCell.Tri)
     mesh = makeUniformTriMesh(N, xlim, ylim, M, 2, bctype);
-elseif(type == NdgCellType.Quad)
+elseif(type == enumStdCell.Quad)
     mesh = makeUniformQuadMesh(N, xlim, ylim, M, 2, bctype);
 else
     msgID = [mfilename, ':inputCellTypeError'];
-    msgtext = 'The input cell type should be NdgCellType.Tri or NdgCellType.Quad.';
+    msgtext = 'The input cell type should be enumStdCell.Tri or enumStdCell.Quad.';
     ME = MException(msgID, msgtext);
     throw(ME);
 end

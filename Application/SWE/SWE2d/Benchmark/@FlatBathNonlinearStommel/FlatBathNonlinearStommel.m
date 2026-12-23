@@ -52,23 +52,21 @@ classdef FlatBathNonlinearStommel < SWEAbstractDBN82d
             outputIntervalNum = 50;
             option('startTime') = 0.0;
             option('finalTime') = ftime;
-            option('temporalDiscreteType') = NdgTemporalIntervalType.DeltaTime;
-            option('obcType') = NdgBCType.None;
-            option('outputIntervalType') = NdgIOIntervalType.DeltaTime;
+            option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = ftime/outputIntervalNum;
-            option('outputNetcdfCaseName') = 'FlatBathNonlinearStommelProblem';
-            option('temporalDiscreteType') = NdgTemporalDiscreteType.RK45;
-            option('limiterType') = NdgLimiterType.None;
-            option('equationType') = NdgDiscreteEquationType.Strong;
-            option('integralType') = NdgDiscreteIntegralType.QuadratureFree;
-            option('CoriolisType')=CoriolisType.Beta;
+            option('outputCaseName') = 'FlatBathNonlinearStommelProblem';
+            option('temporalDiscreteType') = enumTemporalDiscrete.RK45;
+            option('limiterType') = enumLimiter.None;
+            option('equationType') = enumDiscreteEquation.Strong;
+            option('integralType') = enumDiscreteIntegral.QuadratureFree;
+            option('CoriolisType')=enumSWECoriolis.Beta;
             option('CoriolisParameter_f0')=1e-4;
             option('CoriolisParameter_beta')=1e-11;
-            option('WindType')=WindType.Stress;
+            option('WindType')=enumSWEWind.Stress;
             option('WindSterssCoefficient_cd')=2.6e-3;
             option('DensityofAir')=1.226;
             option('DensityofWater')=1000;
-            option('FrictionType')=FrictionType.Linear;
+            option('FrictionType')=enumSWEFriction.Linear;
             option('FrictionCoefficient_r')=2e-6;
         end
         
@@ -79,23 +77,23 @@ end%classdef
 
 function [ mesh, theta ] = makeUniformMesh(N, M, type, theta)
 bctype = [...
-    NdgEdgeType.SlipWall, ...
-    NdgEdgeType.SlipWall, ...
-    NdgEdgeType.SlipWall, ...
-    NdgEdgeType.SlipWall];
+    enumBoundaryCondition.SlipWall, ...
+    enumBoundaryCondition.SlipWall, ...
+    enumBoundaryCondition.SlipWall, ...
+    enumBoundaryCondition.SlipWall];
 %SNWE
 
-if (type == NdgCellType.Tri)
+if (type == enumStdCell.Tri)
     mesh = makeUniformTriMesh(N, [0, 1000000], [0, 1000000], ...
         M, M, bctype );
 
-elseif(type == NdgCellType.Quad)
+elseif(type == enumStdCell.Quad)
 
     mesh = makeUniformQuadMesh(N, [0, 1000000], [0, 1000000], ...
         M, M, bctype );
 else
     msgID = 'FlatBathNonlinearStommel:inputCellTypeError';
-    msgtext = 'The input cell type should be NdgCellType.Tri or NdgCellType.Quad.';
+    msgtext = 'The input cell type should be enumStdCell.Tri or enumStdCell.Quad.';
     ME = MException(msgID, msgtext);
     throw(ME);
 end

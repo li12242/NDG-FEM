@@ -15,7 +15,7 @@ classdef SWEBoundaryConditionUnitTest2d < SWEConventional2d
             obj.matUpdateExternalField( 0, obj.fphys );
             [ bctype ] = obj.meshUnion.EToB(:, k);
             for f = 1:numel(bctype)
-                if ( bctype(f) ~= NdgEdgeType.Inner )
+                if ( bctype(f) ~= enumBoundaryCondition.Inner )
                     obj.printBoundaryCondition( k, f, ...
                         obj.fphys{1}(:,:, 1), ...
                         obj.fphys{1}(:,:, 2), ...
@@ -105,17 +105,16 @@ classdef SWEBoundaryConditionUnitTest2d < SWEConventional2d
             outputIntervalNum = 2;
             option('startTime') = 0.0;
             option('finalTime') = ftime;
-            option('temporalDiscreteType') = NdgTemporalIntervalType.DeltaTime;
-            option('outputIntervalType') = NdgIOIntervalType.DeltaTime;
+            option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = ftime/outputIntervalNum;
-            option('outputNetcdfCaseName') = [mfilename, '.', num2str(obj.meshUnion.cell.N)];
-            option('temporalDiscreteType') = NdgTemporalDiscreteType.RK45;
-            option('limiterType') = NdgLimiterType.None;
-            option('equationType') = NdgDiscreteEquationType.Strong;
-            option('integralType') = NdgDiscreteIntegralType.GaussQuadrature;
-            option('CoriolisType') = SWECoriolisType.None;
-            option('WindType') = SWEWindType.None;
-            option('FrictionType') = SWEFrictionType.None;
+            option('outputCaseName') = [mfilename, '.', num2str(obj.meshUnion.cell.N)];
+            option('temporalDiscreteType') = enumTemporalDiscrete.RK45;
+            option('limiterType') = enumLimiter.None;
+            option('equationType') = enumDiscreteEquation.Strong;
+            option('integralType') = enumDiscreteIntegral.GaussQuadrature;
+            option('CoriolisType') = enumSWECoriolis.None;
+            option('WindType') = enumSWEWind.None;
+            option('FrictionType') = enumSWEFriction.None;
         end
     end
     

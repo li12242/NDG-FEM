@@ -70,16 +70,14 @@ classdef Malpasset2d < SWEPreBlanaced2d
             option('startTime') = 0.0;
             option('finalTime') = ftime;
             option('cfl') = 1/obj.meshUnion(1).cell.N;
-            option('temporalDiscreteType') = NdgTemporalIntervalType.DeltaTime;
-            option('obcType') = NdgBCType.None;
-            option('outputIntervalType') = NdgIOIntervalType.DeltaTime;
+            option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = ftime/outputIntervalNum;
-            option('outputNetcdfCaseName') = mfilename;
-            option('temporalDiscreteType') = NdgTemporalDiscreteType.RK22;
-            option('limiterType') = NdgLimiterType.Vert;
-            option('equationType') = NdgDiscreteEquationType.Strong;
-            option('integralType') = NdgDiscreteIntegralType.QuadratureFree;
-            option('FrictionType') = FrictionType.Manning;
+            option('outputCaseName') = mfilename;
+            option('temporalDiscreteType') = enumTemporalDiscrete.RK22;
+            option('limiterType') = enumLimiter.Vert;
+            option('equationType') = enumDiscreteEquation.Strong;
+            option('integralType') = enumDiscreteIntegral.QuadratureFree;
+            option('FrictionType') = enumSWEFriction.Manning;
             option('FrictionCoefficient_n') = obj.n;
         end
         
@@ -106,7 +104,7 @@ classdef Malpasset2d < SWEPreBlanaced2d
                 bot = fphys{m}(:, :, 4);
                 
 %                 h = 100 - fphys{m}(:, :, 4);
-%                 ind = (mesh.EToR == int8(NdgRegionType.Dry) );
+%                 ind = (mesh.EToR == int8(enumSWERegion.Dry) );
 %                 h(:, ind) = 0;
                 
                 h = zeros(mesh.cell.Np, mesh.K);
@@ -159,11 +157,11 @@ temp = find(mesh.EToE == repmat( 1:mesh.K, mesh.cell.Nface, 1 ) );
 [f, k] = ind2sub(...
     [mesh.cell.Nface, mesh.K], ...
     temp );
-mesh.EToB( temp ) = NdgEdgeType.SlipWall;
+mesh.EToB( temp ) = enumBoundaryCondition.SlipWall;
 for i = 1:numel(temp)
     finalNfp = sum( mesh.cell.Nfp(1:f(i)) );
     startNfp = finalNfp - mesh.cell.Nfp(f(i)) + 1;
-    mesh.eidtype( startNfp:finalNfp, k(i) ) = int8( NdgEdgeType.SlipWall );
+    mesh.eidtype( startNfp:finalNfp, k(i) ) = int8( enumBoundaryCondition.SlipWall );
 end
 
 end% func

@@ -3,7 +3,7 @@ function run_pb2d
 order = [1];
 ne = [20, 40, 60];
 len = 1./ne;
-type = NdgCellType.Tri;
+type = enumStdCell.Tri;
 
 Nmesh = numel(ne);
 Ndeg = numel(order);

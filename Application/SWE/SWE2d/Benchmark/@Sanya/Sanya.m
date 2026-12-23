@@ -49,7 +49,6 @@ classdef Sanya < SWEWDPreBlanaced2d
             outputIntervalNum = 432;
             option('startTime') = 0.0;
             option('finalTime') = ftime;
-            option('temporalDiscreteType') = enumTemproalInterval.DeltaTime;
             option('temporalDiscreteType') = enumTemporalDiscrete.RK45;
             
             option('outputIntervalType') = enumOutputInterval.DeltaTime;

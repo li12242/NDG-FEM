@@ -24,9 +24,9 @@
 #include <math.h>
 #include "blas.h"
 
-#if !defined(_WIN32)
-#define dgemm dgemm_
-#endif
+/* Matlab's blas.h already defines dgemm with the proper Fortran wrapper.
+ * Do not redefine it here; doing so produces an undefined reference to
+ * 'dgemm_' at link time on modern Matlab (R2022a, Linux). */
 
 #ifdef _OPENMP
 #include <omp.h>

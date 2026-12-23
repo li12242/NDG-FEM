@@ -67,7 +67,7 @@ elseif(type == enumStdCell.Quad)
 else
     msgID = [mfile, ':inputCellTypeError'];
     msgtext = [ 'The input cell type should be ', ...
-        'NdgCellType.Tri or NdgCellType.Quad.' ];
+        'enumStdCell.Tri or enumStdCell.Quad.' ];
     ME = MException(msgID, msgtext);
     throw(ME);
 end

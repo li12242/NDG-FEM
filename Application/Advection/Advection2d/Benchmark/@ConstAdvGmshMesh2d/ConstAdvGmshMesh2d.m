@@ -37,22 +37,20 @@ classdef ConstAdvGmshMesh2d < AdvAbstractConstFlow2d
             outputIntervalNum = 50;
             option('startTime') = 0.0;
             option('finalTime') = 2.0;
-            option('temporalDiscreteType') = NdgTemporalIntervalType.Constant;
 
             dx = 2;
             for m = 1:obj.Nmesh
                 dx = min( dx, min( obj.meshUnion(m).charLength ) );
             end
             option('timeInterval') = dx/sqrt(obj.u0.^2 + obj.v0.^2)/(2*obj.N + 1);
-            option('obcType') = NdgBCType.None;
-            option('outputIntervalType') = NdgIOIntervalType.DeltaTime;
+            option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = 2/outputIntervalNum;
-            option('outputNetcdfCaseName') = mfilename;
-            option('temporalDiscreteType') = NdgTemporalDiscreteType.RK45;
+            option('outputCaseName') = mfilename;
+            option('temporalDiscreteType') = enumTemporalDiscrete.RK45;
             
-            option('equationType') = NdgDiscreteEquationType.Strong;
-            option('integralType') = NdgDiscreteIntegralType.QuadratureFree;
-            option('limiterType') = NdgLimiterType.None;
+            option('equationType') = enumDiscreteEquation.Strong;
+            option('integralType') = enumDiscreteIntegral.QuadratureFree;
+            option('limiterType') = enumLimiter.None;
         end
                
         %> the exact function

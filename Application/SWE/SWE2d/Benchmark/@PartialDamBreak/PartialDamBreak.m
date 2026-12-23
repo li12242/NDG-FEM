@@ -21,15 +21,14 @@ classdef PartialDamBreak < SWEConventional2d
             outputIntervalNum = 200;
             option('startTime') = 0.0;
             option('finalTime') = ftime;
-            option('obcType') = NdgBCType.None;
-            option('outputIntervalType') = NdgIOIntervalType.DeltaTime;
+            option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = ftime/outputIntervalNum;
-            option('outputNetcdfCaseName') = mfilename;
-            option('temporalDiscreteType') = NdgTemporalDiscreteType.RK22;
-            option('limiterType') = NdgLimiterType.Vert;
-            option('equationType') = NdgDiscreteEquationType.Strong;
-            option('integralType') = NdgDiscreteIntegralType.QuadratureFree;
-            option('FrictionType') = SWEFrictionType.None;
+            option('outputCaseName') = mfilename;
+            option('temporalDiscreteType') = enumTemporalDiscrete.RK22;
+            option('limiterType') = enumLimiter.Vert;
+            option('equationType') = enumDiscreteEquation.Strong;
+            option('integralType') = enumDiscreteIntegral.QuadratureFree;
+            option('FrictionType') = enumSWEFriction.None;
         end% func
 
         function fphys = setInitialField( obj )
@@ -37,7 +36,7 @@ classdef PartialDamBreak < SWEConventional2d
             for m = 1:obj.Nmesh
                 mesh = obj.meshUnion(m);
                 fphys{m} = zeros( mesh.cell.Np, mesh.K, obj.Nfield );
-                ind = (mesh.EToR == NdgRegionType.Wet);
+                ind = (mesh.EToR == enumSWERegion.Wet);
                 fphys{m}(:, :, 1) = 0;
                 fphys{m}(:, ind, 1) = obj.h1;
                 

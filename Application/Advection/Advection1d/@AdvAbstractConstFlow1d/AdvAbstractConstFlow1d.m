@@ -24,7 +24,7 @@ classdef AdvAbstractConstFlow1d < NdgPhysMat
             fm = fphys( mesh.eidM );
             fp = fphys( mesh.eidP );
             fe = fext( mesh.eidM );
-            ind = ( mesh.eidtype == int8(NdgEdgeType.Clamped) );
+            ind = ( mesh.eidtype == int8(enumBoundaryCondition.Clamped) );
             fp(ind) = fe(ind);
         end
         

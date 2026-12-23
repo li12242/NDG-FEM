@@ -9,7 +9,7 @@ classdef ClosedChannelSponge2d < ClosedChannel2d
     
     methods( Access = protected, Static )
         function obtype = setOpenBoundaryCondition(  )
-            obtype = [ NdgEdgeType.ZeroGrad, NdgEdgeType.SlipWall ];
+            obtype = [ enumBoundaryCondition.ZeroGrad, enumBoundaryCondition.SlipWall ];
         end
     end
     
@@ -19,7 +19,7 @@ classdef ClosedChannelSponge2d < ClosedChannel2d
             
             bp = - obj.ChLength + obj.spgLength;
             ind = obj.meshUnion.xc < bp; % left part is sponge region
-            obj.meshUnion.EToR(ind) = NdgRegionType.Sponge;
+            obj.meshUnion.EToR(ind) = enumSWERegion.Sponge;
             
             Nb = 10;
             xb = bp * ones( Nb, 1 ); 
@@ -38,18 +38,17 @@ classdef ClosedChannelSponge2d < ClosedChannel2d
             outputIntervalNum = 2000;
             option('startTime') = 0.0;
             option('finalTime') = ftime;
-            option('obcType') = NdgBCType.None;
-            option('outputIntervalType') = NdgIOIntervalType.DeltaTime;
+            option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = ftime/outputIntervalNum;
-            option('outputNetcdfCaseName') = ...
+            option('outputCaseName') = ...
                 [mfilename, '.', num2str(obj.meshUnion.cell.N)];
-            option('temporalDiscreteType') = NdgTemporalDiscreteType.RK22;
-            option('limiterType') = NdgLimiterType.None;
-            option('equationType') = NdgDiscreteEquationType.Strong;
-            option('integralType') = NdgDiscreteIntegralType.GaussQuadrature;
-            option('CoriolisType') = SWECoriolisType.None;
-            option('WindType') = SWEWindType.None;
-            option('FrictionType') = SWEFrictionType.None;
+            option('temporalDiscreteType') = enumTemporalDiscrete.RK22;
+            option('limiterType') = enumLimiter.None;
+            option('equationType') = enumDiscreteEquation.Strong;
+            option('integralType') = enumDiscreteIntegral.GaussQuadrature;
+            option('CoriolisType') = enumSWECoriolis.None;
+            option('WindType') = enumSWEWind.None;
+            option('FrictionType') = enumSWEFriction.None;
         end
         
         function matEvaluateTopographySourceTerm( obj, fphys )
@@ -71,7 +70,7 @@ classdef ClosedChannelSponge2d < ClosedChannel2d
             mesh = obj.meshUnion;
             obj.distance = zeros( mesh.cell.Np, mesh.K);
             for k = 1:mesh.K
-                if (mesh.EToR(k) ~= NdgRegionType.Sponge)
+                if (mesh.EToR(k) ~= enumSWERegion.Sponge)
                     continue;
                 end
                 
@@ -91,7 +90,7 @@ classdef ClosedChannelSponge2d < ClosedChannel2d
             obj.sigma = zeros(mesh.cell.Np, mesh.K);
             p = 3;
             for k = 1:mesh.K
-                if mesh.EToR(k) ~= NdgRegionType.Sponge
+                if mesh.EToR(k) ~= enumSWERegion.Sponge
                     continue;
                 end
                 obj.sigma(:, k) = maxSigma*abs( obj.distance(:, k)/spongeLength ).^p;

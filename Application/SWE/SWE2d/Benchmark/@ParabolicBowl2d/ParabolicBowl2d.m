@@ -49,7 +49,7 @@ classdef ParabolicBowl2d < SWEConventional2d
         end
         
         function depthError( obj )
-            ncfile = [obj.getOption('outputNetcdfCaseName'), '.1-1.nc'];
+            ncfile = [obj.getOption('outputCaseName'), '.1-1.nc'];
             time = ncread( ncfile, 'time' );
             pos = makeNdgPostProcessFromNdgPhys( obj );
             err = zeros( pos.Nt, 1 );
@@ -63,7 +63,7 @@ classdef ParabolicBowl2d < SWEConventional2d
         end
         
         function stime = drawSection( obj, periodFrac )
-            ncfile = [obj.getOption('outputNetcdfCaseName'), '.1-1.nc'];
+            ncfile = [obj.getOption('outputCaseName'), '.1-1.nc'];
             time = ncread( ncfile, 'time' );
             pos = makeNdgPostProcessFromNdgPhys( obj );
             Ng = 50;
@@ -104,7 +104,7 @@ classdef ParabolicBowl2d < SWEConventional2d
             option('finalTime') = ftime;
             option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = ftime/outputIntervalNum;
-            option('outputNetcdfCaseName') = mfilename;
+            option('outputCaseName') = mfilename;
             option('temporalDiscreteType') = enumTemporalDiscrete.RK45;
             option('limiterType') = enumLimiter.Vert;
             option('equationType') = enumDiscreteEquation.Strong;
@@ -170,20 +170,20 @@ end
 
 function [ mesh ] = makeUniformMesh(N, M, type)
 bctype = [...
-    NdgEdgeType.ZeroGrad, ...
-    NdgEdgeType.ZeroGrad, ...
-    NdgEdgeType.ZeroGrad, ...
-    NdgEdgeType.ZeroGrad];
+    enumBoundaryCondition.ZeroGrad, ...
+    enumBoundaryCondition.ZeroGrad, ...
+    enumBoundaryCondition.ZeroGrad, ...
+    enumBoundaryCondition.ZeroGrad];
 
-if (type == NdgCellType.Tri)
+if (type == enumStdCell.Tri)
     mesh = makeUniformTriMesh(N, [-4000, 4000], [-4000, 4000], ...
         M, M, bctype );
-elseif(type == NdgCellType.Quad)
+elseif(type == enumStdCell.Quad)
     mesh = makeUniformQuadMesh(N, [-4000, 4000], [-4000, 4000], ...
         M, M, bctype );
 else
     msgID = [mfile, ':inputCellTypeError'];
-    msgtext = 'The input cell type should be NdgCellType.Tri or NdgCellType.Quad.';
+    msgtext = 'The input cell type should be enumStdCell.Tri or enumStdCell.Quad.';
     ME = MException(msgID, msgtext);
     throw(ME);
 end

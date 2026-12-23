@@ -20,7 +20,7 @@ classdef ParabolicBowl1d < SWEConventional1d
         end
         
         function drawDepthError( obj )
-            ncfile = [obj.getOption('outputNetcdfCaseName'), '.1-1.nc'];
+            ncfile = [obj.getOption('outputCaseName'), '.1-1.nc'];
             time = ncread( ncfile, 'time' );
             pos = makeNdgPostProcessFromNdgPhys( obj );
             err = zeros( pos.Nt, 1 );
@@ -39,7 +39,7 @@ classdef ParabolicBowl1d < SWEConventional1d
         end
         
         function drawFlowError( obj )
-            ncfile = [obj.getOption('outputNetcdfCaseName'), '.1-1.nc'];
+            ncfile = [obj.getOption('outputCaseName'), '.1-1.nc'];
             time = ncread( ncfile, 'time' );
             pos = makeNdgPostProcessFromNdgPhys( obj );
             err = zeros( pos.Nt, 1 );
@@ -58,7 +58,7 @@ classdef ParabolicBowl1d < SWEConventional1d
         end
         
         function stime = drawSection( obj, periodFrac )
-            ncfile = [obj.getOption('outputNetcdfCaseName'), '.1-1.nc'];
+            ncfile = [obj.getOption('outputCaseName'), '.1-1.nc'];
             time = ncread( ncfile, 'time' );
             pos = makeNdgPostProcessFromNdgPhys( obj );
 
@@ -85,7 +85,7 @@ classdef ParabolicBowl1d < SWEConventional1d
         end
         
         function drawSectionError( obj, timefrac )
-            ncfile = [obj.getOption('outputNetcdfCaseName'), '.1-1.nc'];
+            ncfile = [obj.getOption('outputCaseName'), '.1-1.nc'];
             time = ncread( ncfile, 'time' );
             pos = makeNdgPostProcessFromNdgPhys( obj );
             stime = zeros( numel(timefrac), 1 );
@@ -125,16 +125,15 @@ classdef ParabolicBowl1d < SWEConventional1d
             option('startTime') = 0.0;
             option('finalTime') = ftime;
             option('cfl') = 1/obj.meshUnion(1).cell.N;
-            option('obcType') = NdgBCType.None;
-            option('outputIntervalType') = NdgIOIntervalType.DeltaTime;
+            option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = ftime/outputIntervalNum;
-            option('outputNetcdfCaseName') = mfilename;
-            option('temporalDiscreteType') = NdgTemporalDiscreteType.RK33;
-            option('limiterType') = NdgLimiterType.TVB;
+            option('outputCaseName') = mfilename;
+            option('temporalDiscreteType') = enumTemporalDiscrete.RK33;
+            option('limiterType') = enumLimiter.TVB;
             option('limiterParameter') = 1e-6;
-            option('SWELimiterType') = SWELimiterType.OnDepth;
-            option('equationType') = NdgDiscreteEquationType.Strong;
-            option('integralType') = NdgDiscreteIntegralType.QuadratureFree;
+            option('SWELimiterType') = enumSWELimiter.OnDepth;
+            option('equationType') = enumDiscreteEquation.Strong;
+            option('integralType') = enumDiscreteIntegral.QuadratureFree;
         end
         
         function fext = evaluateExactFunc( obj, time )
@@ -193,6 +192,6 @@ end
 
 function [ mesh ] = makeUniformMesh( N, M )
 xlim = [-5000, 5000];
-bcType = [NdgEdgeType.ZeroGrad, NdgEdgeType.ZeroGrad];
+bcType = [enumBoundaryCondition.ZeroGrad, enumBoundaryCondition.ZeroGrad];
 [ mesh ] = makeUniformMesh1d( N, xlim, M, bcType );
 end

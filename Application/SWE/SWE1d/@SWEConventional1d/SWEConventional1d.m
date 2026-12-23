@@ -10,8 +10,8 @@ classdef SWEConventional1d < SWEAbstract1d
         function matUpdateWetDryState(obj, fphys)
             for m = 1:obj.Nmesh
                 wetflag = all( fphys{m}(:,:,1) > obj.hmin );
-                obj.meshUnion(m).EToR( ~wetflag ) = int8( NdgRegionType.Dry );
-                obj.meshUnion(m).EToR(  wetflag ) = int8( NdgRegionType.Wet );
+                obj.meshUnion(m).EToR( ~wetflag ) = int8( enumSWERegion.Dry );
+                obj.meshUnion(m).EToR(  wetflag ) = int8( enumSWERegion.Wet );
             end
         end
         

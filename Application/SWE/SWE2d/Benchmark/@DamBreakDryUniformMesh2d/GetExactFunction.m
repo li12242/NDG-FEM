@@ -1,4 +1,4 @@
-function [ fext ] = getExactFunction( obj, time )
+function [ fext ] = GetExactFunction( obj, time )
 
 theta = obj.theta;
 fext = cell( obj.Nmesh, 1 );
@@ -20,9 +20,11 @@ end
 end
 
 function [h, u] = getExtFunc1d(obj, mesh, x, time)
+% guard against division by zero at time == 0: evaluate the
+% self-similar solution at the t -> 0+ limit instead of NaN
 h = zeros(size(x));
 u = zeros(size(x));
-temp = (x - obj.damPosition)/time;
+temp = (x - obj.damPosition)/max(time, realmin);
 c0 = sqrt(obj.gra .* obj.h0);
 % left part
 ind = (temp < -c0 );
