@@ -45,7 +45,7 @@ classdef ClosedChannelSponge2d < ClosedChannel2d
             option('temporalDiscreteType') = enumTemporalDiscrete.RK22;
             option('limiterType') = enumLimiter.None;
             option('equationType') = enumDiscreteEquation.Strong;
-            option('integralType') = enumDiscreteIntegral.GaussQuadrature;
+            option('integralType') = enumDiscreteIntegral.QuadratureFree;
             option('CoriolisType') = enumSWECoriolis.None;
             option('WindType') = enumSWEWind.None;
             option('FrictionType') = enumSWEFriction.None;
