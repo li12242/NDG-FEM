@@ -21,9 +21,13 @@ classdef NdgPostProcess < handle
             [ obj.meshUnion ] = meshUnion;
             [ obj.outputFile ] = cell( obj.Nmesh, 1 );
             
+            % the solver writes each mesh to
+            %   <casename>.<m>-<Nmesh>/<casename>.<m>-<Nmesh>.nc
+            % (see NdgPhysMat/private/initOutput and NcOutput/initFromMesh)
             for n = 1:obj.Nmesh
-                [ obj.outputFile{n} ] = [ casename, '.', num2str(n), '-', ...
-                    num2str(obj.Nmesh), '.nc'];
+                localName = [ casename, '.', num2str(n), '-', ...
+                    num2str(obj.Nmesh) ];
+                obj.outputFile{n} = fullfile( localName, [localName, '.nc'] );
             end
             
             [ obj.Nt ] = accessOutputStepNumber( obj );

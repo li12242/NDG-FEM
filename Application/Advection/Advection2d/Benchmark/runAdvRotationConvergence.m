@@ -1,7 +1,7 @@
 
-function run_conv2d
+function runAdvRotationConvergence
 
-% casename{1} = 'Conv2D/@conv2d_diffusion/mesh/quad_500/quad_500';
+% Convergence study for the solid-rotation advection benchmark
 % K = 505;
 % nk = [0, 1, 2];
 % ne = K*4.^nk;
@@ -43,10 +43,12 @@ for n = 1:Ndeg
     for m = 1:Nmesh
         adv = AdvRotationUniformMesh2d( order(n), ne(m), type );
         tic; adv.matSolve(); time(m, n) = toc;
+        % the exact solution at the final time on all mesh nodes
+        fexact = adv.evaluateExactField( adv.ftime );
         adv_pos = makeNdgPostProcessFromNdgPhys( adv );
-        err2(m, n) = adv_pos.evaluateNormErr2(adv.fphys,adv.fext);
-        err1(m, n) = adv_pos.evaluateNormErr1(adv.fphys,adv.fext);
-        errInf(m, n) = adv_pos.evaluateNormErrInf(adv.fphys,adv.fext);
+        err2(m, n) = adv_pos.evaluateNormErr2(adv.fphys, fexact);
+        err1(m, n) = adv_pos.evaluateNormErr1(adv.fphys, fexact);
+        errInf(m, n) = adv_pos.evaluateNormErrInf(adv.fphys, fexact);
 
     end
     % print table
