@@ -8,16 +8,24 @@ The simulation results are stored in the NetCDF files, while the visualization i
 
 ## Install
 
-Part of the software codes are written in C Mex functions. 
+Part of the software codes are written in C Mex functions.
 Before the users start their simulation, these C functions need to be compiled first.
+Running `NdgSetup.m` compiles all mex files and adds the required folders to the
+search path; run `NdgClear.m` to undo both.
 
-### 1. Windows
+### 1. Linux
+
+* install GCC with OpenMP support
+* configure `gcc` as the default C compiler for Matlab (`mex -setup C`)
+* run script `NdgSetup.m`
+
+### 2. Windows
 
 * Install TDM-GCC software, including OpenMP package
 * configure TDM-GCC as the default compiler for Matlab
 * run script `NdgSetup.m`
 
-### 2. OS X
+### 3. OS X
 
 * Install Intel C compiler
 * configure `icc` as the default compiler for Matlab
@@ -25,16 +33,23 @@ Before the users start their simulation, these C functions need to be compiled f
 
 ## Usages
 
-Use following commands to run a two-dimensional advection probelm
+Change the working directory to the repository root and run `NdgSetup` once.
+Use following commands to run and visualize a two-dimensional advection problem
 
 ```
-adv = ConstAdvUniformMesh2d( 1, 60, NdgCellType.Quad );
-adv.matSolve;
+adv = ConstAdvUniformMesh2d( 1, 60, enumStdCell.Quad );
+adv.matSolve();
+visual = makeVisualizationFromNdgPhys( adv );
+visual.drawResult( adv.fphys{1}(:, :, 1) );
+```
+
+The results of `matSolve` are also written to NetCDF files (`<case>.<m>-<N>/`),
+which can be read back for post-processing, e.g.
+
+```
 pos = makeNdgPostProcessFromNdgPhys( adv );
-pos.drawResult( 1, 1, 0 )
+err2 = pos.evaluateNormErr2( adv.fphys, adv.evaluateExactField(adv.ftime) );
 ```
-
-![](http://ww1.sinaimg.cn/large/7a1c18a8ly1frtnec7hwfj21st1cmq9i.jpg)
 
 ## Acknowledgment
 
