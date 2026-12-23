@@ -23,13 +23,15 @@ if (integralType == enumDiscreteIntegral.QuadratureFree)
     if( equType == enumDiscreteEquation.Strong )
         adv = NdgQuadFreeStrongFormAdvSolver3d( physMat );
     elseif( equType == enumDiscreteEquation.Weak )
-        adv = NdgQuadFreeWeakFormAdvSolver3d( physMat );
+        error( 'NdgPhysMat:initSolver', ...
+            'The 3d quadrature-free weak-form advection solver is not implemented yet; use the strong form.' );
     end
 elseif (integralType == enumDiscreteIntegral.GaussQuadrature)
     if( equType == enumDiscreteEquation.Strong )
         adv = NdgGaussQuadStrongFormAdvSolver3d( physMat );
     elseif( equType == enumDiscreteEquation.Weak )
-        adv = NdgGaussQuadWeakFormAdvSolver3d( physMat );
+        error( 'NdgPhysMat:initSolver', ...
+            'The 3d Gauss-quadrature weak-form advection solver is not implemented yet; use the strong form.' );
     end
 end
 

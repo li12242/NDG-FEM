@@ -47,17 +47,17 @@ classdef AdvRotationShockUniformMesh2d < AdvRotationUniformMesh2d
             temp = zeros( Np, K );
             % The slotted cylinder
             theta = pi/2;
-            [ x, y, r ]  = obj.getRelativeDistanceToExactPosition(x, y, theta, time);
-            ind = ( r<=1.0) & ( (abs(x - x)>= 0.025) | (y-y>=0.1) );
+            [ xe, ye, r ] = obj.getRelativeDistanceToExactPosition(x, y, theta, time);
+            ind = ( r<=1.0) & ( (abs(x - xe)>= 0.025) | (y-ye>=0.1) );
             temp(ind) = 1;
             % The cone
             theta = -3*pi/4;
-            [ ~, ~, r ]  = obj.getRelativeDistanceToExactPosition(x, y, theta, time);
+            [ xe, ye, r ] = obj.getRelativeDistanceToExactPosition(x, y, theta, time);
             ind = ( r<=1.0);
             temp(ind) = 1 - r(ind);
             % The hump
             theta = -pi/4;
-            [ ~, ~, r ]  = obj.getRelativeDistanceToExactPosition(x, y, theta, time);
+            [ xe, ye, r ] = obj.getRelativeDistanceToExactPosition(x, y, theta, time);
             ind = ( r<=1.0);
             temp(ind) = (1 + cos( r(ind)*pi ))*0.25;
             
