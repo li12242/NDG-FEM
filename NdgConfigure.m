@@ -22,6 +22,16 @@ else
     throw( MException(msgID, msgtext) );
 end
 
+% anchor all relative paths below to the repository root, so that this
+% function works no matter which folder it is invoked from
+rootPath = fileparts( mfilename('fullpath') );
+oldPwd = pwd;
+restorePwd = onCleanup(@() cd(oldPwd)); %#ok<NASGU>
+cd(rootPath);
+if ( ~exist(fullfile(rootPath, 'lib'), 'dir') )
+    mkdir( fullfile(rootPath, 'lib') );
+end
+
 % set output path
 outPath = 'lib/';
 % Polylib
