@@ -65,9 +65,8 @@ void evaluateHLLFunc(const double hmin, ///< water threshold
     *Fqxn = Em[1];
     *Fqyn = Em[2];
   } else {
-    mexPrintf("Matlab:%s:ErrWaveSpeed\n", __FILE__);
-    mexPrintf("The wave speed computation occurs an error.");
-    exit(0);
+    mexErrMsgIdAndTxt("Matlab:SWEHLLNumFluxSolver2d:ErrWaveSpeed",
+                      "The wave speed computation occurs an error.");
   }
   return;
 }

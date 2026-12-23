@@ -17,6 +17,8 @@ classdef LSWEAbstract3d < handle
         outputTimeInterval
         %> case name
         casename
+        %> base vertical viscosity coefficient
+        miu0
     end
     
     properties ( SetAccess = protected )

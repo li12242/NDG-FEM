@@ -9,6 +9,8 @@ classdef OpenChannel3d < LSWEAbstract3d
         ChWidth = 20e3;
         %> channel depth
         H = 12;
+        %> base vertical viscosity (inviscid case)
+        miu0 = 0;
         % frequency
         omega = 2 * pi / 12.4 / 3600;
         %> start time

@@ -9,6 +9,8 @@ classdef CloseChannel3d < LSWEAbstract3d
         ChWidth = 8e3;
         %> channel depth
         H = 12;
+        %> base vertical viscosity (inviscid case)
+        miu0 = 0;
         %> start time
         startTime = 0;
         %> final time
