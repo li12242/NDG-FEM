@@ -127,7 +127,7 @@ srcfile = {[path, 'mxEvaluateFlux1d.c'], ...
     [path, 'mxEvaluatePostFunc1d.c']};
 FuncHandle(path, srcfile, libfile);
 
-path = 'Application/SWE/SWE1d/@SWEPreBlanaced1d/private/';
+path = 'Application/SWE/SWE1d/@SWEPreBalanced1d/private/';
 libfile = {};
 srcfile = {[path, 'mxEvaluateFlux1d.c'], ...
     [path, 'mxEvaluateSourceTopography1d.c']};
@@ -157,13 +157,13 @@ srcfile = {[path, 'mxEvaluateFlux2d.c'], ...
     [path, 'mxEvaluateSourceTopography2d.c']};
 FuncHandle(path, srcfile, libfile);
 
-path = 'Application/SWE/SWE2d/@SWEPreBlanaced2d/private/';
+path = 'Application/SWE/SWE2d/@SWEPreBalanced2d/private/';
 libfile = {};
 srcfile = {[path, 'mxEvaluateFlux2d.c'], ...
     [path, 'mxEvaluateSourceTopography2d.c']};
 FuncHandle(path, srcfile, libfile);
 
-path = 'Application/SWE/SWE2d/@SWEWDPreBlanaced2d/private/';
+path = 'Application/SWE/SWE2d/@SWEWDPreBalanced2d/private/';
 libfile = {};
 srcfile = {[path, 'mxUpdateWDWetDryState.c'], ...
     [path, 'mxEvaluateSourceTopography2d.c'], ...

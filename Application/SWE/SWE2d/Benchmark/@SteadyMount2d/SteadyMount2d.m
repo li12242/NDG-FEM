@@ -1,4 +1,4 @@
-classdef SteadyMount2d < SWEWDPreBlanaced2d
+classdef SteadyMount2d < SWEWDPreBalanced2d
     
     properties( Constant )
         %> wet/dry depth threshold
@@ -18,7 +18,7 @@ classdef SteadyMount2d < SWEWDPreBlanaced2d
     methods
         function obj = SteadyMount2d( N, M, cellType )
             [ mesh ] = makeUniformMesh(N, M, cellType);
-            obj = obj@SWEWDPreBlanaced2d();
+            obj = obj@SWEWDPreBalanced2d();
             obj.N = N;
             obj.M = M;
             obj.initPhysFromOptions( mesh );
@@ -26,7 +26,7 @@ classdef SteadyMount2d < SWEWDPreBlanaced2d
         end
         
         DrawFluxError( obj );
-        CoutourFlux( obj );
+        ContourFlux( obj );
         DrawFluxSectionError( obj );
     end
     

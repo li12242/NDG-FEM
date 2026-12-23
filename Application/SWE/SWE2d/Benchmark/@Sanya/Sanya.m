@@ -1,4 +1,4 @@
-classdef Sanya < SWEWDPreBlanaced2d
+classdef Sanya < SWEWDPreBalanced2d
     
     properties(Constant)
         %> wet/dry depth threshold
@@ -22,7 +22,7 @@ classdef Sanya < SWEWDPreBlanaced2d
     
     methods
         function obj = Sanya( N )
-            obj = obj@SWEWDPreBlanaced2d();
+            obj = obj@SWEWDPreBalanced2d();
             obj.N = N;
             gmshFile = [ fileparts( mfilename('fullpath') ), '/mesh/sanya0111.msh' ];
             mesh = makeGmshFileUMeshUnion2d( N, gmshFile );

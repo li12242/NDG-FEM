@@ -1,4 +1,4 @@
-function EvaluaetNodeCoor( obj, Nh, Nz )
+function EvaluateNodeCoor( obj, Nh, Nz )
     
     [ Nph, r1, s1 ] = tri_node_coor_func( Nh );
     [ Npz, t1 ] = line_node_coor_func( Nz );
