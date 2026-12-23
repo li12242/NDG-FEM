@@ -25,3 +25,6 @@ fig/
 *.xlsx
 *.tif
 *.html
+
+# per-case result folders written by matSolve into the cwd (<case>.<m>-<N>/)
+*.[0-9]*-[0-9]*/
