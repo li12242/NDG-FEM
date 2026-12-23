@@ -15,10 +15,11 @@ classdef StdCellTest < matlab.unittest.TestCase
         type = {...
             enumStdCell.Line, ...
             enumStdCell.Tri, ...
-            enumStdCell.Quad
+            enumStdCell.Quad, ...
+            enumStdCell.PrismTri
             }
         %> test cell orders
-        order = { 3,4,5 }
+        order = { 3,4,5,3 }
     end
     
     properties(Constant)
@@ -40,6 +41,10 @@ classdef StdCellTest < matlab.unittest.TestCase
     
     methods(Test, ParameterCombination = 'sequential')
         function test_point_coor(test)
+            % the reference node coordinates are only available for the
+            % 1-D and 2-D cells
+            test.assumeFalse(test.cell.type == enumStdCell.PrismTri, ...
+                'no reference coordinate data for prism cells');
             [r_ext, s_ext, t_ext] = get_ext_coor(test.cell);
             test.verifyEqual(test.cell.r, r_ext, 'AbsTol', test.tol);
             test.verifyEqual(test.cell.s, s_ext, 'AbsTol', test.tol);
@@ -55,6 +60,12 @@ classdef StdCellTest < matlab.unittest.TestCase
         %> \f$ \l_{fi}^{\partial \Omega} \f$ are the nodal basis function
         %> of the boundary cell, and on the interpolation nodel \f$(r_{fi})\f$.
         function test_edge_basis_val(test)
+            % the facial basis identity does not extend to the prism
+            % cells: their side faces are spanned by the product of the
+            % horizontal and the vertical basis, which differs from the
+            % tensor-product basis of the facial quad cell
+            test.assumeFalse(test.cell.type == enumStdCell.PrismTri, ...
+                'facial basis identity not defined for prism cells');
             facetype = test.cell.faceType;
             for f = 1:test.cell.Nface
                 bcell = getStdCell(test.cell.N, facetype(f));
@@ -75,6 +86,10 @@ classdef StdCellTest < matlab.unittest.TestCase
         end
         
         function test_vand_matrix(test)
+            % the reference Vandermonde matrices are only available for
+            % the 1-D and 2-D cells
+            test.assumeFalse(test.cell.type == enumStdCell.PrismTri, ...
+                'no reference Vandermonde data for prism cells');
             [ vand_ext ] = get_ext_vandmatrix(test.cell);
             test.verifyEqual(test.cell.V, vand_ext, 'AbsTol', test.tol);
         end
@@ -112,6 +127,15 @@ classdef StdCellTest < matlab.unittest.TestCase
                             int_val, ext_val, 'AbsTol', test.tol );
                     end
                 case enumStdCell.Quad
+                case enumStdCell.PrismTri
+                    % the reference prism is the right triangle with the
+                    % vertices (-1,-1), (1,-1), (-1,1) extruded in t, so
+                    % the volume is 4 and the centroid is (-1/3,-1/3,0)
+                    test.verifyEqual(sum(w), test.cell.LAV, ...
+                        'AbsTol', test.tol);
+                    test.verifyEqual(sum(w.*r), -4/3, 'AbsTol', test.tol);
+                    test.verifyEqual(sum(w.*s), -4/3, 'AbsTol', test.tol);
+                    test.verifyEqual(sum(w.*t), 0.0, 'AbsTol', test.tol);
             end
         end% func
         
@@ -120,9 +144,18 @@ classdef StdCellTest < matlab.unittest.TestCase
             N = test.cell.N;
             w = test.cell.wq;
             V = zeros(test.cell.Nq, test.cell.Np);
+            isPrism = (test.cell.type == enumStdCell.PrismTri);
             for n = 1:test.cell.Np
-                V(:, n) = test.cell.orthogonal_func(...
-                    N, n, test.cell.rq, test.cell.sq, test.cell.tq);
+                if isPrism
+                    % the prism basis takes the horizontal and the
+                    % vertical orders separately
+                    V(:, n) = test.cell.orthogonal_func(...
+                        N, test.cell.Nz, n, test.cell.rq, test.cell.sq, ...
+                        test.cell.tq);
+                else
+                    V(:, n) = test.cell.orthogonal_func(...
+                        N, n, test.cell.rq, test.cell.sq, test.cell.tq);
+                end
             end
             
             % the maximum exact integral degree of polynomial
@@ -134,8 +167,21 @@ classdef StdCellTest < matlab.unittest.TestCase
                         continue;
                     end
                     temp = sum( w.*V(:,i).*V(:,j) );
-                    test.verifyEqual( temp, double(i==j), ...
-                        'AbsTol', test.tol );
+                    if isPrism
+                        % the vertical Legendre basis of the prism cells
+                        % is orthogonal but not normalized, so the
+                        % diagonal entries are positive constants
+                        % instead of one
+                        if (i == j)
+                            test.verifyGreaterThan( temp, 0.0 );
+                        else
+                            test.verifyEqual( temp, 0.0, ...
+                                'AbsTol', test.tol );
+                        end
+                    else
+                        test.verifyEqual( temp, double(i==j), ...
+                            'AbsTol', test.tol );
+                    end
                 end
             end
         end% func
