@@ -45,7 +45,6 @@ function p = localGenpath( folder )
 %LOCALGENPATH genpath without the pure data/output folders, which only hold
 % mesh files and simulation results and would pollute the MATLAB path.
 excluded = {'mesh', 'result', 'fig', 'tide', 'HybridMesh', ...
-    'tri1000', 'quad500', 'tri_1000', 'quad_500', ...
     'triMesh', 'triMeshLai', 'quadMesh'};
 parts = strsplit( genpath(folder), pathsep );
 keep = true( size(parts) );
