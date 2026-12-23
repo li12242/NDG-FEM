@@ -18,3 +18,10 @@ html
 doc/html
 debug
 NdgMex
+# Simulation and post-processing outputs (keep inputs/benchmarks tracked)
+result/
+fig/
+*.xls
+*.xlsx
+*.tif
+*.html
