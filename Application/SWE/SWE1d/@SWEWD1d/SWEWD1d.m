@@ -41,8 +41,8 @@ classdef SWEWD1d < SWEPreBlanaced1d
 %                 fphys{m}(:, ind1, 1) = fphys{m}(:, ind1, 1)*( 1 + neg/pos );
 %                 fphys{m}(:, ~ind1, 1) = 0.0;
 %                 
-%                 flg = (mesh.EToR == int8( NdgRegionType.PartialWetDamBreak ) ) ...
-%                     | (mesh.EToR == int8( NdgRegionType.PartialWetFlood ));
+%                 flg = (mesh.EToR == int8( enumSWERegion.PartialWetDamBreak ) ) ...
+%                     | (mesh.EToR == int8( enumSWERegion.PartialWetFlood ));
 %                 temp = mesh.cell.V \ fphys{m}(:, flg, 1);
 %                 temp(3:end, :) = 0;
 %                 fphys{m}(:, flg, 1) = mesh.cell.V * temp;
@@ -76,7 +76,7 @@ classdef SWEWD1d < SWEPreBlanaced1d
                 pflg = (~dblg) & pwlg;
                 mesh.EToR( pdblg ) = int8( enumSWERegion.PartialWetDamBreak );
                 mesh.EToR( pflg ) = int8( enumSWERegion.PartialWetFlood );
-                %mesh.EToR( flg ) = int8( NdgRegionType.PartialWet );
+                %mesh.EToR( flg ) = int8( enumSWERegion.PartialWet );
             end
         end% func
     end

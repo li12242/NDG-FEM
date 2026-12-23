@@ -33,7 +33,7 @@ end
 
 function [ mesh ] = makeUniformMesh( N )
 xlim = [-1, 1];
-bcType = [NdgEdgeType.ZeroGrad, NdgEdgeType.ZeroGrad];
+bcType = [enumBoundaryCondition.ZeroGrad, enumBoundaryCondition.ZeroGrad];
 [ mesh ] = makeUniformMesh1d( N, xlim, 2, bcType );
 end
 

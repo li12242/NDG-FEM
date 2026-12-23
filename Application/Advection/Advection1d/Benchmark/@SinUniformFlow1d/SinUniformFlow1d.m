@@ -26,11 +26,10 @@ classdef SinUniformFlow1d < AdvAbstractConstFlow1d
             outputIntervalNum = 50;
             option('startTime') = 0.0;
             option('finalTime') = 24;
-            option('obcType') = NdgBCType.None;
-            option('outputIntervalType') = NdgIOIntervalType.DeltaTime;
+            option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = 2.4/outputIntervalNum;
-            option('outputNetcdfCaseName') = mfilename;
-            option('temporalDiscreteType') = NdgTemporalDiscreteType.RK45;
+            option('outputCaseName') = mfilename;
+            option('temporalDiscreteType') = enumTemporalDiscrete.RK45;
             
             dt = nan;
             for m = 1:obj.Nmesh
@@ -38,9 +37,9 @@ classdef SinUniformFlow1d < AdvAbstractConstFlow1d
                     min( obj.meshUnion(m).LAV )./obj.u0./(2*obj.N + 1) );
             end
             option('timeInterval') = dt;
-            option('equationType') = NdgDiscreteEquationType.Strong;
-            option('integralType') = NdgDiscreteIntegralType.QuadratureFree;
-            option('limiterType') = NdgLimiterType.None;
+            option('equationType') = enumDiscreteEquation.Strong;
+            option('integralType') = enumDiscreteIntegral.QuadratureFree;
+            option('limiterType') = enumLimiter.None;
         end
         
         function [ fext ] = getExtFunc( obj, mesh, time )
@@ -53,6 +52,6 @@ end
 
 function [ mesh ] = makeUniformMesh( N, M )
 xlim = [0, 2*pi];
-bcType = [NdgEdgeType.Clamped, NdgEdgeType.Clamped];
+bcType = [enumBoundaryCondition.Clamped, enumBoundaryCondition.Clamped];
 [ mesh ] = makeUniformMesh1d( N, xlim, M, bcType );
 end

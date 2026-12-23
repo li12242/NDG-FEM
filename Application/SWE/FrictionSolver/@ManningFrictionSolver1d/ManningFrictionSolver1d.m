@@ -15,7 +15,7 @@ classdef ManningFrictionSolver1d < AbstractFrictionTermSolver
             for m = 1:physObj.Nmesh
                 
                 mesh = physObj.meshUnion(m);
-                ind = (mesh.EToR == int8(NdgRegionType.Wet));
+                ind = (mesh.EToR == int8(enumSWERegion.Wet));
                 
                 qn  = abs( fphys{m}(:,ind,2) );
                 % frhs = frhs - rhu   

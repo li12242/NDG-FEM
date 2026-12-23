@@ -108,7 +108,7 @@ elseif(type == enumStdCell.Quad)
     mesh = makeUniformQuadMesh(N, [0, 1], [0, 1], M, M, bctype);
 else
     msgID = [mfile, ':inputCellTypeError'];
-    msgtext = 'The input cell type should be NdgCellType.Tri or NdgCellType.Quad.';
+    msgtext = 'The input cell type should be enumStdCell.Tri or enumStdCell.Quad.';
     ME = MException(msgID, msgtext);
     throw(ME);
 end

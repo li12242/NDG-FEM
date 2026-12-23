@@ -44,10 +44,16 @@ classdef NdgPhys < handle
     
     properties( SetAccess = protected )
         %> setting options
-        option = containers.Map();
+        option
     end
     
     methods( Access = public )
+        
+        function obj = NdgPhys()
+            % a handle-typed property default would be shared between
+            % all instances, so create a fresh option map per instance
+            obj.option = containers.Map();
+        end
         
         %> @brief Initial function
         %> This function will set the solver's mesh objects and initialize

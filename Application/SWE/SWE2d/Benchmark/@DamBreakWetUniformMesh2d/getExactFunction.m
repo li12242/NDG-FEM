@@ -33,6 +33,7 @@ end
 %> @author li12242, Tianjin University, li12242@tju.edu.cn
 %======================================================================
 function [ h, u ] = getExactDamBreak1d(obj, mesh, x, time)
+time = max(time, realmin); % guard division by zero at time == 0
 hr  = obj.h1;
 hl  = obj.h0;
 xc    = obj.damPosition;

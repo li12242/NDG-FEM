@@ -24,7 +24,7 @@ classdef UVWindTermSolver < AbstractWindTermSolver
             for m = 1:physClass.Nmesh
                 
                 mesh = physClass.meshUnion(m);
-                ind = (mesh.EToR == int8(NdgRegionType.Wet));
+                ind = (mesh.EToR == int8(enumSWERegion.Wet));
 
                 
                 w10 = sqrt(fphys{m}(:,:,7).*fphys{m}(:,:,7)+fphys{m}(:,:,8).*fphys{m}(:,:,8));

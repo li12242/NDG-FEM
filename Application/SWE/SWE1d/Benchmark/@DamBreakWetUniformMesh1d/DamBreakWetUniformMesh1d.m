@@ -36,16 +36,15 @@ classdef DamBreakWetUniformMesh1d < SWEConventional1d
             outputIntervalNum = 50;
             option('startTime') = 0.0;
             option('finalTime') = ftime;
-            option('obcType') = NdgBCType.None;
-            option('outputIntervalType') = NdgIOIntervalType.DeltaTime;
+            option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = ftime/outputIntervalNum;
-            option('outputNetcdfCaseName') = mfilename;
-            option('temporalDiscreteType') = NdgTemporalDiscreteType.RK45;
-            option('limiterType') = NdgLimiterType.TVB;
+            option('outputCaseName') = mfilename;
+            option('temporalDiscreteType') = enumTemporalDiscrete.RK45;
+            option('limiterType') = enumLimiter.TVB;
             option('limiterParameter') = 1e-4;
-            option('equationType') = NdgDiscreteEquationType.Strong;
-            option('integralType') = NdgDiscreteIntegralType.QuadratureFree;
-            option('NumFluxType') = SWENumFluxType.ROE;
+            option('equationType') = enumDiscreteEquation.Strong;
+            option('integralType') = enumDiscreteIntegral.QuadratureFree;
+            option('NumFluxType') = enumSWENumFlux.ROE;
         end
         
         function [ fext ] = getExactFunction( obj, time )
@@ -64,6 +63,7 @@ classdef DamBreakWetUniformMesh1d < SWEConventional1d
 end
 
 function [h, u] = getExtFunc1d(obj, x, time)
+time = max(time, realmin); % guard division by zero at time == 0
 h = zeros(size(x));
 u = zeros(size(x));
 temp = (x - obj.x0)/time;
@@ -80,7 +80,7 @@ end
 
 function [ mesh ] = makeUniformMesh( N, M )
 xlim = [0, 1000];
-bcType = [NdgEdgeType.ZeroGrad, NdgEdgeType.ZeroGrad];
+bcType = [enumBoundaryCondition.ZeroGrad, enumBoundaryCondition.ZeroGrad];
 [ mesh ] = makeUniformMesh1d( N, xlim, M, bcType );
 end
 

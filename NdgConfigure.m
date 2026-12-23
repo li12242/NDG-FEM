@@ -123,6 +123,12 @@ srcfile = {[path, 'mxEvaluateFlux1d.c'], ...
     [path, 'mxEvaluateSourceTopography1d.c']};
 FuncHandle(path, srcfile, libfile);
 
+path = 'Application/SWE/SWE1d/@SWEWD1d/private/';
+libfile = {};
+srcfile = {[path, 'mxEvaluateFlux1d.c'], ...
+    [path, 'mxEvaluateSourceTopography1d.c']};
+FuncHandle(path, srcfile, libfile);
+
 % SWE2d
 path = 'Application/SWE/SWE2d/@SWEAbstract2d/private/';
 CFLAGS = [CFLAGS, ' -I', path, ' '];
@@ -249,6 +255,9 @@ switch computer('arch')
             num2str(parallelThreadNum), ' '];
         LDFLAGS = [LDFLAGS, ' -fopenmp'];
     case 'glnxa64'
+        CFLAGS = [CFLAGS,' -fopenmp -DDG_THREADS=', ...
+            num2str(parallelThreadNum), ' '];
+        LDFLAGS = [LDFLAGS, ' -lmwblas -lgomp -fopenmp'];
 end
 end
 

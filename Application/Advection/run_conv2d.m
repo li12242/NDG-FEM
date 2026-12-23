@@ -9,7 +9,7 @@ function run_conv2d
 order = [1, 2, 3];
 ne = [20, 40, 60];
 len = 1./ne;
-type = NdgCellType.Quad;
+type = enumStdCell.Quad;
 
 Nmesh = numel(ne);
 Ndeg = numel(order);

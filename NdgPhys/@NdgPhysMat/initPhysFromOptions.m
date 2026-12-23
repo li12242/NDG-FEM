@@ -12,6 +12,11 @@ function initPhysFromOptions( obj, mesh )
             Nfp = mesh(m).BoundaryEdge.Nfp;
             Ne = mesh(m).BoundaryEdge.Ne;
             obj.fext{m} = zeros( Nfp, Ne, obj.Nfield );
+        elseif ( mesh(m).type == enumMeshDim.One )
+            % the 1d solvers use the legacy face-node API and expect the
+            % external field on the whole mesh nodes
+            Np = mesh(m).cell.Np;
+            obj.fext{m} = zeros( Np, mesh(m).K, obj.Nfield );
         end
     end
 

@@ -9,6 +9,11 @@ classdef NdgQuadFreeStrongFormSolver < handle
         tx, ty, tz
         %> determination of Jacobian matrix
         J
+        %> outward normal vector and surface Jacobian (1d only)
+        nx
+        Js
+        %> lift matrix (1d only)
+        LIFT
     end
     
     methods
@@ -28,6 +33,9 @@ classdef NdgQuadFreeStrongFormSolver < handle
             obj.ty = cell_struct;
             obj.tz = cell_struct;
             obj.J = cell_struct;
+            obj.nx = cell_struct;
+            obj.Js = cell_struct;
+            obj.LIFT = cell_struct;
             % obj.nx = cell_struct;
             % obj.ny = cell_struct;
             % obj.nz = cell_struct;
@@ -43,6 +51,13 @@ classdef NdgQuadFreeStrongFormSolver < handle
                 obj.sx{m} = mesh.sx; obj.sy{m} = mesh.sy; obj.sz{m} = mesh.sz;
                 obj.tx{m} = mesh.tx; obj.ty{m} = mesh.ty; obj.tz{m} = mesh.tz;
                 obj.J{m} = mesh.J;
+                
+                % the 1d solvers still rely on the legacy face-node API
+                if ( mesh.type == enumMeshDim.One )
+                    [ obj.nx{m} ] = mesh.cell.assembleNormalVector( mesh.x, mesh.y, mesh.z );
+                    [ obj.Js{m} ] = ones( mesh.cell.TNfp, mesh.K );
+                    [ obj.LIFT{m} ] = NdgQuadFreeStrongFormSolver.assembleLiftMatrix( mesh.cell );
+                end
                 % [ obj.rx{m}, obj.ry{m}, obj.rz{m}, ...
                 %     obj.sx{m}, obj.sy{m}, obj.sz{m}, ...
                 %     obj.tx{m}, obj.ty{m}, obj.tz{m}, obj.J{m} ] ...
@@ -51,31 +66,23 @@ classdef NdgQuadFreeStrongFormSolver < handle
         end
     end
     
-    % methods( Static, Access = private )
-    %     function [ rx, ry, rz, sx, sy, sz, tx, ty, tz, J ] = assembleJacobianFactor( mesh )
-    %         [ rx, ry, rz, sx, sy, sz, tx, ty, tz, J ] ...
-    %             = mesh.cell.assembleJacobianMatrix( mesh.x, mesh.y, mesh.z );
-    %     end
-        
-    %     function [ nx, ny, nz, Js ] = assembleNormalVector( mesh )
-    %         [ nx, ny, nz, Js ] = mesh.cell.assembleNormalVector( mesh.x, mesh.y, mesh.z );
-    %     end
-        
-    %     function LIFT = assembleLiftMatrix( cell )
-    %         Mes = zeros(cell.Np, cell.TNfp);
-    %         sk = 1;
-    %         for f = 1:cell.Nface
-    %             fcell = getStdCell(cell.N, cell.faceType(f));
-    %             row = cell.Fmask(:, f);
-    %             row = row(row ~= 0);
-    %             for n = 1:fcell.Np
-    %                 Mes(row, sk) = fcell.M(:, n);
-    %                 sk = sk + 1;
-    %             end
-    %         end
-    %         LIFT = cell.invM * Mes;
-    %     end
-    % end
+    methods( Static )
+        function LIFT = assembleLiftMatrix( cell )
+            % Lift matrix for 1d line cells: each face is a single node
+            % with unit face mass.
+            Mes = zeros(cell.Np, cell.TNfp);
+            sk = 1;
+            for f = 1:cell.Nface
+                row = cell.Fmask(:, f);
+                row = row(row ~= 0);
+                for n = 1:cell.Nfp(f)
+                    Mes(row(n), sk) = 1;
+                    sk = sk + 1;
+                end
+            end
+            LIFT = cell.invM * Mes;
+        end
+    end
     
 end
 

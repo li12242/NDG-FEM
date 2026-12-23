@@ -14,7 +14,9 @@ EToV = [ 1:(Nv - 1); 2:Nv ];
 EToR = enumRegion.Normal * ones( K, 1, 'int8' );
 
 stdcell = StdLine( N );
-mesh = NdgMesh1d(stdcell, Nv, vx, K, EToV, EToR);
+% boundary vertices and their boundary condition types
+BCToV = [1, Nv; double( bcType(1) ), double( bcType(2) )];
+mesh = NdgMesh1d(stdcell, Nv, vx, K, EToV, EToR, BCToV);
 % mesh = makeMeshUnion( Nmesh, meshLine{:} );
 end
 

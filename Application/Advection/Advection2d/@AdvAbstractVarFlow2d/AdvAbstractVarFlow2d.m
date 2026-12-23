@@ -17,6 +17,11 @@ classdef AdvAbstractVarFlow2d < NdgPhysMat
     
     methods ( Hidden )
         
+        function [ fm, fp ] = matEvaluateSurfValue( obj, edge, fphys )
+            % edge-based surface value used by the edge-type solvers
+            [ fm, fp ] = edge.matEvaluateSurfValue( fphys );
+        end
+        
         function [ E, G ] = matEvaluateFlux( obj, mesh, fphys )
             E = fphys(:,:,2) .* fphys(:,:,1);
             G = fphys(:,:,3) .* fphys(:,:,1);

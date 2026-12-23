@@ -3,7 +3,7 @@ function run_wd2d
 order = [1, 2];
 ne = [20, 40, 60];
 len = 1./ne;
-type = NdgCellType.Tri;
+type = enumStdCell.Tri;
 
 Nmesh = numel(ne);
 Ndeg = numel(order);
@@ -25,7 +25,7 @@ color = {'b', 'r', 'g', 'm'};
 marker = {'o', 's', '^', '*'};
 linestyle = '--';
 
-wd1 = WaterDrop2d(3, 120, NdgCellType.Quad);
+wd1 = WaterDrop2d(3, 120, enumStdCell.Quad);
 wd1.matSolve;
 wd1pos = makeNdgPostProcessFromNdgPhys( wd1 );
 for n = 1:Ndeg

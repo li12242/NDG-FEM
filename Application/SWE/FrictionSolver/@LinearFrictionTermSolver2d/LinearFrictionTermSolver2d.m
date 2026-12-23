@@ -16,7 +16,7 @@ classdef LinearFrictionTermSolver2d < AbstractFrictionTermSolver
             for m = 1:physClass.Nmesh
                 
                 mesh = physClass.meshUnion(m);
-                ind = (mesh.EToR == int8(NdgRegionType.Wet));
+                ind = (mesh.EToR == int8(enumSWERegion.Wet));
                 
                 % frhs = frhs - rhu   
                 physClass.frhs{m}(:,ind,2) = physClass.frhs{m}(:,ind,2)...

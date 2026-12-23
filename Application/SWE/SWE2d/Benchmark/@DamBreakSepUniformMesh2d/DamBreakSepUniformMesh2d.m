@@ -56,7 +56,6 @@ classdef DamBreakSepUniformMesh2d < SWEPreBlanaced2d
             outputIntervalNum = 50;
             option('startTime') = 0.0;
             option('finalTime') = ftime;
-            option('temporalDiscreteType') = enumTemproalInterval.DeltaTime;
             option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = ftime/outputIntervalNum;
             option('outputCaseName') = mfilename;
@@ -83,7 +82,7 @@ classdef DamBreakSepUniformMesh2d < SWEPreBlanaced2d
                 atemp = zeros( mesh.cell.Np, mesh.K);
                 utemp = zeros( mesh.cell.Np, mesh.K);
                 mesh = obj.meshUnion(m);
-                spe = (mesh.x - obj.damPosition)/time;
+                spe = (mesh.x - obj.damPosition)/max(time, realmin); % guard div-by-0 at time == 0
                 
                 ind = (spe <= obj.ul - al);
                 atemp( ind ) = sqrt( obj.hl * obj.gra );
@@ -126,7 +125,7 @@ elseif(type == enumStdCell.Quad)
     mesh = makeUniformQuadMesh(N, [-200, 400], [-10, 10], M, 2, bctype);
 else
     msgID = [mfile, ':inputCellTypeError'];
-    msgtext = 'The input cell type should be NdgCellType.Tri or NdgCellType.Quad.';
+    msgtext = 'The input cell type should be enumStdCell.Tri or enumStdCell.Quad.';
     ME = MException(msgID, msgtext);
     throw(ME);
 end

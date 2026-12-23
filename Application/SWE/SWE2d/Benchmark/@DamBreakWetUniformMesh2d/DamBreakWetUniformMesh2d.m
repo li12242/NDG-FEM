@@ -60,7 +60,6 @@ classdef DamBreakWetUniformMesh2d < SWEConventional2d
             outputIntervalNum = 50;
             option('startTime') = 0.0;
             option('finalTime') = ftime;
-            option('temporalDiscreteType') = enumTemproalInterval.DeltaTime;
             option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = ftime/outputIntervalNum;
             option('outputCaseName') = mfilename;
@@ -90,7 +89,7 @@ elseif(type == enumStdCell.Quad)
         M, 2, bctype, 500, 0, theta );
 else
     msgID = 'DamBreakDryUniformMesh:inputCellTypeError';
-    msgtext = 'The input cell type should be NdgCellType.Tri or NdgCellType.Quad.';
+    msgtext = 'The input cell type should be enumStdCell.Tri or enumStdCell.Quad.';
     ME = MException(msgID, msgtext);
     throw(ME);
 end

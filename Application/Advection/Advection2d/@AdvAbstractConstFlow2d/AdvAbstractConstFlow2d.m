@@ -28,10 +28,15 @@ classdef AdvAbstractConstFlow2d < NdgPhysMat
             end
         end
         
+        function [fm, fp] = matEvaluateSurfValue( obj, edge, fphys )
+            % edge-based surface value used by the edge-type solvers
+            [fm, fp] = edge.matEvaluateSurfValue( fphys );
+        end
+        
         function [fm, fp] = matEvaluateSurfaceValue( obj, mesh, fphys, fext )
             fm = fphys( mesh.eidM );
             fp = fphys( mesh.eidP );
-            ind = ( mesh.eidtype == int8(NdgEdgeType.Clamped) );
+            ind = ( mesh.eidtype == int8(enumBoundaryCondition.Clamped) );
             fp(ind) = 0;
         end
         
