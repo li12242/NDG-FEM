@@ -10,9 +10,15 @@ classdef NdgQuadFreeWeakFormSolver < NdgQuadFreeStrongFormSolver
         function obj = NdgQuadFreeWeakFormSolver( phys )
             obj = obj@NdgQuadFreeStrongFormSolver( phys );
             
+            % the weak form integrates by parts, so the volume term acts
+            % with the transposed derivative matrix followed by the mass
+            % matrix, M^{-1} * D' * M (mirroring the Gauss-quadrature
+            % weak-form solver, which transposes D' and applies M^{-1}
+            % in the RHS assembly)
             for m = 1:phys.Nmesh
                 mesh = phys.meshUnion( m );
-                [ obj.Dr{m}, obj.Ds{m}, obj.Dt{m} ] = obj.assembleDerivativeMatrix( mesh.cell );
+                [ obj.Dr{m}, obj.Ds{m}, obj.Dt{m} ] ...
+                    = obj.assembleDerivativeMatrix( mesh.cell );
                 [ obj.M{m} ] = mesh.cell.M;
             end
         end
@@ -20,16 +26,9 @@ classdef NdgQuadFreeWeakFormSolver < NdgQuadFreeStrongFormSolver
     
     methods( Static )
         function [Dr, Ds, Dt] = assembleDerivativeMatrix( cell )
-            Vr = zeros(cell.Np, cell.Np);
-            Vs = zeros(cell.Np, cell.Np);
-            Vt = zeros(cell.Np, cell.Np);
-            for n = 1:cell.Np
-                [Vr(:, n), Vs(:, n), Vt(:, n)] = cell.orthogonal_derivative_func...
-                    (n, cell.r, cell.s, cell.t);
-            end
-            Dr = (cell.V * Vr');
-            Ds = (cell.V * Vs');
-            Dt = (cell.V * Vt');
+            Dr = cell.invM * cell.Dr';
+            Ds = cell.invM * cell.Ds';
+            Dt = cell.invM * cell.Dt';
         end
     end
     
