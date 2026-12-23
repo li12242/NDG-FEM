@@ -1,16 +1,27 @@
+%> @brief The abstract Barth-Jespersen limiter class.
+%
+%> The class assembles the vertex-to-cell connectivity and the edge
+%> weights shared by the Barth-Jespersen limiters, and leaves the
+%> limiter function itself (matLimit) to the concrete subclasses.
+% ======================================================================
+%> This class is part of the NDG-FEM software.
+%> @author li12242, Tianjin University, li12242@tju.edu.cn
+% ======================================================================
 classdef NdgBJAbstract < NdgAbstractLimiter
     
     properties
         %> Number of vertices
         Nv
         %> number of cells connecting at each vertex
-        Ncv
+        Nvc
         %> maximum number of cells connecting at one vertex
-        NcMax
+        Nvcmax
         %> cell index containing each vertex
         VToK
         %> mesh index of cells containing each vertex
         VToM
+        %> reconstruction weights of each cell connecting to the vertex
+        VToW
         %> integral weights on the facial nodes
         ws
     end
@@ -19,54 +30,15 @@ classdef NdgBJAbstract < NdgAbstractLimiter
         function obj = NdgBJAbstract( mesh )
             obj = obj@NdgAbstractLimiter( mesh );
             obj.Nv = mesh(1).Nv; % number of vertex in each mesh is equal
-            [ obj.NcMax, obj.Ncv, obj.VToK, obj.VToM ] = ...
+            [ obj.Nvcmax, obj.Nvc, obj.VToK, obj.VToM, obj.VToW ] = ...
                 assembleVertexCellConnect( obj );
-            obj.ws = assembleEdgeWeiths( obj );
+            obj.ws = assembleEdgeWeights( obj );
         end
     end
     
-    methods ( Abstract )
-        %> \brief A cell storing the 
-        ws = assembleEdgeWeiths( obj )
-    end
-    
-    methods( Hidden )
-        
-        [ fvmin, fvmax, cvar ] = matEvaluateVertAverage( obj, fphys, fieldId );
-        
-%         function [ cmean, cmax, cmin ] = accessCellExtrema( obj, fphys, fldId )
-%             cmax = cell( obj.Nmesh, 1 );
-%             cmin = cell( obj.Nmesh, 1 );
-%             
-%             cmean = cell( obj.Nmesh, 1 );
-%             for m = 1:obj.Nmesh
-%                 cmean{m} = obj.meshUnion(m).GetMeshAverageValue...
-%                     ( fphys{m}(:,:,fldId) );
-%             end
-%             
-%             for m = 1:obj.Nmesh
-%                 mesh = obj.meshUnion(m);
-%                 
-%                 hca = zeros(mesh.cell.Nface, mesh.K);
-%                 ind = ( mesh.EToM == m );
-%                 hca( ind ) = cmean{m}( mesh.EToE( ind ) );
-%                 for e = 1:numel(mesh.edgeUnion)
-%                     edge = mesh.edgeUnion(e);
-%                     m2 = edge.FToM;
-%                     for n = 1:edge.M
-%                         k1 = edge.FToE(1, n);
-%                         k2 = edge.FToE(2, n);
-%                         f1 = edge.FToF(1, n);
-%                         f2 = edge.FToF(1, n);
-%                         
-%                         hca(f1, k1) = cmean{m2}(f2, k2);
-%                     end
-%                 end
-%                 
-%                 cmax{m} = max( [cmean{m}; hca] );
-%                 cmin{m} = min( [cmean{m}; hca] );
-%             end
-%         end
+    methods( Abstract )
+        %> \brief Integral weights on the facial nodes of each mesh
+        ws = assembleEdgeWeights( obj )
     end
     
 end

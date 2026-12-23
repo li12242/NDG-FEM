@@ -28,12 +28,5 @@ classdef NdgVertLimiter < NdgAbstractLimiter
         fphys = matLimit( obj, fphys, fieldId );
     end
     
-    methods( Hidden)%, Access = protected )
-        %> Calculate the averaged, maximum and minimum vertex value
-        [ fvert, fvmin, fvmax, cvar ] = matEvaluateVertAverage( obj, fphys, fieldId );
-        %> Find the cell
-        [ Nvcmax, Nvc, VToK, VToM, VToW ] = assembleVertexCellConnect( obj )
-    end
-    
 end
 

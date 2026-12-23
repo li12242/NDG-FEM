@@ -1,7 +1,15 @@
+%> @brief The 1d Barth-Jespersen limiter (not implemented).
+%
+%> The 1d Barth-Jespersen limiter has never been completed: it relies
+%> on the cell extrema (accessCellExtrema) that is not available, and
+%> calling matLimit would fail with a missing-method error. Fail with
+%> an explicit message instead, so that the unsupported usage is
+%> reported as such.
+% ======================================================================
+%> This class is part of the NDG-FEM software.
+%> @author li12242, Tianjin University, li12242@tju.edu.cn
+% ======================================================================
 classdef NdgBJ1d < NdgBJAbstract
-    
-    properties
-    end
     
     methods
         function obj = NdgBJ1d( mesh )
@@ -9,32 +17,11 @@ classdef NdgBJ1d < NdgBJAbstract
         end
         
         function fphys = matLimit( obj, fphys, fldId )
-            [ cmean, cmax, cmin ] = obj.accessCellExtrema( fphys, fldId );
-            
-            for m = 1:obj.Nmesh
-                temp = fphys{m}(:, :, fldId);
-                fmin = min( temp );
-                fmax = max( temp );
-                
-                ids = ( ( fmax > cmax{m} | fmin < cmin{m} ) ); %...
-                %& ( ( fmax - fmin ) > K.*obj.mesh.LAV ) );
-                if(any(ids))
-                    a = ones(size( temp ));
-                    f_dive = 1./bsxfun(@minus, temp, cmean{m});
-                    ind1 = bsxfun(@gt, temp, cmax{m}); % correction for f_Q > cmean
-                    ind2 = bsxfun(@lt, temp, cmin{m}); % correction for f_Q < cmean
-                    tmp1 = min(1, bsxfun(@times, cmax{m}-cmean{m}, f_dive));
-                    tmp2 = min(1, bsxfun(@times, cmin{m}-cmean{m}, f_dive));
-                    a(ind1) = tmp1(ind1);
-                    a(ind2) = tmp2(ind2);
-                    a = min( a );
-                    % apply slope limiter to selected elements
-                    temp = bsxfun(@plus, cmean{m}, bsxfun(@times, a, 1./f_dive));
-                    fphys{m}(:,ids, fldId) = temp(:, ids);
-                end
-            end
+            msgID = 'NdgBJ1d:NotImplemented';
+            msgtext = ['The 1d Barth-Jespersen limiter is not ', ...
+                'implemented; use the TVB limiter (NdgTVB1d) instead.'];
+            throw( MException( msgID, msgtext ) );
         end% func
     end
     
 end
-

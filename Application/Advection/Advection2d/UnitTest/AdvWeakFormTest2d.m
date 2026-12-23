@@ -145,6 +145,30 @@ classdef AdvWeakFormTest2d < matlab.unittest.TestCase
                 'the weak form must reproduce the strong form' );
         end
 
+        function testOutputFileIsCreatedLazily(testCase)
+            %> building the benchmark must not touch the output file;
+            %> it is created only when the temporal integration starts.
+            cwd = pwd;
+            tmp = tempname;
+            mkdir( tmp );
+            cd( tmp );
+            cleaner = onCleanup( @() cleanUpFolder(cwd, tmp) );
+            
+            adv = AdvRotationShockUniformMesh2d( 2, 8, enumStdCell.Tri );
+            testCase.verifyEqual( numel( dir('**/*.nc') ), 0, ...
+                'constructing the benchmark must not create a NetCDF file' );
+            testCase.verifyTrue( isempty( adv.outputFile ), ...
+                'the output object must stay empty before the solve' );
+            
+            adv.matSolve();
+            files = dir('**/*.nc');
+            testCase.verifyEqual( numel( files ), 1, ...
+                'solving must create exactly one NetCDF file' );
+            testCase.verifyEqual( numel( files ), ...
+                numel( adv.outputFile ), ...
+                'one output file per mesh' );
+        end
+        
         function testRotationShockEndToEnd(testCase)
             %> the default weak-form rotation benchmark must complete
             %> without NaN, keep the density bounded and keep the

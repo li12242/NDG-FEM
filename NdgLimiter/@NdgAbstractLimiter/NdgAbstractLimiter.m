@@ -26,5 +26,12 @@ classdef NdgAbstractLimiter < handle
         fphys = matLimit( obj, fphys, fieldId );
     end
     
+    methods( Hidden )
+        %> Find the vertex-to-cell connectivity of the mesh union
+        [ Nvcmax, Nvc, VToK, VToM, VToW ] = assembleVertexCellConnect( obj )
+        %> Evaluate the vertex averages of the cell means
+        [ fvert, fvmin, fvmax, cvar ] = matEvaluateVertAverage( obj, fphys, fieldId )
+    end
+    
 end
 
