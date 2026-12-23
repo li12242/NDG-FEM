@@ -9,7 +9,7 @@ classdef Sanya < SWEWDPreBlanaced2d
         tideinterval = 600
         %> tidal elevation of open boundary vertices
         tidalFile = ...
-            'Application/SWE/SWE2d/Benchmark/@Sanya/tide/TideElevation.txt'
+            'Application/SWE/SWE2d/Benchmark/@Sanya/tide/TideElevation.TXT'
     end
     
     properties
@@ -27,6 +27,8 @@ classdef Sanya < SWEWDPreBlanaced2d
             gmshFile = [ fileparts( mfilename('fullpath') ), '/mesh/sanya0111.msh' ];
             mesh = makeGmshFileUMeshUnion2d( N, gmshFile );
             obj.initPhysFromOptions( mesh );
+            % load the tidal elevation of the open boundary
+            obj.ReadTideElevation();
         end
         
         OutputOpenBoundaryVertCoor( obj );

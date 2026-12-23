@@ -10,6 +10,7 @@ html
 *.mexmaci64
 *.mexw64
 *.mexw32
+*.mexa64
 *.asv
 *.mat
 *.zip

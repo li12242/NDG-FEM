@@ -18,7 +18,7 @@ classdef AdvRotationShockUniformMesh2d < AdvRotationUniformMesh2d
             outputIntervalNum = 50;
             option('startTime') = 0.0;
             option('finalTime') = 2.4;
-            option('LimiterType') = enumLimiter.Vert;
+            option('limiterType') = enumLimiter.Vert;
             option('outputIntervalType') = enumOutputInterval.DeltaTime;
             option('outputTimeInterval') = 2/outputIntervalNum;
             option('outputCaseName') = mfilename;

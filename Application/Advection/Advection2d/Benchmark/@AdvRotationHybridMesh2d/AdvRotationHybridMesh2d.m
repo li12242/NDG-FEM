@@ -33,7 +33,8 @@ classdef AdvRotationHybridMesh2d < AdvAbstractVarFlow2d
         function err = getNormErr2( obj )
             ftime = obj.getOption('finalTime');
             for m = 1:obj.Nmesh
-                obj.fext{m} = getExtFunc(obj, obj.meshUnion(m), ftime);
+                mesh = obj.meshUnion(m);
+                obj.fext{m} = getExtFunc(obj, mesh.x, mesh.y, ftime);
             end
             err = obj.evaluateNormErr2();
         end% func
@@ -44,7 +45,8 @@ classdef AdvRotationHybridMesh2d < AdvAbstractVarFlow2d
         function [ fphys ] = setInitialField( obj )
             fphys = cell( obj.Nmesh, 1 );
             for m = 1:obj.Nmesh
-                fphys{m} = obj.getExtFunc( obj.meshUnion(m), 0 );
+                mesh = obj.meshUnion(m);
+                fphys{m} = getExtFunc(obj, mesh.x, mesh.y, 0);
             end
         end% func
         
@@ -69,24 +71,25 @@ classdef AdvRotationHybridMesh2d < AdvAbstractVarFlow2d
         end
     end
     
-    methods ( Access = protected, Static )
+    methods ( Access = protected )
         
         %> the exact function
-        function f_ext = getExtFunc( x, y, time )
-            f_ext = zeros( [size(x), 3] );
+        function f_ext = getExtFunc(obj, x, y, time)
+            [ Np, K ] = size( x );
+            f_ext = zeros( Np, K, obj.Nfield );
             
             theta0 = -pi;
-            theta = theta0 + obj.w*time;
+            theta = theta0 + obj.w * time;
             xt = obj.x0 + obj.rd*cos(theta);
             yt = obj.y0 + obj.rd*sin(theta);
-            r2 = sqrt((mesh.x - xt).^2+(mesh.y - yt).^2)./obj.r0;
+            r2 = sqrt( (x - xt).^2+(y - yt).^2 )./obj.r0;
             ind = ( r2 <= 1.0);
-            temp = zeros( mesh.cell.Np, mesh.K );
-            temp(ind) = ( 1+cos(r2(ind)*pi) )./2;
+            temp = zeros( Np, K );
+            temp(ind) = ( 1+cos( r2(ind)*pi ) )./2;
             
             f_ext(:,:,1) = temp;
-            f_ext(:,:,2) = obj.w.* (- mesh.y);
-            f_ext(:,:,3) = obj.w.*( mesh.x );
+            f_ext(:,:,2) = obj.w.* (- y);
+            f_ext(:,:,3) = obj.w.*( x );
         end% func
     end% methods
     

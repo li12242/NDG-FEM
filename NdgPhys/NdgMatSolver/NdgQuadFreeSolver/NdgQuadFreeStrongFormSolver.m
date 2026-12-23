@@ -9,8 +9,10 @@ classdef NdgQuadFreeStrongFormSolver < handle
         tx, ty, tz
         %> determination of Jacobian matrix
         J
-        %> outward normal vector and surface Jacobian (1d only)
+        %> outward normal vector and surface Jacobian (1d/2d mesh-based
+        %> solvers)
         nx
+        ny
         Js
         %> lift matrix (1d only)
         LIFT
@@ -58,6 +60,14 @@ classdef NdgQuadFreeStrongFormSolver < handle
                     [ obj.Js{m} ] = ones( mesh.cell.TNfp, mesh.K );
                     [ obj.LIFT{m} ] = NdgQuadFreeStrongFormSolver.assembleLiftMatrix( mesh.cell );
                 end
+                % the 2d weak-form solvers use the mesh-based face-node API
+                if ( mesh.type == enumMeshDim.Two )
+                    [ obj.nx{m}, obj.ny{m}, ~, obj.Js{m} ] = ...
+                        mesh.cell.assembleNormalVector( mesh.x, mesh.y, mesh.z );
+                    [ obj.LIFT{m} ] = NdgQuadFreeStrongFormSolver.assembleLiftMatrix( mesh.cell );
+                    % build the cached edge-node connection (eidM/eidP)
+                    mesh.assembleEdgeNode();
+                end
                 % [ obj.rx{m}, obj.ry{m}, obj.rz{m}, ...
                 %     obj.sx{m}, obj.sy{m}, obj.sz{m}, ...
                 %     obj.tx{m}, obj.ty{m}, obj.tz{m}, obj.J{m} ] ...
@@ -68,17 +78,25 @@ classdef NdgQuadFreeStrongFormSolver < handle
     
     methods( Static )
         function LIFT = assembleLiftMatrix( cell )
-            % Lift matrix for 1d line cells: each face is a single node
-            % with unit face mass.
+            % Lift matrix for the mesh-based face-node solvers:
+            % LIFT = M^{-1} * Me, where the face load operator Me carries
+            % the face mass matrix of each face (a single unit entry for
+            % point faces, StdLine for 2d line faces).
             Mes = zeros(cell.Np, cell.TNfp);
             sk = 1;
             for f = 1:cell.Nface
+                % the mesh-based solvers are 1d/2d, so the faces are
+                % either points (unit face mass) or lines (StdLine mass)
+                if ( cell.faceType(f) == enumStdCell.Line )
+                    Mb = StdLine( cell.N ).M;
+                else
+                    Mb = 1;
+                end
                 row = cell.Fmask(:, f);
                 row = row(row ~= 0);
-                for n = 1:cell.Nfp(f)
-                    Mes(row(n), sk) = 1;
-                    sk = sk + 1;
-                end
+                Nfp = cell.Nfp(f);
+                Mes(row, sk:(sk+Nfp-1)) = Mb;
+                sk = sk + Nfp;
             end
             LIFT = cell.invM * Mes;
         end

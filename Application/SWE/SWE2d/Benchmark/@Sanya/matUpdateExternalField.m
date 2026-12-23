@@ -5,12 +5,16 @@ function matUpdateExternalField( obj, time, fphys )
 delta = obj.tideinterval;
 for m1 = 1:obj.Nmesh
 %     mesh = obj.meshUnion( m1 );
+    
+    % hold the last sample beyond the tide record
+    Ntime = size( obj.Tide{m1}, 3 );
+    t = min( time, delta*(Ntime-1) );
 
     % time step
-    s1 = floor( time/delta ) + 1;
+    s1 = min( floor( t/delta ) + 1, Ntime - 1 );
     s2 = s1 + 1;
-    alpha1 = ( delta * (s2 - 1) - time ) / delta;
-    alpha2 = ( time - delta * (s1 - 1) ) / delta;
+    alpha1 = ( delta * (s2 - 1) - t ) / delta;
+    alpha2 = ( t - delta * (s1 - 1) ) / delta;
     
     ind = obj.OBEdgeIndex{m1};
     fnT = obj.Tide{m1}(:, :, s1) .* alpha1 + obj.Tide{m1}(:, :, s2) .* alpha2;
