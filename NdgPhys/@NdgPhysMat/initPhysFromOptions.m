@@ -9,12 +9,14 @@ function initPhysFromOptions( obj, mesh )
         K = obj.meshUnion(m).K;
         obj.frhs{m} = zeros( Np, K, obj.Nvar );
         if ~isempty( mesh(m).BoundaryEdge )
+            %> 2d/3d: the external field lives on the boundary edge
+            %> nodes in the boundary-edge order
             Nfp = mesh(m).BoundaryEdge.Nfp;
             Ne = mesh(m).BoundaryEdge.Ne;
             obj.fext{m} = zeros( Nfp, Ne, obj.Nfield );
         elseif ( mesh(m).type == enumMeshDim.One )
-            % the 1d solvers use the legacy face-node API and expect the
-            % external field on the whole mesh nodes
+            %> 1d: the external field is stored on the whole mesh
+            %> nodes, indexed by the legacy face-node API (eidM/eidP)
             Np = mesh(m).cell.Np;
             obj.fext{m} = zeros( Np, mesh(m).K, obj.Nfield );
         end

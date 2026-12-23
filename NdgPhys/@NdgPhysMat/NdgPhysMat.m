@@ -15,6 +15,13 @@ classdef NdgPhysMat < NdgPhys
     
     properties( SetAccess = protected )
         %> cell array for external value fields
+        %
+        %> The layout of the external field depends on the mesh
+        %> dimension: on the 2d/3d meshes it is stored on the
+        %> boundary edge nodes in the boundary-edge order,
+        %> Nfp x Ne x Nfield; on the 1d meshes it is stored on the
+        %> whole mesh nodes, Np x K x Nfield, because the legacy
+        %> 1d face-node indices (eidM/eidP) address the whole mesh.
         fext
         %> output netcdf file objects
         outputFile
