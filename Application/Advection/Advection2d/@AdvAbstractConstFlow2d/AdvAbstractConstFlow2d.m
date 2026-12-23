@@ -19,15 +19,7 @@ classdef AdvAbstractConstFlow2d < NdgPhysMat
     
     methods( Hidden )
         
-        function initPhysFromOptions( obj, mesh )
-            initPhysFromOptions@NdgPhysMat( obj, mesh );
-            finalTime = obj.getOption('finalTime');
-            for m = 1:obj.Nmesh
-                mesh = obj.meshUnion(m);
-                obj.fext{m} = obj.getExtFunc(mesh.x, mesh.y, finalTime);
-            end
-        end
-        
+
         function [fm, fp] = matEvaluateSurfValue( obj, edge, fphys )
             % edge-based surface value used by the edge-type solvers
             [fm, fp] = edge.matEvaluateSurfValue( fphys );

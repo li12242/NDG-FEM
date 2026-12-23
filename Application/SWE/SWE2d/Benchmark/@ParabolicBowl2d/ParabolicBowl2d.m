@@ -40,7 +40,6 @@ classdef ParabolicBowl2d < SWEConventional2d
             end
             obj = obj@SWEConventional2d();
             obj.initPhysFromOptions( mesh );
-            obj.fext = obj.setExtField(  );
         end
         
         function massError( obj )
@@ -91,10 +90,7 @@ classdef ParabolicBowl2d < SWEConventional2d
             fphys = obj.getExactFunction(0);
         end
         
-        function fext = setExtField( obj )
-            fext = getExactFunction(obj, obj.getOption('finalTime') );
-        end
-        
+
         function [ option ] = setOption( obj, option )
             obj.T = 2*pi./sqrt(8*obj.gra*obj.a);
             ftime = obj.T;
@@ -111,6 +107,8 @@ classdef ParabolicBowl2d < SWEConventional2d
             option('integralType') = enumDiscreteIntegral.QuadratureFree;
         end
         
+    end
+    methods
         function fphys = getExactFunction( obj, time )
             w  = sqrt(8*obj.gra.*obj.a);
             temp = obj.X+obj.Y*cos(w*time);

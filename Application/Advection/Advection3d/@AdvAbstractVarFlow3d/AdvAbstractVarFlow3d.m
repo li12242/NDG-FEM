@@ -22,14 +22,7 @@ classdef AdvAbstractVarFlow3d < NdgPhysMat
     end
     
     methods ( Hidden )
-        function initPhysFromOptions( obj, mesh )
-            initPhysFromOptions@NdgPhysMat( obj, mesh );
-            finalTime = obj.getOption('finalTime');
-            for m = 1:obj.Nmesh
-                obj.fext{m} = obj.getExtFunc( obj.meshUnion(m), finalTime );
-            end
-        end
-        
+
         function [ E, G, H ] = matEvaluateFlux( obj, mesh, fphys )
             E = fphys(:,:,2) .* fphys(:,:,1);
             G = fphys(:,:,3) .* fphys(:,:,1);
