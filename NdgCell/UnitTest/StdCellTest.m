@@ -13,9 +13,9 @@ classdef StdCellTest < matlab.unittest.TestCase
     properties(MethodSetupParameter)
         %> test cell types
         type = {...
-            NdgCellType.Line, ...
-            NdgCellType.Tri, ...
-            NdgCellType.Quad
+            enumStdCell.Line, ...
+            enumStdCell.Tri, ...
+            enumStdCell.Quad
             }
         %> test cell orders
         order = { 3,4,5 }
@@ -93,7 +93,7 @@ classdef StdCellTest < matlab.unittest.TestCase
             t = test.cell.tq;
             w = test.cell.wq;
             switch test.cell.type
-                case NdgCellType.Line
+                case enumStdCell.Line
                     for i = 1:(N*2-1)
                         f = r.^i;
                         int_val = sum( w.*f );
@@ -102,7 +102,7 @@ classdef StdCellTest < matlab.unittest.TestCase
                         test.verifyEqual( ...
                             int_val, ext_val, 'AbsTol', test.tol );
                     end
-                case NdgCellType.Tri
+                case enumStdCell.Tri
                     for i = 1:(N*2-1)
                         f = r.^i;
                         int_val = sum( w.*f );
@@ -111,7 +111,7 @@ classdef StdCellTest < matlab.unittest.TestCase
                         test.verifyEqual( ...
                             int_val, ext_val, 'AbsTol', test.tol );
                     end
-                case NdgCellType.Quad
+                case enumStdCell.Quad
             end
         end% func
         
@@ -149,10 +149,10 @@ classdef StdCellTest < matlab.unittest.TestCase
 %             s = test.cell.s;
 %             t = test.cell.t;
 %             switch test.cell.type
-%                 case NdgCellType.Line
+%                 case enumStdCell.Line
 %                     test.verifyEqual( Dr*r, ones(test.cell.Np, 1), ...
 %                         'AbsTol', test.tol );
-%                 case {NdgCellType.Tri, NdgCellType.Quad}
+%                 case {enumStdCell.Tri, enumStdCell.Quad}
 %                     test.verifyEqual( Dr*r, ones(test.cell.Np, 1), ...
 %                         'AbsTol', test.tol );
 %                     test.verifyEqual( Ds*s, ones(test.cell.Np, 1), ...
@@ -172,14 +172,14 @@ end% classdef
 % Ds = zeros(cell.Np, cell.Np);
 % Dt = zeros(cell.Np, cell.Np);
 % switch cell.type
-%     case NdgCellType.Line
+%     case enumStdCell.Line
 %         folder = 'StdLineTest/DrDs_Test/';
 %         Dr = load([folder, 'Dr_', num2str(cell.N), '.cc']);
-%     case NdgCellType.Tri
+%     case enumStdCell.Tri
 %         folder = 'StdTriTest/DrDs_Test/';
 %         Dr = load([folder, 'Dr_', num2str(cell.N), '.cc']);
 %         Ds = load([folder, 'Ds_', num2str(cell.N), '.cc']);
-%     case NdgCellType.Quad
+%     case enumStdCell.Quad
 %         folder = 'StdQuadTest/DrDs_Test/';
 %         Dr = load([folder, 'Dr_', num2str(cell.N), '.cc']);
 %         Ds = load([folder, 'Ds_', num2str(cell.N), '.cc']);
@@ -192,14 +192,14 @@ s_ext = zeros(cell.Np, 1);
 t_ext = zeros(cell.Np, 1);
 
 switch cell.type
-    case NdgCellType.Line
+    case enumStdCell.Line
         folder = 'StdLineTest/Coor_Test/';
         r_ext = load([folder, 'r_', num2str(cell.N), '.cc']);
-    case NdgCellType.Tri
+    case enumStdCell.Tri
         folder = 'StdTriTest/Coor_Test/';
         r_ext = load([folder, 'r_', num2str(cell.N), '.cc']);
         s_ext = load([folder, 's_', num2str(cell.N), '.cc']);
-    case NdgCellType.Quad
+    case enumStdCell.Quad
         folder = 'StdQuadTest/Coor_Test/';
         r_ext = load([folder, 'r_', num2str(cell.N), '.cc']);
         s_ext = load([folder, 's_', num2str(cell.N), '.cc']);
@@ -208,11 +208,11 @@ end% func
 
 function [ V_ext ] = get_ext_vandmatrix(cell)
 switch cell.type
-    case NdgCellType.Line
+    case enumStdCell.Line
         folder = 'StdLineTest/Vand_Test/';
-    case NdgCellType.Tri
+    case enumStdCell.Tri
         folder = 'StdTriTest/Vand_Test/';
-    case NdgCellType.Quad
+    case enumStdCell.Quad
         folder = 'StdQuadTest/Vand_Test/';
 end
 V_ext = load([folder, 'Vand_', num2str(cell.N), '.cc']);
