@@ -7,7 +7,7 @@
 %> { \left( u_h - u_{ext} \right) } } \f$
 %> (Bunya, Kubatko and Westerink, et al., COMPUT METHOD APPL M, 2009)
 %> 
-%> where exact solution should be stored in the properties `fext`, and  
+%> where the exact solution is passed in as the `fext` argument, and
 %> the error are calculated from the formula for each variable field.
 %>
 %> @retval err Vector of the L2 norm error for each variable field.

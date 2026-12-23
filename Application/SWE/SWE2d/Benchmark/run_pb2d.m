@@ -37,11 +37,11 @@ for n = 1:Ndeg
         pb = ParabolicBowl2d( order(n), ne(m), type );
         tic; pb.matSolve(); time(m, n) = toc;
         pos = makeNdgPostProcessFromNdgPhys( pb );
-        tmp = pos.evaluateNormErr2(pb.fphys, pb.fext);
+        tmp = pos.evaluateNormErr2(pb.fphys, pb.getExactFunction(pb.ftime));
         err2(m, n) = tmp(1);
-        tmp = pos.evaluateNormErr1(pb.fphys,pb.fext);
+        tmp = pos.evaluateNormErr1(pb.fphys, pb.getExactFunction(pb.ftime));
         err1(m, n) = tmp(1);
-        tmp = pos.evaluateNormErrInf(pb.fphys, pb.fext);
+        tmp = pos.evaluateNormErrInf(pb.fphys, pb.getExactFunction(pb.ftime));
         errInf(m, n) = tmp(1);
 
     end

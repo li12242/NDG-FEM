@@ -67,6 +67,19 @@ classdef AdvAbstractVarFlow2d < NdgPhysMat
         
     end% methods
     
+    methods ( Access = protected )
+        
+        function matUpdateExternalField( obj, time, fphys )
+            % the external field is evaluated on the boundary edge nodes,
+            % so the Clamped boundary condition can use the true exterior
+            % state instead of the zero initial value
+            for m = 1:obj.Nmesh
+                edge = obj.meshUnion(m).BoundaryEdge;
+                obj.fext{m} = obj.getExtFunc( edge.xb, edge.yb, time );
+            end
+        end
+    end
+    
     methods( Abstract, Access = protected )
         [ fext ] = getExtFunc( obj, x, y, time );
     end

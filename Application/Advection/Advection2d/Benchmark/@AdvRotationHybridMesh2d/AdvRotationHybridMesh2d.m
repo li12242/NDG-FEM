@@ -32,11 +32,9 @@ classdef AdvRotationHybridMesh2d < AdvAbstractVarFlow2d
         
         function err = getNormErr2( obj )
             ftime = obj.getOption('finalTime');
-            for m = 1:obj.Nmesh
-                mesh = obj.meshUnion(m);
-                obj.fext{m} = getExtFunc(obj, mesh.x, mesh.y, ftime);
-            end
-            err = obj.evaluateNormErr2();
+            fexact = obj.evaluateExactField( ftime );
+            pos = makeNdgPostProcessFromNdgPhys( obj );
+            err = pos.evaluateNormErr2( obj.fphys, fexact );
         end% func
     end
     
