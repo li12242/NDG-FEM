@@ -55,6 +55,8 @@ classdef NdgMesh2d < NdgMesh
         
         % assemble mesh connection
         ConnectMeshUnion( obj, meshId, meshUnion )
+        % assemble the boundary-edge values into the mesh face layout
+        val = assembleExteriorValue( obj, edgeVal, bcType )
     end% methods
     
 end

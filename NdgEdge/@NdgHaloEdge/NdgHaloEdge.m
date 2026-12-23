@@ -27,6 +27,8 @@ classdef NdgHaloEdge < NdgInnerEdge
         frhs = matEvaluateStrongFromEdgeRHS( obj, fluxM, fluxP, fluxS );
         %> get surface values from physical field
         [ fM, fP ] = matEvaluateSurfValue( obj, fphys );
+        %> impose the exterior values on the faces of a boundary type
+        fP = imposeExteriorValue( obj, fP, fext, bcType );
         
     end
     
