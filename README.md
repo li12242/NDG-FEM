@@ -51,6 +51,24 @@ pos = makeNdgPostProcessFromNdgPhys( adv );
 err2 = pos.evaluateNormErr2( adv.fphys, adv.evaluateExactField(adv.ftime) );
 ```
 
+## Documentation
+
+The `doc/` folder holds the Chinese-language guides:
+
+* [doc/main.md](doc/main.md) - overview and index
+* [doc/ndg_mesh_intro.md](doc/ndg_mesh_intro.md) - `NdgMesh` object and properties
+* [doc/ndg_postprocess.md](doc/ndg_postprocess.md) - `NdgPostProcess` post-processing chain
+* [doc/ndg_nesting_obc.md](doc/ndg_nesting_obc.md) - one-way nesting workflow (ChannelOBC benchmark)
+
+An API reference can be generated with Doxygen (requires the m2cpp filter
+shipped in `thirdParty/doxygenMatlab`):
+
+```
+ doxygen doxyfileNDGFEM
+```
+
+which writes the HTML pages to `doc/html` (git-ignored).
+
 ## Acknowledgment
 
 This software is inspired by _Nodal Discontinuous Galerkin Methods Algorithms, Analysis, and Applications Texts in Applied Mathematics_ (Hesthaven and Tim Warburton, 2008), please refer to [NodalDG](http://www.caam.rice.edu/~timwar/Book/NodalDG.html) for more details.

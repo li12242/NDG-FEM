@@ -1,4 +1,4 @@
-classdef NdgQuadFreeWeakFormSlver < NdgQuadFreeStrongFormSolver
+classdef NdgQuadFreeWeakFormSolver < NdgQuadFreeStrongFormSolver
     %NDGQUADFREEWEAKFORMSLVER Summary of this class goes here
     %   Detailed explanation goes here
     
@@ -7,7 +7,7 @@ classdef NdgQuadFreeWeakFormSlver < NdgQuadFreeStrongFormSolver
     end
     
     methods
-        function obj = NdgQuadFreeWeakFormSlver( phys )
+        function obj = NdgQuadFreeWeakFormSolver( phys )
             obj = obj@NdgQuadFreeStrongFormSolver( phys );
             
             for m = 1:phys.Nmesh

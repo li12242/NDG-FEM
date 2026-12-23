@@ -772,17 +772,15 @@ WARN_LOGFILE           =
 # Note: If this tag is empty the current directory is searched.
 
 INPUT                  = README.md \
-                         LICENSE.md \
-						 NdgCell \
-						 NdgMesh \
-						 NdgEdge \
-						 NdgPhys \
-						 NdgUtils \
-						 NdgLimiter \
-						 NdgPostPorcess \
-						 Advection \
-						 SWE \
-						 SWE/README.md 
+                         LICENSE \
+                         doc \
+                         NdgCell \
+                         NdgMesh \
+                         NdgEdge \
+                         NdgPhys \
+                         NdgLimiter \
+                         Utilities \
+                         Application
 
 
 # This tag can be used to specify the character encoding of the source files
