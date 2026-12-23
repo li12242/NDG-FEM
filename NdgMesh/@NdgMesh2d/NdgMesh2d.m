@@ -8,6 +8,12 @@ classdef NdgMesh2d < NdgMesh
         type = enumMeshDim.Two
     end
     
+    %> edge-node connection used by the mesh-based (eidM/eidP) solvers,
+    %> filled on demand by assembleEdgeNode
+    properties ( SetAccess = protected, Hidden )
+        eidM, eidP, eidtype
+    end
+    
     methods( Hidden, Access = protected )
         
         function obj = assembleJacobiFactor(obj)

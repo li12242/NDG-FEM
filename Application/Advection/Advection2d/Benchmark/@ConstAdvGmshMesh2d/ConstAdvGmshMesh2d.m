@@ -29,7 +29,8 @@ classdef ConstAdvGmshMesh2d < AdvAbstractConstFlow2d
         function [ fphys ] = setInitialField( obj )
             fphys = cell( obj.Nmesh, 1 );
             for m = 1:obj.Nmesh
-                fphys{m} = getExtFunc(obj, obj.meshUnion(m), 0);
+                mesh = obj.meshUnion(m);
+                fphys{m} = getExtFunc(obj, mesh.x, mesh.y, 0);
             end
         end% func
         
@@ -54,12 +55,12 @@ classdef ConstAdvGmshMesh2d < AdvAbstractConstFlow2d
         end
                
         %> the exact function
-        function [ f_ext ] = getExtFunc(obj, mesh, time)
+        function [ f_ext ] = getExtFunc(obj, x, y, time)
             xc = obj.x0 + obj.u0.*time;
             yc = obj.y0 + obj.v0.*time;
             
             sigma = 125*1e3/(33*33);
-            t = -( (mesh.x-xc).^2+(mesh.y-yc).^2 )*sigma;
+            t = -( (x-xc).^2+(y-yc).^2 )*sigma;
             f_ext = exp(t);
         end% func
     end

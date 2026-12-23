@@ -22,6 +22,26 @@ classdef AdvAbstractVarFlow2d < NdgPhysMat
             [ fm, fp ] = edge.matEvaluateSurfValue( fphys );
         end
         
+        function [fm, fp] = matEvaluateSurfaceValue( obj, mesh, fphys, fext )
+            % mesh-based surface value used by the weak-form solvers
+            Nfield = size( fphys, 3 );
+            Nfp = size( mesh.eidM, 1 );
+            K = size( mesh.eidM, 2 );
+            fm = zeros( Nfp, K, Nfield );
+            fp = zeros( Nfp, K, Nfield );
+            Npk = size( fphys, 1 )*size( fphys, 2 );
+            for fld = 1:Nfield
+                fm(:,:,fld) = fphys( mesh.eidM + (fld-1)*Npk );
+                fp(:,:,fld) = fphys( mesh.eidP + (fld-1)*Npk );
+            end
+            ind = ( mesh.eidtype == int8(enumBoundaryCondition.Clamped) );
+            for fld = 1:Nfield
+                tmp = fp(:,:,fld);
+                tmp(ind) = 0;
+                fp(:,:,fld) = tmp;
+            end
+        end
+        
         function [ E, G ] = matEvaluateFlux( obj, mesh, fphys )
             E = fphys(:,:,2) .* fphys(:,:,1);
             G = fphys(:,:,3) .* fphys(:,:,1);
