@@ -14,7 +14,7 @@ Ntime = obj.Nt;
 Ng = numel( xg );
 gaugeValue = zeros(Ntime, obj.Nvar, Ng);
 for m = 1:obj.Nmesh
-    [ cellId, Vg ] = obj.meshUnion.accessGaugePointLocation( xg, yg, zg );
+    [ cellId, Vg ] = obj.meshUnion(m).accessGaugePointLocation( xg, yg, zg );
     % get the output file name
     Np = obj.meshUnion(m).cell.Np;
     K = obj.meshUnion(m).K;

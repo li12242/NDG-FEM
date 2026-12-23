@@ -3,7 +3,7 @@ Ng = numel( xg );
 gaugeValue = zeros(Ng, obj.Nvar);
 fresult = obj.accessOutputResultAtStepNum( outputStep ); %
 for m = 1:obj.Nmesh
-    [ cellId, Vg ] = obj.meshUnion.accessGaugePointLocation( xg, yg, zg );
+    [ cellId, Vg ] = obj.meshUnion(m).accessGaugePointLocation( xg, yg, zg );
     for n = 1:Ng
         if (cellId(n) == 0)
             % the gauge point locates out of the mesh domain
