@@ -55,6 +55,7 @@ classdef ObliqueJump2d < SWEConventional2d
         function getExactFunc( obj )
             for m = 1:obj.Nmesh
                 mesh = obj.meshUnion(m);
+                obj.fext{m} = zeros( mesh.cell.Np, mesh.K, obj.Nfield );
                 obj.fext{m}(:, :, 1) = 1.0;
                 k = -tan(30/180*pi);
                 ind = ( mesh.y >= ( 30+k*( mesh.x-10 ) ));
