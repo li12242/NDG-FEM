@@ -1,75 +1,31 @@
-classdef DamBreakDryUniformMesh2d < SWEConventional2d
-    
-    properties( SetAccess = protected )
-        theta
-    end
-    
-    properties(Constant)
+%> @brief Dry-bed dam-break benchmark on the rotating uniform mesh.
+%
+%> The dry-bed variant of the rotating-channel dam break: the bed
+%> downstream of the dam is dry (h1 = 0) and the wet/dry front
+%> travels at 2*sqrt(gra*h0). It uses three cross-channel sections
+%> and the HLL flux, and the wet/dry status of the initial field is
+%> evaluated once after the construction. See DamBreakUniformMesh2d
+%> for the shared skeleton and getExactDamBreak1d for the exact
+%> solution.
+%
+% ======================================================================
+%> This class is part of the NDGOM software.
+%> @author li12242, Tianjin University, li12242@tju.edu.cn
+% ======================================================================
+classdef DamBreakDryUniformMesh2d < DamBreakUniformMesh2d
+
+    properties ( Constant )
         %> wet/dry depth threshold
         hmin = 1e-5
-        %> gravity acceleration
-        gra = 9.8
-        %> Dam position
-        damPosition = 500
-        %> initial water depth
-        h0 = 10
     end
-    
+
     methods
-        function obj = DamBreakDryUniformMesh2d(N, M, cellType, theta)
-            [ mesh ] = makeUniformMesh(N, M, cellType, theta);
-            obj = obj@SWEConventional2d();
-            obj.theta = theta;
-            obj.initPhysFromOptions( mesh );
+        function obj = DamBreakDryUniformMesh2d( N, M, cellType, theta )
+            %> three cross-channel sections and the HLL flux
+            obj = obj@DamBreakUniformMesh2d( N, M, cellType, theta, ...
+                3, enumSWENumFlux.HLL );
+            %> evaluate the wet/dry status of the initial field
             obj.fphys = obj.matEvaluatePostFunc( obj.fphys );
         end
-        
-        CheckSection( obj, varargin )
-        GetNormErr( obj )
-        [ fext ] = getExactFunction( obj, time )
     end
-    
-    methods(Access=protected)
-        function fphys = setInitialField( obj )
-            fphys = getExactFunction(obj, 0);
-        end
-        
-        function [ option ] = setOption( obj, option )
-            ftime = 20;
-            outputIntervalNum = 50;
-            option('startTime') = 0.0;
-            option('finalTime') = ftime;
-            option('outputIntervalType') = enumOutputInterval.DeltaTime;
-            option('outputTimeInterval') = ftime/outputIntervalNum;
-            option('outputCaseName') = mfilename;
-            option('temporalDiscreteType') = enumTemporalDiscrete.RK45;
-            option('limiterType') = enumLimiter.Vert;
-            option('equationType') = enumDiscreteEquation.Strong;
-            option('integralType') = enumDiscreteIntegral.QuadratureFree;
-            option('NumFluxType') = enumSWENumFlux.HLL;
-        end
-    end
-    
 end
-
-function [ mesh, theta ] = makeUniformMesh(N, M, type, theta)
-bctype = [...
-    enumBoundaryCondition.ZeroGrad, ...
-    enumBoundaryCondition.ZeroGrad, ...
-    enumBoundaryCondition.SlipWall, ...
-    enumBoundaryCondition.SlipWall];
-
-if (type == enumStdCell.Tri)
-    mesh = makeUniformRotationTriMesh(N, [0, 1000], [-10, 10], ...
-        M, 3, bctype, 500, 0, theta);
-elseif(type == enumStdCell.Quad)
-    mesh = makeUniformRotationQuadMesh(N, [0, 1000], [-10, 10], ...
-        M, 3, bctype, 500, 0, theta );
-else
-    msgID = [mfile, ':inputCellTypeError'];
-    msgtext = 'The input cell type should be enumStdCell.Tri or enumStdCell.Quad.';
-    ME = MException(msgID, msgtext);
-    throw(ME);
-end
-end% func
-
