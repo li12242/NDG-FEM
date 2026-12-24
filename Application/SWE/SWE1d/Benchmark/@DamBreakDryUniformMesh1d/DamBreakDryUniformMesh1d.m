@@ -21,7 +21,8 @@ classdef DamBreakDryUniformMesh1d < SWEConventional1d
                 mesh = obj.meshUnion(m);
                 subplot(2, 1, 1); hold on;
                 plot( mesh.x, obj.fphys{1}(:,:,1), 'b.--' );
-                [he, ue] = getExtFunc1d(obj, xg, obj.getOption('finalTime'));
+                [he, ue] = getExactDamBreak1d( obj.gra, obj.h0, 0, ...
+                    obj.x0, xg, obj.getOption('finalTime') );
                 plot( xg, he, 'go-' );
                 box on; grid on;
                 
@@ -66,30 +67,15 @@ classdef DamBreakDryUniformMesh1d < SWEConventional1d
             for m = 1:obj.Nmesh
                 mesh = obj.meshUnion(m);
                 fext{m} = zeros(mesh.cell.Np, mesh.K, obj.Nfield);
-                [ h, u ] = getExtFunc1d(obj, mesh.x, time);
-                hu = h.*u;
+                [ h, u ] = getExactDamBreak1d( obj.gra, obj.h0, 0, ...
+                    obj.x0, mesh.x, time );
+                hu = h .* u;
                 fext{m}(:,:,1) = h;
                 fext{m}(:,:,2) = hu;
             end
         end
     end
     
-end
-
-function [h, u] = getExtFunc1d(obj, x, time)
-time = max(time, realmin); % guard division by zero at time == 0
-h = zeros(size(x));
-u = zeros(size(x));
-temp = (x - obj.x0)/time;
-c0 = sqrt(obj.gra .* obj.h0);
-% left part
-ind = (temp < - c0 );
-h(ind) = obj.h0;
-u(ind) = 0;
-% middle part
-ind = (temp >= -c0 ) & ( temp <= 2*c0 );
-h(ind) = (2*c0 - temp(ind) ).^2/obj.gra/obj.gra;
-u(ind) = 2/3*(c0 + temp(ind) );
 end
 
 function [ mesh ] = makeUniformMesh( N, M )

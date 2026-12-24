@@ -36,7 +36,7 @@ for n = 1:Ndeg
     for m = 1:Nmesh
         dbd = DamBreakDryUniformMesh2d( order(n), ne(m), type, 0 );
         tic; dbd.matSolve(); time(m, n) = toc;
-        fext = dbd.GetExactFunction( 20 );
+        fext = dbd.getExactFunction( 20 );
         
         tmp = dbd.meshUnion.evaluateNormErr2( dbd.fphys{1}, fext{1} );
         err2(m, n) = tmp(1);

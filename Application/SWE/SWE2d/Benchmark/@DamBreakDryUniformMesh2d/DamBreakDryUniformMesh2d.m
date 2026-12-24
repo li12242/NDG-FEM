@@ -26,12 +26,12 @@ classdef DamBreakDryUniformMesh2d < SWEConventional2d
         
         CheckSection( obj, varargin )
         GetNormErr( obj )
-        [ fext ] = GetExactFunction( obj, time )
+        [ fext ] = getExactFunction( obj, time )
     end
     
     methods(Access=protected)
         function fphys = setInitialField( obj )
-            fphys = GetExactFunction(obj, 0);
+            fphys = getExactFunction(obj, 0);
         end
         
         function [ option ] = setOption( obj, option )
