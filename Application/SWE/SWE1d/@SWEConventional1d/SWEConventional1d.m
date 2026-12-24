@@ -1,3 +1,11 @@
+%> @brief Conventional 1-D shallow water solver.
+%>
+%> Uses the standard flux evaluation with a dry-element masking
+%> (EToR) and applies the positivity-preserving post-process that
+%> rescales the solution around the cell means, followed by the
+%> wet/dry state update.
+%>
+%> \ingroup SWE
 classdef SWEConventional1d < SWEAbstract1d
     
     methods( Hidden )

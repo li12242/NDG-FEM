@@ -8,6 +8,8 @@
 %>   - the paired interpolation nodes on both sides of each inner and
 %>     boundary edge coincide geometrically (node pairing / flip logic
 %>     of assembleNodeProject).
+%>
+%> \ingroup NdgEdge
 % ======================================================================
 %> This function is part of the NDG-FEM software.
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

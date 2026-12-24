@@ -1,3 +1,6 @@
+%> @brief Abstract visualization class holding the mesh and the drawing handle.
+%> \ingroup Utilities
+
 classdef AbstractVisual < handle
     properties (SetAccess = protected)
         mesh

@@ -1,3 +1,9 @@
+%> @brief Null advection solver.
+%> 
+%> Placeholder solver used when no advection term is requested: its
+%> RHS evaluation is a no-op, so the diffusion solver alone drives
+%> the solution.
+%> \ingroup NdgPhys
 classdef NdgNonAdvectionSolver < NdgAbstractAdvectionSolver
     
     methods

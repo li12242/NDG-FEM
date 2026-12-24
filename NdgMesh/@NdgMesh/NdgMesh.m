@@ -1,4 +1,6 @@
 %> @brief Unstructed mesh object
+%>
+%> \ingroup NdgMesh
 % ======================================================================
 %> NdgMesh class stores the information of unstructed mesh,
 %> including the elements and interpolation nodes connection.

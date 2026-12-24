@@ -1,4 +1,11 @@
-%> \brief
+%> @brief Assemble the edge connectivity of the 2-D halo (boundary)
+%> faces.
+%>
+%> Every element face whose vertex pair is not shared with another face
+%> of the mesh is a boundary face; it is connected to its ghost
+%> neighbour through the EToE/EToF/EToM maps of the mesh union.
+%>
+%> \ingroup NdgEdge
 function obj = assembleEdgeConnect( obj, meshUnion )
 
 mesh = obj.mesh;

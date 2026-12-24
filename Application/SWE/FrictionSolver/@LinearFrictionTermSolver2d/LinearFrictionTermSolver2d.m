@@ -1,3 +1,10 @@
+%> @brief Linear (Rayleigh-type) bottom friction solver for the 2-D SWE.
+%>
+%> The evaluateFrictionTermRHS method subtracts the coefficient r
+%> times the discharges (hu, hv) from the momentum right-hand side on
+%> the wet cells of every mesh union.
+%>
+%> \ingroup SWE
 classdef LinearFrictionTermSolver2d < AbstractFrictionTermSolver
     properties
         %> bottom friction coefficient

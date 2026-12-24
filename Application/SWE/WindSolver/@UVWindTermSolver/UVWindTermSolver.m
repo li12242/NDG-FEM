@@ -1,3 +1,10 @@
+%> @brief Wind term solver driven by the 10-m wind velocity of the 2-D SWE.
+%>
+%> The surface stress tau = cd*rho_air*w10*(u10, v10), carried in
+%> fields 7 and 8 of fphys, is divided by the water density and added
+%> to the momentum right-hand side on the wet cells.
+%>
+%> \ingroup SWE
 classdef UVWindTermSolver < AbstractWindTermSolver
     
     properties

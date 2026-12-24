@@ -1,3 +1,9 @@
+%> @brief Abstract analysis class of the output files with gauge points.
+%>
+%> It stores the gauge-point locations, their mesh and cell indices
+%> and the interpolation matrices.
+%> \ingroup PostProcess
+
 classdef AbstractAnalysis < handle
     %ABSTRACTANALYSIS Abstract analysis of the output files
     %   Detailed explanation goes here

@@ -90,18 +90,18 @@ void evaluateJKLocalGrad(int Nsub, double *gra_x, double *gra_y, double *gra_det
 
 /**
  * @brief 
- * Solve for equations with 2 unknows.
+ * Solve for equations with 2 unknowns.
  *
  * @details 
  * Solve the equation of \f[A \cdot x = f \f], 
  * while the coefficient matrix A is
- * \f[ A = \begin{bmatrix} a[0], & a[1] \cr a[2], & a[3] \end{bamtrix} \f].
+ * \f[ A = \begin{bmatrix} a[0], & a[1] \cr a[2], & a[3] \end{bmatrix} \f].
  *
  * The equations is solved by multiply the inverse matrix
  * \f[A^{-1} = \frac{1}{\left\| A \right\|}\begin{bmatrix} a[3], & -a[1] \cr
- * -a[2], & a[0] \end{bamtrix}\f] 
+ * -a[2], & a[0] \end{bmatrix}\f] 
  * to the rhs vector f, giving by
- * \f[ x=A^{-1} \cdot f \f], while \f[ \left\| A \right\| = a[0]a[3] - a[1]a[2] \f$]
+ * \f[ x=A^{-1} \cdot f \f], while \f[ \left\| A \right\| = a[0]a[3] - a[1]a[2] \f]
  * is the norm of matrix.
  *
  * @param [in] a The coefficient matrix

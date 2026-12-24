@@ -1,4 +1,11 @@
+%> @brief Assemble the edge connectivity of the 2-D mesh by matching
+%> the shared vertex pairs of the element faces.
 %>
+%> Every pair of element faces that references the same two vertices
+%> forms one inner edge; the routine fills FToE, FToF and FToV of the
+%> edge object.
+%>
+%> \ingroup NdgEdge
 function obj = assembleEdgeConnect( obj, meshUnion )
 
 mesh = obj.mesh;

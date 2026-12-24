@@ -1,3 +1,10 @@
+%> @brief March the physical field with the forward Euler scheme.
+%> 
+%> Runs the temporal loop from "startTime" to "finalTime" with the
+%> first-order explicit Euler update (the time interval is halved
+%> for stability), applying the limiter and the post function after
+%> every step and writing the interval result.
+%> \ingroup NdgPhys
 function matEvaluateEuler( obj )
 
 Nmesh = obj.Nmesh;

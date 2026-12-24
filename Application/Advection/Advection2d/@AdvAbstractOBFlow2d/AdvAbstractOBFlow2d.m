@@ -1,3 +1,9 @@
+%> @brief Abstract base class for 2-D advection solvers with an open-boundary (outflow) flow field.
+%>
+%> Inherits the constant-flow flux and Clamped boundary-condition
+%> implementations from AdvAbstractConstFlow2d, only fixing the
+%> constructor chaining for open-boundary benchmarks.
+%> \ingroup Advection
 classdef AdvAbstractOBFlow2d < AdvAbstractConstFlow2d
     
     methods( Access = public )

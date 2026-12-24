@@ -1,3 +1,9 @@
+%> @brief Build the wind source-term solver from the options.
+%>
+%> Returns the none, wind-stress or wind-velocity based solver
+%> selected by the WindType option (default: none).
+%>
+%> \ingroup SWE
 function [ windSolver ] = initWindSolver( obj )
 %INITWINDSOLVER Build the wind solver from the options
 %   Detailed explanation goes here

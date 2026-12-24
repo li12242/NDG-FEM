@@ -1,3 +1,10 @@
+%> @brief Wind term solver driven by a prescribed surface stress.
+%>
+%> The stress components (tx, ty), carried in fields 7 and 8 of
+%> fphys, are divided by the water density and added to the momentum
+%> right-hand side on the wet cells.
+%>
+%> \ingroup SWE
 classdef StressWindTermSolver < AbstractWindTermSolver
     
     properties

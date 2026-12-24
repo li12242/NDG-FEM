@@ -1,3 +1,10 @@
+%> @brief Quadrature-free strong-form central viscosity solver for 2-D meshes.
+%> 
+%> Solves the diffusion term with the central (LDG-type) scheme in
+%> two steps: the auxiliary variable (the gradient flux) is evaluated
+%> with a volume and an inner-edge surface kernel, then the RHS of
+%> the original variables is assembled from the auxiliary field.
+%> \ingroup NdgPhys
 classdef NdgQuadFreeStrongCentralVisSolver2d < NdgAbstractVisSolver
     
     methods

@@ -1,3 +1,10 @@
+%> @brief Inner edges on the vertical side faces of the 3-D mesh
+%> union.
+%>
+%> Assembles the connectivity, node pairing and geometric factors of the
+%> vertical faces shared by the prism elements of the layered 3-D mesh.
+%>
+%> \ingroup NdgEdge
 classdef NdgSideEdge3d < handle
     properties ( SetAccess = protected )
         %> mesh obj

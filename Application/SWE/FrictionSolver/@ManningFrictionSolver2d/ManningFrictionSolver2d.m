@@ -1,3 +1,10 @@
+%> @brief Manning bottom friction solver for the 2-D SWE.
+%>
+%> The evaluateFrictionTermRHS method subtracts n*g*hu*|q|/h^(7/3)
+%> (and the hv counterpart) from the momentum right-hand side on the
+%> wet cells, with |q| the magnitude of the depth-averaged velocity.
+%>
+%> \ingroup SWE
 classdef ManningFrictionSolver2d < AbstractFrictionTermSolver
     %MANNINGFRICTIONSOLVER2D Manning bottom friction of the 2-D SWE
     %   Detailed explanation goes here

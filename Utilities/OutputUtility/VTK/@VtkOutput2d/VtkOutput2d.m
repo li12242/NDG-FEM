@@ -1,3 +1,6 @@
+%> @brief VTK output class for the 2-D solver.
+%> \ingroup Utilities
+
 classdef VtkOutput2d < AbstractVtkOutput
     
     methods (Access = public)

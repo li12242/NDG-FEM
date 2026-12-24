@@ -1,3 +1,10 @@
+%> @brief Manning bottom friction solver for the 1-D SWE.
+%>
+%> The evaluateFrictionTermRHS method subtracts n*g*hu*|u|/h^(7/3)
+%> from the discharge right-hand side on the wet cells of every mesh
+%> union.
+%>
+%> \ingroup SWE
 classdef ManningFrictionSolver1d < AbstractFrictionTermSolver
     %MANNINGFRICTIONSOLVER1D Manning bottom friction of the 1-D SWE
     %   Detailed explanation goes here

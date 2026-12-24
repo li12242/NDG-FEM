@@ -1,3 +1,9 @@
+%> @brief Gauss-Lobatto-Legendre nodes and weights on [-1, 1].
+%>
+%> Pure-MATLAB fallback of the zwglj mex extension; the compiled mex
+%> takes precedence when it is available.
+%>
+%> \ingroup Utilities
 function [ z, w ] = zwglj( np )
 %ZWGLJ Pure-MATLAB fallback of the zwglj mex extension.
 %

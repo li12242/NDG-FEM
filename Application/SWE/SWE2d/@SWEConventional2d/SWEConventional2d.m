@@ -1,4 +1,11 @@
-%> \brief SWE conventional solver
+%> @brief Conventional 2-D shallow water solver.
+%>
+%> Uses the standard flux evaluation with a dry-element masking
+%> (status) and applies the positivity-preserving post-process that
+%> rescales the solution around the cell means, followed by the
+%> wet/dry state update.
+%>
+%> \ingroup SWE
 classdef SWEConventional2d < SWEAbstract2d
     
     methods( Hidden )

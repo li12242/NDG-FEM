@@ -1,3 +1,9 @@
+%> @brief Render the animated surface elevation into an AVI video.
+%>
+%> Every second recorded output step is drawn with Visual2d and
+%> appended to the video file written next to the NetCDF output.
+%>
+%> \ingroup SWE
 function AnimationSurfaceLevel( obj )
 %ANIMATIONSURFACELEVEL Animate the surface elevation over the output steps
 %   Detailed explanation goes here

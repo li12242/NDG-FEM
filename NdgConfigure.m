@@ -1,3 +1,11 @@
+%> @brief Compile or remove the mex extensions of the NDG-FEM framework.
+%
+%> With no argument (or with a thread number) every mex source file is
+%> compiled, or skipped if it is up to date, while the '-clear' option
+%> removes the compiled mex files. The compiler and OpenMP settings are
+%> platform dependent.
+%>
+%> \ingroup Framework
 function NdgConfigure( varargin )
 global COMPILER CFLAGS
 % initialize CFLAGS & LDFLAGS

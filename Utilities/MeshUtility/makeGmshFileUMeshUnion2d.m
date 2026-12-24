@@ -1,3 +1,6 @@
+%> @brief Make a 2-D mesh union from a Gmsh file with triangular and/or quadrilateral cells.
+%> \ingroup MeshUtility
+
 function [ mesh ] = makeGmshFileUMeshUnion2d( N, filename )
 
 fid1 = fopen(filename, 'r');

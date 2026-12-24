@@ -1,3 +1,8 @@
+%> @brief Build the vertex connectivity of the sub-cells of the prism-tri reference element.
+%>
+%> Each prism layer is split into 6-node (wedge) sub-cells.
+%> \ingroup Utilities
+
 function [ Ncell, EToV ] = InitPrismTriConnect2d( N, Nz )
     
     Np = ( N + 1 ) * ( N + 2 ) / 2;

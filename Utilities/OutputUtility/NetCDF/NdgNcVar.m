@@ -1,3 +1,9 @@
+%> @brief Handle class of a NetCDF variable with its name, dimensions and data type.
+%>
+%> The dimensions must be NdgNcDim objects; only the last one may be
+%> unlimited (length zero).
+%> \ingroup Utilities
+
 classdef NdgNcVar < handle
 
     properties(SetAccess=private)

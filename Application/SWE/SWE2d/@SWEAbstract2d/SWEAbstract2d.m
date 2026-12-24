@@ -1,4 +1,4 @@
-%> \brief 2-dimensional non-linear shallow water equations
+%> @brief 2-dimensional non-linear shallow water equations
 %> \details
 %> This class descripe the conservation equations of the mass and
 %> monuments of shallow water equations, written as
@@ -10,6 +10,7 @@
 %> For the SWE model, the wet/dry (WD) probelm is addressed with the
 %> methods fron Li (2018), which requires to determine the WD states of
 %> each elements. The numerical flux
+%> \ingroup SWE
 classdef SWEAbstract2d < NdgPhysMat
     
     properties (Abstract, Constant)

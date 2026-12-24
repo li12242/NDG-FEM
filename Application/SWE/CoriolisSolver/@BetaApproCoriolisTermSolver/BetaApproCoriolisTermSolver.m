@@ -1,3 +1,10 @@
+%> @brief Beta-plane Coriolis term solver of the 2-D SWE.
+%>
+%> The local Coriolis parameter is f = f0 + beta*y; the
+%> evaluateCoriolisTermRHS method adds f*hv to the hu equation and
+%> subtracts f*hu from the hv equation on the wet cells.
+%>
+%> \ingroup SWE
 classdef BetaApproCoriolisTermSolver < AbstractCoriolisTermSolver
     properties
         f0

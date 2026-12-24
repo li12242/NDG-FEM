@@ -1,3 +1,11 @@
+%> @brief Abstract base class of the 1-D shallow water equation solvers.
+%>
+%> The class declares the physical constants (hmin, gra) and the
+%> field layout [ h, hu, z, eta ] and stores the bed-slope gradient
+%> together with the friction, numerical-flux and limiter solvers
+%> shared by all concrete 1-D SWE models.
+%>
+%> \ingroup SWE
 classdef SWEAbstract1d < NdgPhysMat
     
     properties( Abstract, Constant )

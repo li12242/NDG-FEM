@@ -1,3 +1,9 @@
+%> @brief Make a uniform triangular mesh on a rectangular domain.
+%>
+%> The rectangle is split into Mx*My squares, each divided into two
+%> triangles, and the inner and boundary edges are built.
+%> \ingroup MeshUtility
+
 function [ mesh, BCToV ] = makeUniformTriMesh( N, xlim, ylim, Mx, My, bcType )
 checkInput(xlim, ylim, Mx, My, bcType);
 tri = StdTri(N);

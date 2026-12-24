@@ -1,3 +1,10 @@
+%> @brief Pure-MATLAB fallback of the vertex-average mex kernel.
+%>
+%> For every vertex of the mesh union, evaluate the weighted average
+%> of the cell means of the connected cells, together with their
+%> minimum and maximum, exactly as the compiled mex kernel does.
+%>
+%> \ingroup NdgLimiter
 function [ fvert, fvmin, fvmax ] = mxEvaluateVertAverage( cvar, Nv, ...
     Nvc, VToM, VToK, VToW )
 %MXEVALUATEVERTAVERAGE Pure-MATLAB fallback of the mex extension.

@@ -1,3 +1,6 @@
+%> @brief Create the visualization objects of a physical solver according to the mesh dimension.
+%> \ingroup Utilities
+
 function [ visual ] = makeVisualizationFromNdgPhys( physMat )
     if ( physMat.meshUnion(1).type == enumMeshDim.One )
         [ visual ] = makeVisualizationFromNdgPhys1d( physMat );

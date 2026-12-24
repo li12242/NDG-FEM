@@ -1,3 +1,10 @@
+%> @brief Pure-MATLAB fallback of the mesh connection mex extension.
+%>
+%> Connects the still-free faces of mesh 1 to the faces of mesh 2 that
+%> share the same pair of global vertices; the compiled mex takes
+%> precedence when it is available (see the detailed comment below).
+%>
+%> \ingroup NdgMesh
 function [ EToM, EToE, EToF ] = mxAssembleMeshConnection( ...
     MeshId1, MeshId2, K1, K2, Nface1, Nface2, FToV1, FToV2, ...
     EToV1, EToV2, EToM, EToE, EToF )

@@ -1,3 +1,10 @@
+%> @brief Project the vertex values onto the interpolation nodes of the prism.
+%
+%> The vertex values are first interpolated linearly along the
+%> vertical edges and then barycentrically inside the bottom
+%> triangle, which gives the multilinear interpolation of the prism.
+%>
+%> \ingroup NdgCell
 function [ node_val ] = project_vert2node( obj, vert_val )
 %PROJECT_VERT2NODE Project the vertex values onto the nodal points
 %   Detailed explanation goes here

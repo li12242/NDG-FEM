@@ -1,3 +1,10 @@
+%> @brief Create a wait bar for the temporal integration loop.
+%>
+%> Returns a regular waitbar handle in interactive sessions, and an
+%> empty no-op handle in headless sessions, where creating the first
+%> waitbar would dominate the total runtime.
+%> \ingroup Utilities
+
 function h = NdgProgressBar( title )
 %NDGPROGRESSBAR Create a wait bar for the temporal integration loops.
 %

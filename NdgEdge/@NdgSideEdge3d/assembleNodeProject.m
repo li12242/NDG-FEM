@@ -1,3 +1,11 @@
+%> @brief Assemble the node projection, normals and Jacobians of the
+%> vertical side edges.
+%>
+%> Matches the interpolation nodes of the two sides of every side face
+%> by their geometric coordinates and computes the outward normal and
+%> surface Jacobian with the prism face geometry.
+%>
+%> \ingroup NdgEdge
 function obj = assembleNodeProject( obj, meshUnion3d )
 %ASSEMBLENODEPROJECT Assemble the node projection of the side edges
 %

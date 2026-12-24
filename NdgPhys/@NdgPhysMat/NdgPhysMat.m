@@ -2,6 +2,7 @@
 %> 
 %> The subclass of the NdgPhysMat use the Matlab or Mex functions to solve
 %> the 
+%> \ingroup NdgPhys
 % ======================================================================
 %> This class is part of the NDGOM software.
 %> @author li12242, Tianjin University, li12242@tju.edu.cn
@@ -49,59 +50,59 @@ classdef NdgPhysMat < NdgPhys
     end
     
     methods
-        %> @brief function for calculating the flux term
-        %> @details
-        %> Function to calculate the flux term of the equation.
-        %> @param[in] mesh The ith mesh object
-        %> @param[in] fphys The physical field on the ith mesh grid
-        %> @retval[out] the flux term of the variable on each axis
+        % @brief function for calculating the flux term
+        % @details
+        % Function to calculate the flux term of the equation.
+        % @param[in] mesh The ith mesh object
+        % @param[in] fphys The physical field on the ith mesh grid
+        % @retval[out] the flux term of the variable on each axis
         matEvaluateFlux( obj, mesh, fphys )
-        %> @brief function for calculating the surface point values
-        %> @details
-        %> Function to calculate the flux term of the equation.
-        %> There are two surface-value APIs that differ only in the
-        %> data layout, which must not be confused:
-        %>  - matEvaluateSurfValue (this class hierarchy, edge order):
-        %>    the traces live on the edge nodes, Nfp x Ne [x Nfield];
-        %>  - matEvaluateSurfaceValue (below, mesh face order): the
-        %>    traces live on the mesh faces, TNfp x K [x Nfield].
-        %> @param[in] mesh The ith mesh object
-        %> @param[in] fphys The physical field on the ith mesh grid
-        %> @param[in] fext The external field of the ith mesh. Its
-        %> layout follows the boundary API of the mesh: on the 1-D
-        %> meshes the whole mesh nodes (Np x K [x Nfield], indexed by
-        %> the legacy face-node API eidM/eidP); on the 2-D/3-D meshes
-        %> the boundary edge nodes (Nfp x Ne [x Nfield], in the
-        %> boundary-edge order)
-        %> @retval[out] fm the variable in local element
-        %> @retval[out] fp the variable on adjacent element
+        % @brief function for calculating the surface point values
+        % @details
+        % Function to calculate the flux term of the equation.
+        % There are two surface-value APIs that differ only in the
+        % data layout, which must not be confused:
+        %  - matEvaluateSurfValue (this class hierarchy, edge order):
+        %    the traces live on the edge nodes, Nfp x Ne [x Nfield];
+        %  - matEvaluateSurfaceValue (below, mesh face order): the
+        %    traces live on the mesh faces, TNfp x K [x Nfield].
+        % @param[in] mesh The ith mesh object
+        % @param[in] fphys The physical field on the ith mesh grid
+        % @param[in] fext The external field of the ith mesh. Its
+        % layout follows the boundary API of the mesh: on the 1-D
+        % meshes the whole mesh nodes (Np x K [x Nfield], indexed by
+        % the legacy face-node API eidM/eidP); on the 2-D/3-D meshes
+        % the boundary edge nodes (Nfp x Ne [x Nfield], in the
+        % boundary-edge order)
+        % @retval[out] fm the variable in local element
+        % @retval[out] fp the variable on adjacent element
         [ fm, fp ] = matEvaluateSurfaceValue( obj, mesh, fphys, fext )
-        %> @brief Evaluate the numerical flux
-        %> @details
-        %> Function calculates the flux division of the normal flux
-        %> and the numerical flux term on mesh, which is obtained from
-        %> \f$ \mathbf{F} \cdot \mathbf{n} - F^*  \f$
-        %> @param [in] mesh The ith mesh object
-        %> @param [in] fphys The physical field on the mesh grid
-        %>
+        % @brief Evaluate the numerical flux
+        % @details
+        % Function calculates the flux division of the normal flux
+        % and the numerical flux term on mesh, which is obtained from
+        % \f$ \mathbf{F} \cdot \mathbf{n} - F^*  \f$
+        % @param [in] mesh The ith mesh object
+        % @param [in] fphys The physical field on the mesh grid
+        %
         [ fluxS ] = matEvaluateSurfNumFlux( obj, mesh, nx, ny, nz, fm, fp )
-        %> @brief Evaluate the flux term on surface nodes
-        %> @details
-        %> Function calculates the flux division of the normal flux
-        %> and the numerical flux term on mesh, which is obtained from
-        %> \f$ \mathbf{F} \cdot \mathbf{n} - F^*  \f$
-        %> @param [in] mesh The ith mesh object
-        %> @param [in] fphys The physical field on the mesh grid
-        %>
+        % @brief Evaluate the flux term on surface nodes
+        % @details
+        % Function calculates the flux division of the normal flux
+        % and the numerical flux term on mesh, which is obtained from
+        % \f$ \mathbf{F} \cdot \mathbf{n} - F^*  \f$
+        % @param [in] mesh The ith mesh object
+        % @param [in] fphys The physical field on the mesh grid
+        %
         [ flux ] = matEvaluateSurfFlux( obj, mesh, nx, ny, nz, fm )
     end
     
     methods( Access = protected )
-        %> @brief A warper functions for evaluating the RHS term
-        %> @details
-        %> For the 2d problem, the function should call function
-        %> matEvaluateRHS2d; For the 3d problem, the function
-        %> matEvaluateRHS3d should be called.
+        % @brief A warper functions for evaluating the RHS term
+        % @details
+        % For the 2d problem, the function should call function
+        % matEvaluateRHS2d; For the 3d problem, the function
+        % matEvaluateRHS3d should be called.
         matEvaluateRHS( obj, fphys )
         
         %> @brief Temporal discrete function

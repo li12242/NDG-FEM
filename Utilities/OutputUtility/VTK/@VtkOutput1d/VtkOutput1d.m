@@ -1,3 +1,6 @@
+%> @brief VTK output class for the 1-D solver.
+%> \ingroup Utilities
+
 classdef VtkOutput1d < AbstractVtkOutput
     %VTKOUTPUT1D VTK output of the 1-D solver
     %   Detailed explanation goes here

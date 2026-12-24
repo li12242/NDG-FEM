@@ -11,6 +11,8 @@
 %> @retval fvmin  Minimum cell mean at each vertex, Nv x 1
 %> @retval fvmax  Maximum cell mean at each vertex, Nv x 1
 %> @retval cvar   Cell mean of each mesh, Nmesh x 1 cell of K x 1
+%>
+%> \ingroup NdgLimiter
 %======================================================================
 %> This function is part of the NDG-FEM software.
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

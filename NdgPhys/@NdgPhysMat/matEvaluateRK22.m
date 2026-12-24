@@ -1,3 +1,10 @@
+%> @brief March the physical field with the 3-stage 2nd-order Runge-Kutta scheme.
+%> 
+%> Runs the temporal loop from "startTime" to "finalTime": each step
+%> performs three RK stages, applies the limiter and the post
+%> function to the field, updates the output result, and finishes
+%> with the final result update.
+%> \ingroup NdgPhys
 function matEvaluateRK22( obj )
 
 Nmesh = obj.Nmesh;

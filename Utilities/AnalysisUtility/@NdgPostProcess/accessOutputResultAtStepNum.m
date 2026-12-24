@@ -1,3 +1,6 @@
+%> @brief Read the physical field of the given output step from all output files.
+%> \ingroup PostProcess
+
 function [ fphys ] = accessOutputResultAtStepNum(obj, stepId)
 
 fphys = cell( obj.Nmesh, 1 );

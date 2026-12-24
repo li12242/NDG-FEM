@@ -2,13 +2,19 @@
 %> @brief Calculate the quadrature points and their weights in the standard
 %> quadrilateral element.
 %>
-%> More detailed description.
+%> The tensor-product rule is built from the 1-D Legendre-Gauss-Lobatto
+%> points/weights, looping along the r-axis first.
 %>
-%> @param arg1 First argument
-%> @param arg2 Second argument
+%> @param obj The StdQuad object
+%> @param N Quadrature order; (N+1) points are used on each axis.
 %>
-%> @retval out1 return value for the first output variable
-%> @retval out2 return value for the second output variable
+%> @retval Nq Total number of quadrature points, (N+1)^2.
+%> @retval rq r-coordinates of the quadrature points (column vector).
+%> @retval sq s-coordinates of the quadrature points (column vector).
+%> @retval tq Zero t-coordinates, kept for 3-D interface compatibility.
+%> @retval wq Quadrature weights of all points.
+%>
+%> \ingroup NdgCell
 %======================================================================
 %> This class is part of the NDG-FEM software. 
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

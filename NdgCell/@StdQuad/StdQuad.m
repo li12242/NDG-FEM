@@ -1,3 +1,10 @@
+%> @brief Standard quadrilateral cell class.
+%
+%> The reference square [-1,1]^2 uses the tensor-product Legendre
+%> basis and the warp-and-blend LGL nodes; the constant properties
+%> define the vertex coordinates and the face-to-vertex connectivity.
+%>
+%> \ingroup NdgCell
 classdef StdQuad < StdCell
     
     properties(Constant)

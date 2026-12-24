@@ -1,3 +1,10 @@
+%> @brief Assemble the mass matrix of the vertical side faces of the
+%> 3-D mesh.
+%>
+%> Builds the (N+1)x(Nz+1) tensor-product interpolation nodes and the
+%> corresponding mass matrix from the orthogonal face basis.
+%>
+%> \ingroup NdgEdge
 function obj = assembleMassMatrix( obj, N, Nz )    
     
     Nph = N + 1; 

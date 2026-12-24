@@ -1,3 +1,8 @@
+%> @brief Build the sub-cell to vertex list of a quadrilateral reference cell.
+%>
+%> Each quadrilateral of order N is split into N^2 sub-cells.
+%> \ingroup Utilities
+
 function [ Ncell, EToV ] = InitQuadConnect2d(N)
 %InitQuadConnect2d - Description
 %

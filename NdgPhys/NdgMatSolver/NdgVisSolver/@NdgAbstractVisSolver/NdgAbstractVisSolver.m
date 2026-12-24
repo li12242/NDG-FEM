@@ -1,3 +1,10 @@
+%> @brief Abstract base class of the viscosity solvers.
+%> 
+%> Stores the physical object, the variable and RHS indices of the
+%> solved fields, and preallocates the auxiliary variables px, py, pz
+%> and the viscosity coefficients mx, my, mz on each mesh. Subclasses
+%> must implement matEvaluateRHS.
+%> \ingroup NdgPhys
 classdef NdgAbstractVisSolver < handle
     
     properties( SetAccess = protected )

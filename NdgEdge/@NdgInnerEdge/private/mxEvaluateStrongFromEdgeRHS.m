@@ -1,3 +1,12 @@
+%> @brief Assemble the strong-form edge RHS against a single-valued
+%> flux (pure-MATLAB fallback of the mex extension).
+%>
+%> The flux jumps (fluxM - fluxS) and (fluxP - fluxS) of both sides of
+%> every inner edge are lifted through the face mass matrix Mb, weighted
+%> by the face Jacobian Js and scattered back onto the face nodes of the
+%> two adjacent elements.
+%>
+%> \ingroup NdgEdge
 function frhs = mxEvaluateStrongFromEdgeRHS( invM, Mb, FToE, FToN1, ...
     FToN2, Js, J, fluxM, fluxP, fluxS )
 %MXEVALUATESTRONGFROMEDGERHS Pure-MATLAB fallback of the mex extension.

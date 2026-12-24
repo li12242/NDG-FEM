@@ -1,3 +1,9 @@
+%> @brief Inner edge of the 1-D mesh union.
+%>
+%> Reuses the generic NdgInnerEdge assembly and only specializes the
+%> 1-D mass matrix, edge connectivity and node projection.
+%>
+%> \ingroup NdgEdge
 classdef NdgInnerEdge1d < NdgInnerEdge
     %NDGINNEREDGE1D Inner edge of the 1-D mesh union
     %   Detailed explanation goes here

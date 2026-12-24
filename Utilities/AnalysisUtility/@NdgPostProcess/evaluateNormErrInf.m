@@ -1,3 +1,9 @@
+%> @brief Calculate the L-infinity norm error of each variable field.
+%>
+%> The error is the maximum absolute difference between the numerical
+%> and the exact solution over all meshes.
+%> \ingroup PostProcess
+
 function [ err ] = evaluateNormErrInf( obj, fphys, fext )
 
 err = zeros(obj.Nvar, 1);

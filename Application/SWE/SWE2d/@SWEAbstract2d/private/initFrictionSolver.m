@@ -1,3 +1,9 @@
+%> @brief Build the bottom-friction solver from the configuration options.
+%>
+%> Returns the none, linear, Manning or quadratic friction solver
+%> selected by the FrictionType option (default: none).
+%>
+%> \ingroup SWE
 function [ frictionSolver ] = initFrictionSolver( obj )
 %INITFRICTIONSOLVER Build the bottom-friction solver from the options
 %   Detailed explanation goes here

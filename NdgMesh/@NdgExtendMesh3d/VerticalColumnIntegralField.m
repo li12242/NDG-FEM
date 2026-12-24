@@ -1,3 +1,9 @@
+%> @brief Integrate a 3-D field over each vertical column onto the 2-D mesh.
+%>
+%> The field is integrated along the vertical layers of every 2-D
+%> element and the result is returned as a 2-D nodal field.
+%>
+%> \ingroup NdgMesh
 function [ field2d ] = VerticalColumnIntegralField( obj, field3d )
 %VERTICALCOLUMNINTEGRALFIELD Integrate a 3-D field over each vertical column
 %   Detailed explanation goes here

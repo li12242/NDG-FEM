@@ -1,3 +1,10 @@
+%> @brief Evaluate the r- and s-derivatives of the ind-th orthogonal basis of the triangle.
+%
+%> The derivatives are computed on the collapsed square coordinates
+%> with the chain rule and scaled by the normalization factor; the
+%> t-derivative is always zero for the 2-D element.
+%>
+%> \ingroup NdgCell
 function [dr, ds, dt] = derivative_orthogonal_func( obj, N, ind, r, s, t)
 %GRADORTHOGONALFUN 标准三角形内正交函数导数值
 

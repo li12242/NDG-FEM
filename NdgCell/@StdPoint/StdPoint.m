@@ -1,3 +1,10 @@
+%> @brief Degenerate single-point standard cell class.
+%
+%> The point cell has a single node at the origin and no face, and
+%> all the basis, derivative and quadrature functions return the
+%> constant (or zero) values of the trivial element.
+%>
+%> \ingroup NdgCell
 classdef StdPoint < StdCell
     properties(Constant)
         type = enumStdCell.Point

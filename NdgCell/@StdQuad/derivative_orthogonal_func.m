@@ -1,13 +1,22 @@
 %======================================================================
-%> @brief Brief description of the function
+%> @brief Evaluate the r- and s-derivatives of the ind-th tensor-product
+%> Legendre basis function on the reference square.
 %>
-%> More detailed description.
+%> The basis index is split as i = floor((ind-1)/(N+1)) and
+%> j = mod(ind-1, N+1) in j-major ordering.
 %>
-%> @param arg1 First argument
-%> @param arg2 Second argument
+%> @param obj The StdQuad object
+%> @param N    Polynomial order of the quadrilateral cell.
+%> @param ind  Linear index of the basis function (1-based).
+%> @param r    r-coordinates of the evaluation points.
+%> @param s    s-coordinates of the evaluation points.
+%> @param t    Unused (kept for 3-D interface compatibility).
 %>
-%> @retval out1 return value for the first output variable
-%> @retval out2 return value for the second output variable
+%> @retval fdr r-derivative of the basis function at the points.
+%> @retval fds s-derivative of the basis function at the points.
+%> @retval fdt Zero array, kept for 3-D interface compatibility.
+%>
+%> \ingroup NdgCell
 %======================================================================
 %> This function is part of the NDGOM software. 
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

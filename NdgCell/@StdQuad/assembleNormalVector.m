@@ -22,6 +22,8 @@
 %> derivaed from transforming the ourword vectors of the reference
 %> element, while the Jacobian \f$ \mathbf{J}_s \f$ is obtained from the transforming
 %> of edges vectors in the reference element.
+%>
+%> \ingroup NdgCell
 function [ nx, ny, nz, Js ] = assembleNormalVector( obj, x, y, z )
 
 nx = zeros( obj.TNfp, size(x, 2) );

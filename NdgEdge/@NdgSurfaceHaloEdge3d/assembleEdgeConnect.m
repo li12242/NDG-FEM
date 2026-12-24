@@ -1,3 +1,10 @@
+%> @brief Assemble the edge connectivity of the top-surface halo
+%> edges from the 2-D mesh.
+%>
+%> Every column of the 3-D mesh contributes one top-surface face; all
+%> faces carry the upper-surface boundary condition.
+%>
+%> \ingroup NdgEdge
 function obj = assembleEdgeConnect( obj, mesh, mesh2d )
 %ASSEMBLEEDGECONNECT Assemble the edge connection from the 2-D mesh
 %   Detailed explanation goes here

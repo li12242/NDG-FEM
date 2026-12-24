@@ -1,3 +1,11 @@
+%> @brief Set up the NDG-FEM environment.
+%
+%> All the module paths are added to the search path and the mex
+%> extensions are compiled with the requested number of OpenMP
+%> threads. The setup is anchored to the repository root, so it can
+%> be invoked from any working directory; use NdgClear to undo it.
+%>
+%> \ingroup Framework
 function NdgSetup( varargin )
 % NdgSetup Set up the NDG-FEM environment.
 %

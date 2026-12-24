@@ -1,3 +1,9 @@
+%> @brief Assemble the five edge structures of a 3-D mesh union in one call.
+%>
+%> Every mesh of the union is finished with its side, bottom, halo,
+%> bottom halo and surface halo edges (see the detailed comment below).
+%>
+%> \ingroup NdgMesh
 function [ meshes ] = assembleUnion( meshes )
 %ASSEMBLEUNION Assemble the edge structures of a 3-D mesh union.
 %

@@ -1,3 +1,6 @@
+%> @brief Enumeration of the output file types (none, NetCDF or VTK).
+%> \ingroup Utilities
+
 classdef enumOutputFile < int8
     
     enumeration

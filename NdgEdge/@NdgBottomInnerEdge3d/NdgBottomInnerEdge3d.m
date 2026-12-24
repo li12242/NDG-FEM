@@ -1,3 +1,11 @@
+%> @brief Inner edges on the horizontal faces between the vertical
+%> layers of the 3-D mesh.
+%>
+%> Assembles the connectivity, node pairing and geometric factors of
+%> the horizontal bottom faces shared by the prism elements of adjacent
+%> vertical layers.
+%>
+%> \ingroup NdgEdge
 classdef NdgBottomInnerEdge3d < handle
     %NDGBOTTOMINNEREDGE3D Inner edge on the bottom surface of the 3-D mesh
     %   Detailed explanation goes here

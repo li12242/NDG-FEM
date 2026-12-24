@@ -1,3 +1,11 @@
+%> @brief Locate the element containing each gauge point and build its nodal interpolation row.
+%>
+%> For the n-th gauge point the returned cellId(n) is the index of the
+%> element that contains it and Vg(n, :) is the nodal interpolation row.
+%> Gauge points outside of the mesh domain return cellId(n) = 0 and a
+%> zero row in Vg.
+%>
+%> \ingroup NdgMesh
 function [ cellId, Vg ] = accessGaugePointLocation( obj, xg, yg, zg )
 
 Ng = numel( xg );

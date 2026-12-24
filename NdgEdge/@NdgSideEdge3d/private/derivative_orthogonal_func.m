@@ -1,3 +1,7 @@
+%> @brief Evaluate the r- and s-derivatives of the orthogonal
+%> side-face basis function.
+%>
+%> \ingroup NdgEdge
 function [ fdr, fds ] = derivative_orthogonal_func(Nh, ind, r, s)
 
     % transform the index to two indexes.

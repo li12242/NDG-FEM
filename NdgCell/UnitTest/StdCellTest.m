@@ -4,6 +4,8 @@
 %>     addpath(pwd);
 %>     results = runtests('NdgCell/test/StdCellTest.m');
 %> @endcode
+%>
+%> \ingroup NdgCell
 % ======================================================================
 %> This class is part of the NDG-FEM software. 
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

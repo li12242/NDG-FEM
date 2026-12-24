@@ -1,3 +1,10 @@
+%> @brief Quadrature-free strong-form advection RHS solver for 1-D meshes.
+%> 
+%> Evaluates the RHS of the advection term with the strong form on
+%> 1-D meshes: the volume derivative is corrected with the difference
+%> between the physical and the numerical surface fluxes lifted by the
+%> LIFT matrix.
+%> \ingroup NdgPhys
 classdef NdgQuadFreeStrongFormAdvSolver1d < NdgAbstractAdvSolver ...
         & NdgQuadFreeStrongFormSolver
         

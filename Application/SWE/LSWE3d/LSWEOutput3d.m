@@ -1,3 +1,10 @@
+%> @brief NetCDF output manager for the coupled 2-D/3-D LSWE solver.
+%>
+%> The output file stores the depth-averaged 2-D fields and the full
+%> 3-D fields side by side, and supports reading a recorded time step
+%> back for post-processing.
+%>
+%> \ingroup SWE
 classdef LSWEOutput3d < NcOutput
     %LSWEOUTPUT3D NetCDF output of the 3-D SWE
     %   Detailed explanation goes here

@@ -1,3 +1,12 @@
+%> @brief Assemble the node projection, normals and Jacobians of the
+%> 2-D inner edges.
+%>
+%> Pairs the interpolation nodes of the two sides of every edge
+%> (including the flip for opposite vertex ordering) and computes the
+%> outward normal and surface Jacobian with the triangle or quadrilateral
+%> face geometry.
+%>
+%> \ingroup NdgEdge
 function obj = assembleNodeProject( obj, mesh )
 
 mesh = obj.mesh;

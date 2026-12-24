@@ -1,3 +1,10 @@
+%> @brief Assemble the element-to-element and element-to-face connections.
+%>
+%> Two faces are connected when they share the same set of vertices, so
+%> EToE and EToF map every face to the adjacent element and its local
+%> face; a face without a neighbour maps to its own element and face.
+%>
+%> \ingroup NdgMesh
 function obj = ConnectMesh( obj )
 
 Nface = obj.cell.Nface; % num of faces

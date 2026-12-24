@@ -1,3 +1,11 @@
+%> @brief Gauss-quadrature strong-form advection RHS solver for 2-D meshes.
+%> 
+%> Evaluates the RHS of the advection term with the strong form on
+%> 2-D meshes: the solution values are interpolated to the quadrature
+%> nodes and face nodes, and the volume term (weighted geometric
+%> factors) is corrected by the lifted difference between the
+%> physical and the numerical surface fluxes.
+%> \ingroup NdgPhys
 classdef NdgGaussQuadStrongFormAdvSolver2d < NdgGaussQuadStrongFormSolver & NdgAbstractAdvSolver
     
     methods

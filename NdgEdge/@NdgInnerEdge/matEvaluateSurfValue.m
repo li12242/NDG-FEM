@@ -1,3 +1,9 @@
+%> @brief Evaluate both traces on the inner faces.
+%>
+%> Gathers fM and fP, the two trace values of every face node of the
+%> inner edges, from the nodal field of the owning mesh.
+%>
+%> \ingroup NdgEdge
 function [ fM, fP ] = matEvaluateSurfValue( obj, fphys )
 %MATEVALUATESURFVALUE Evaluate both traces on the inner faces
 %   Detailed explanation goes here

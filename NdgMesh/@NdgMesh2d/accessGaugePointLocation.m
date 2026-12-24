@@ -1,3 +1,13 @@
+%> @brief Locate the cell containing each gauge point and build its nodal interpolation row.
+%>
+%> For the n-th gauge point the returned cellId(n) is the index of the
+%> containing cell and Vg(n, :) is the nodal interpolation row, i.e. the
+%> field value at the gauge point is Vg(n, :) * fphys(:, cellId(n), fld).
+%> Gauge points outside of the mesh domain return cellId(n) = 0 and a
+%> zero row in Vg. The local reference coordinates are obtained by
+%> inverting the geometric map of the containing cell.
+%>
+%> \ingroup NdgMesh
 function [ cellId, Vg ] = accessGaugePointLocation( obj, xg, yg, zg )
 
 % locate the cell that contains each gauge point and build the nodal

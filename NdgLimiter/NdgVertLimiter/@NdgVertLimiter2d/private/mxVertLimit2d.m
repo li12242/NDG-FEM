@@ -1,3 +1,11 @@
+%> @brief Pure-MATLAB fallback of the 2d vertex slope-limiter kernel.
+%>
+%> A cell whose vertex-node values leave the [fvmin, fvmax] band of
+%> its vertices is rebuilt from its cell mean plus the WENO-weighted
+%> gradient of its vertex averages; untouched cells pass through
+%> unchanged, exactly as the compiled mex kernel does.
+%>
+%> \ingroup NdgLimiter
 function flimit = mxVertLimit2d( fvar, x, y, xc, yc, vx, vy, ...
     fvert, fvmin, fvmax, cvar, EToV, Fmask )
 %MXVERTLIMIT2D Pure-MATLAB fallback of the mex extension.

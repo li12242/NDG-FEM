@@ -1,3 +1,10 @@
+%> @brief Inner edge of the 2-D mesh union.
+%>
+%> Reuses the generic NdgInnerEdge assembly, adds the projection of
+%> vertex values onto the edge nodes and a draw helper that plots the
+%> inner edges.
+%>
+%> \ingroup NdgEdge
 classdef NdgInnerEdge2d < NdgInnerEdge
     
     methods

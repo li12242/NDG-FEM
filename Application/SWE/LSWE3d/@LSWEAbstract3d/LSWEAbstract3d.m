@@ -1,3 +1,11 @@
+%> @brief Abstract base class of the coupled 2-D/3-D layered SWE solvers.
+%>
+%> The class couples the depth-averaged 2-D PCE with the 3-D momentum
+%> equation on the vertically extended mesh and drives the
+%> pure-MATLAB RK45 time integrator; concrete cases supply the
+%> case-specific constants and boundary kernels.
+%>
+%> \ingroup SWE
 classdef LSWEAbstract3d < handle
     
     properties ( Constant )

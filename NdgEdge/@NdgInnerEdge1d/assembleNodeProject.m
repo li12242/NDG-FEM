@@ -1,3 +1,11 @@
+%> @brief Assemble the node projection and geometric factors of the
+%> 1-D inner edges.
+%>
+%> Pairs the interpolation nodes of the two sides of every edge
+%> (including the flip for opposite vertex ordering) and computes the
+%> outward normal and surface Jacobian of each edge node.
+%>
+%> \ingroup NdgEdge
 function obj = assembleNodeProject( obj, mesh )
 
 mesh = obj.mesh;

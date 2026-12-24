@@ -1,3 +1,11 @@
+%> @brief Halo edges on the vertical side boundary of the 3-D mesh
+%> union.
+%>
+%> Extends NdgSideEdge3d to the exterior (ghost) faces shared with the
+%> neighbouring meshes, storing the boundary face type and the
+%> coordinates of the boundary nodes.
+%>
+%> \ingroup NdgEdge
 classdef NdgHaloEdge3d < NdgSideEdge3d
     properties ( SetAccess = protected )
         %> face type of each edge

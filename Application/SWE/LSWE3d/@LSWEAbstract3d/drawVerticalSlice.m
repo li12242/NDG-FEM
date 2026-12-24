@@ -1,3 +1,10 @@
+%> @brief Plot a field along a vertical column of the 3-D mesh.
+%>
+%> The vertical column through the given 2-D cell and node is traced
+%> with a dashed guide line and the field is plotted against the
+%> transverse coordinate; repeated calls update the same line.
+%>
+%> \ingroup SWE
 function drawVerticalSlice( obj, cellId_2, nodeId_2, field3d )
 %DRAWVERTICALSLICE Draw a vertical slice of the 3-D field
 %   Detailed explanation goes here

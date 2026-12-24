@@ -10,6 +10,7 @@
 %>
 %> @retval out1 return value for the first output variable
 %> @retval out2 return value for the second output variable
+%> \ingroup MeshUtility
 %======================================================================
 %> This function is part of the NDGOM software. 
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

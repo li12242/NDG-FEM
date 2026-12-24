@@ -1,3 +1,10 @@
+%> @brief NetCDF output file class for writing the solver results.
+%>
+%> The class writes the time and the physical fields of every output
+%> step into a NetCDF file, and can also mirror the results into a VTK
+%> file or read recorded steps back.
+%> \ingroup Utilities
+
 classdef NcOutput < AbstractOutputFile
 
     properties ( SetAccess = protected )

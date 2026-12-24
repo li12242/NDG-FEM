@@ -1,3 +1,10 @@
+%> @brief Assemble the face-node index mask (Fmask) of the standard cell.
+%
+%> For every face, the face vertices are projected onto the nodes of
+%> the lower-dimensional face cell, and the matching volume nodes are
+%> located by a nearest-coordinate search.
+%>
+%> \ingroup NdgCell
 function Fmask = assembleFacialNodeIndex(obj)
 maxnfp = max(obj.Nfp);
 Fmask = zeros(maxnfp, obj.Nface);

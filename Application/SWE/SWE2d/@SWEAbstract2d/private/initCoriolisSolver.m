@@ -1,3 +1,10 @@
+%> @brief Build the Coriolis source-term solver from the options.
+%>
+%> Returns the none, beta-plane approximation or latitude-file
+%> based Coriolis solver selected by the CoriolisType option
+%> (default: none).
+%>
+%> \ingroup SWE
 function [ coriolisSolver ] = initCoriolisSolver( obj )
 %INITCORIOLISSOLVER Build the Coriolis solver from the options
 %   Detailed explanation goes here

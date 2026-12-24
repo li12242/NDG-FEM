@@ -1,3 +1,6 @@
+%> @brief Read the physical field of the given output step from the NetCDF file.
+%> \ingroup Utilities
+
 function [ field ] = readOutputResult( obj, step )
 
 if ( step > obj.outputStep )

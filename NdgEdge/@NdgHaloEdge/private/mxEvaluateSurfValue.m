@@ -1,3 +1,11 @@
+%> @brief Gather the two trace values of every halo-edge face node
+%> across the meshes of the union (pure-MATLAB fallback of the mex
+%> extension).
+%>
+%> fM is gathered from the local mesh FToM(1) and fP from the
+%> neighbouring mesh FToM(2) of each edge, which may differ per edge.
+%>
+%> \ingroup NdgEdge
 function [ fM, fP ] = mxEvaluateSurfValue( FToM, FToE, FToN1, FToN2, fphys )
 %MXEVALUATESURFVALUE Pure-MATLAB fallback of the mex extension.
 %

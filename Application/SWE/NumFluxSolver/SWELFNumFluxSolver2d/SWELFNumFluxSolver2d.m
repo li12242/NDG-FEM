@@ -1,3 +1,10 @@
+%> @brief Lax–Friedrichs numerical flux solver for the 2-D SWE.
+%>
+%> The evaluate method dispatches to the mxEvaluate mex routine; a pure
+%> MATLAB fallback of the local Lax–Friedrichs flux is kept in
+%> LFNumFluxTerm (see Giraldo et al., 2002).
+%>
+%> \ingroup SWE
 classdef SWELFNumFluxSolver2d
     
     methods

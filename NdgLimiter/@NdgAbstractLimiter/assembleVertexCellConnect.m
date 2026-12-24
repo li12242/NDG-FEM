@@ -15,6 +15,8 @@
 %>                Nvcmax x Nv
 %> @retval VToW   Reconstruction weight of each connecting cell,
 %>                Nvcmax x Nv; each column sums to one
+%>
+%> \ingroup NdgLimiter
 %======================================================================
 %> This function is part of the NDG-FEM software.
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

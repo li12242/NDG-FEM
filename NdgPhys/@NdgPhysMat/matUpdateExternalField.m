@@ -4,5 +4,6 @@
 %> external field on the boundary (e.g. the advection solvers with
 %> the Clamped boundary condition) override it to evaluate the
 %> external field on the boundary nodes before every RK stage.
+%> \ingroup NdgPhys
 function matUpdateExternalField( obj, time, fphys )
 end% func

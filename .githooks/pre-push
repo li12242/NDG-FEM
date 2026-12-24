@@ -26,4 +26,21 @@ if [ $code -ne 0 ]; then
 fi
 echo "[pre-push] OK — pushing."
 rm -f "$LOG"
+
+# Regenerate the Doxygen developer manual so the deployed copy
+# (symlinked from /var/www/html) never goes stale.
+if command -v doxygen >/dev/null 2>&1; then
+    echo "[pre-push] regenerating Doxygen manual ..."
+    ( cd "$REPO" && doxygen Doxyfile ) >/tmp/ndg_doxygen.$$.log 2>&1
+    dcode=$?
+    if [ $dcode -ne 0 ]; then
+        echo "[pre-push] doxygen FAILED (exit $dcode) — push blocked."
+        tail -15 /tmp/ndg_doxygen.$$.log
+        echo "[pre-push] bypass with: git push --no-verify"
+        exit 1
+    fi
+    echo "[pre-push] doxygen OK — manual refreshed in doc/build/html."
+else
+    echo "[pre-push] doxygen not found — skipping manual regeneration."
+fi
 exit 0

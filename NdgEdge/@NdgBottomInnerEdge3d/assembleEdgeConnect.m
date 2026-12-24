@@ -1,3 +1,11 @@
+%> @brief Assemble the edge connectivity between adjacent vertical
+%> layers of the 3-D mesh.
+%>
+%> Connects the bottom face of every element with the top face of the
+%> element in the next lower layer and fills FToE, FToF, FToM and FToV
+%> of the edge object.
+%>
+%> \ingroup NdgEdge
 function obj = assembleEdgeConnect( obj, mesh, mesh2d )
 
 Nz = mesh.Nz;

@@ -1,3 +1,10 @@
+%> @brief Recover the vertical velocity of the 3-D LSWE.
+%>
+%> The vertical velocity is obtained by vertically integrating the
+%> horizontal divergence of the depth-excess transports over the
+%> water column.
+%>
+%> \ingroup SWE
 function [ W ] = matEvaluateVerticalVelocity( obj, mesh3d, fphys2d, fphys3d )
 %MATEVALUATEVERTICALVELOCITY Recover the vertical velocity from the 3-D solution
 %   Detailed explanation goes here

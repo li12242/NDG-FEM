@@ -1,3 +1,6 @@
+%> @brief Draw (or update) the current field on the 2-D mesh as a trisurf.
+%> \ingroup Utilities
+
 function drawResult( obj, field )
     
     isFigureEmpty = isempty( obj.drawHandle );

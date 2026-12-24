@@ -1,3 +1,11 @@
+%> @brief Assemble the edge connectivity of the halo side faces from
+%> the 2-D boundary edges.
+%>
+%> Extrudes every 2-D boundary edge through the Nz vertical layers of
+%> the 3-D mesh, connects each face to its ghost neighbour in the
+%> adjacent mesh and stores the boundary face type.
+%>
+%> \ingroup NdgEdge
 function obj = assembleEdgeConnect( obj, mesh )
 %myFun - Description
 %

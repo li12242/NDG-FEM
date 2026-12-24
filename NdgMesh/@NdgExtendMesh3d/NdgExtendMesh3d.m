@@ -1,4 +1,6 @@
 %> @brief three-dimensional vertical extended mesh
+%>
+%> \ingroup NdgMesh
 classdef NdgExtendMesh3d < handle
     
     properties( Constant )

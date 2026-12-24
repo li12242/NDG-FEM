@@ -1,3 +1,10 @@
+%> @brief Determine the admissible time interval of the 1-D solver.
+%>
+%> Evaluates the maximum admissible time step on every mesh of the
+%> union and returns the smallest positive one scaled by the CFL
+%> number.
+%>
+%> \ingroup SWE
 function [ dt ] = matUpdateTimeInterval( obj, fphys )
 dt = nan;
 for m = 1:obj.Nmesh

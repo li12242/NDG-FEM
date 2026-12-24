@@ -1,3 +1,11 @@
+%> @brief Assemble the Vandermonde and vertical integral matrices of the prism.
+%
+%> The full Vandermonde matrix V is the product of the horizontal
+%> and vertical orthogonal polynomials at the nodes; the horizontal
+%> matrix Vh and the vertical integral matrix Vint are stored for the
+%> quadrature projections.
+%>
+%> \ingroup NdgCell
 function AssembleVandMatrix( obj )
 V = zeros(obj.Np, obj.Np);
 

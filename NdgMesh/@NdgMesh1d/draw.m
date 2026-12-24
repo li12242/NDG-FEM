@@ -1,3 +1,10 @@
+%> @brief Plot the nodal field on the 1-D mesh as a graph.
+%>
+%> The nodes of every element are connected by edges of a graph object
+%> and drawn with plot; the figure handle is reused (updated) by the
+%> later calls, so the function can also be used for animations.
+%>
+%> \ingroup NdgMesh
 function draw( obj, zvar )
 % check the figure is created and not removed.
 isFigureExit = ~isempty( obj.figureHandle ) ...

@@ -1,4 +1,5 @@
 %> @brief Get the total number of output step in the output NetCDF file
+%> \ingroup PostProcess
 function [ Noutput ] = accessOutputStepNumber( obj )
 
 outputStepNum = zeros( obj.Nmesh, 1 );

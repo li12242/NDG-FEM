@@ -1,3 +1,9 @@
+%> @brief Compute the quadrature nodes and weights of the reference triangular prism.
+%
+%> The rule is the tensor product of the triangle quadrature
+%> (horizontal) and the LGL line quadrature (vertical).
+%>
+%> \ingroup NdgCell
 function [Nq, rq, sq, tq, wq] = quad_coor_func( obj, N, N2 )
     [ Nq1, rq1, sq1, wq1 ] = tri_quadrature_coor_func( N );
     [ Nq2, tq2, wq2 ] = line_quadrature_coor_func( N2 );

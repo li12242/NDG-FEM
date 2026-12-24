@@ -1,3 +1,6 @@
+%> @brief Abstract VTK output class storing the points and the cell connectivity.
+%> \ingroup Utilities
+
 classdef AbstractVtkOutput < AbstractOutputFile
     properties (SetAccess = protected)
         %> local node connection

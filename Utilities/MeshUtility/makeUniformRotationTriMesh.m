@@ -1,3 +1,9 @@
+%> @brief Make a uniform triangular mesh and rotate its nodes around a center.
+%>
+%> The mesh is built as in makeUniformTriMesh and every node is then
+%> rotated counter-clockwise by theta around the point (xc, yc).
+%> \ingroup MeshUtility
+
 function [ mesh, BCToV ] = makeUniformRotationTriMesh( N, xlim, ylim, Mx, My, bcType, ...
     xc, yc, theta )
 checkInput(xlim, ylim, Mx, My, bcType);

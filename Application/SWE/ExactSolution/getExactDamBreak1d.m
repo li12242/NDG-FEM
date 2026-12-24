@@ -1,3 +1,6 @@
+%> @brief Exact solution of the ideal 1-D dam-break Riemann problem.
+%>
+%> \ingroup SWE
 function [ h, u ] = getExactDamBreak1d( gra, hl, hr, xc, x, time )
 %GETEXACTDAMBREAK1D Exact solution of the ideal dam-break Riemann problem
 %

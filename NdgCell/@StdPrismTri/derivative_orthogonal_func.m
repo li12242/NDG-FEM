@@ -1,3 +1,10 @@
+%> @brief Evaluate the derivatives of the ind-th orthogonal basis of the triangular prism.
+%
+%> The r- and s-derivatives multiply the horizontal derivatives by
+%> the vertical polynomial, while the t-derivative multiplies the
+%> vertical derivative by the horizontal polynomial.
+%>
+%> \ingroup NdgCell
 function [dr, ds, dt] = derivative_orthogonal_func( obj, N1, N2, td, r, s, t)
 
     td1 = mod( td-1, obj.Nph ) + 1;

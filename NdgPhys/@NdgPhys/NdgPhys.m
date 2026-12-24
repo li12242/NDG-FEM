@@ -13,6 +13,7 @@
 %>  [ ] = addOption( obj, optionName, optionValue ); // add new options into the solver; 
 %>  [ ] = draw(obj, fieldId); // draw the field;
 %> @endcode
+%> \ingroup NdgPhys
 % ======================================================================
 %> This class is part of the NDGOM software.
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

@@ -1,3 +1,8 @@
+%> @brief Build the sub-cell to vertex list of a triangular reference cell.
+%>
+%> Each triangle of order N is split into N^2 sub-cells.
+%> \ingroup Utilities
+
 function [ Ncell, EToV ] = InitTriConnect2d(N)
 %InitTriConnect2d - Description
 %

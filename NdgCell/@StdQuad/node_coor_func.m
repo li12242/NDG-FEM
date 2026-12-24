@@ -1,13 +1,18 @@
 %======================================================================
-%> @brief Brief description of the function
+%> @brief Compute the tensor-product LGL nodes on the reference square.
 %>
-%> More detailed description.
+%> The 1-D Legendre-Gauss-Lobatto points are taken along each axis and
+%> expanded into the (r,s) tensor-product grid in j-major order.
 %>
-%> @param arg1 First argument
-%> @param arg2 Second argument
+%> @param obj The StdQuad object
+%> @param order Polynomial order N of the quadrilateral cell.
 %>
-%> @retval out1 return value for the first output variable
-%> @retval out2 return value for the second output variable
+%> @retval Np  Total number of nodes, (order+1)^2.
+%> @retval r   r-coordinates of all nodes (column vector).
+%> @retval s   s-coordinates of all nodes (column vector).
+%> @retval t   Zero t-coordinates, kept for 3-D interface compatibility.
+%>
+%> \ingroup NdgCell
 %======================================================================
 %> This function is part of the NDGOM software. 
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

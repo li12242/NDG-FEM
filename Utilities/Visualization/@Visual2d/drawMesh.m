@@ -1,3 +1,6 @@
+%> @brief Draw the mesh of the 2-D case with the patch function.
+%> \ingroup Utilities
+
 function drawMesh(obj)
     mesh = obj.mesh;
     patch('Vertices', [mesh.vx(:), mesh.vy(:)], ...

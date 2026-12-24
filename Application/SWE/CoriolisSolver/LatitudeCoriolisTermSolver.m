@@ -1,3 +1,10 @@
+%> @brief Latitude-dependent Coriolis term solver of the 2-D SWE.
+%>
+%> The vertex latitudes are read from a file (in degrees) and
+%> projected onto the mesh nodes, giving the local Coriolis parameter
+%> f = 2*omega*sin(lat) on every mesh union.
+%>
+%> \ingroup SWE
 classdef LatitudeCoriolisTermSolver < AbstractCoriolisTermSolver
     
     properties (Constant)
