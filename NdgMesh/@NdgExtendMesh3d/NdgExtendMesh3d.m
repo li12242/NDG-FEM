@@ -109,6 +109,11 @@ classdef NdgExtendMesh3d < handle
         fint3d = VerticalIntegralField( obj, field3d )
     end
     
+    methods( Static )
+        % assemble the edge structures of a 3-D mesh union in one call
+        meshes = assembleUnion( meshes )
+    end% methods
+    
     methods ( Access = protected )
         function obj = GetNodeCoor( obj )
             obj.x = obj.proj_vert2node(obj.vx);
