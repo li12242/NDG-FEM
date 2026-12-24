@@ -51,6 +51,45 @@ pos = makeNdgPostProcessFromNdgPhys( adv );
 err2 = pos.evaluateNormErr2( adv.fphys, adv.evaluateExactField(adv.ftime) );
 ```
 
+### Shallow water equations
+
+The `Application/SWE` layer provides 1-D and 2-D shallow-water solvers
+in two formulations: the conventional one (with wet/dry capability) and
+the pre-balanced (well-balanced) one. The dam-break family on rotating
+uniform channels is the natural entry point:
+
+```
+% conventional formulation: wet bed (shock over h1 = 2) or dry bed
+wet = DamBreakWetUniformMesh2d( 2, 8, enumStdCell.Tri, 0 );   % runs to t = 20
+dry = DamBreakDryUniformMesh2d( 2, 8, enumStdCell.Tri, 0 );   % runs to t = 20
+% pre-balanced formulation: planar or separated wet regions
+plan = DamBreakPlanUniformMesh2d( 2, 8, enumStdCell.Tri );    % runs to t = 2
+sep  = DamBreakSepUniformMesh2d( 2, 8, enumStdCell.Tri );    % runs to t = 6
+wet.matSolve();
+```
+
+All four 2-D variants — and their 1-D counterparts
+`DamBreakWetUniformMesh1d( 2, 200 )` and
+`DamBreakDryUniformMesh1d( 2, 200 )` — share the exact Riemann
+solution of `getExactDamBreak1d` through their `getExactFunction`
+method, so a run can be validated against it directly.
+
+Wet/dry fronts are stabilized by three safeguards in the
+conventional formulation: the positivity scaling of the depth in
+`matEvaluatePostFunc`, a velocity cap at the local characteristic
+speed on dry-front nodes, and Kurganov–Petrova desingularized
+velocities in the flux evaluation (exactly `q/h` for wet nodes,
+vanishing smoothly as the depth approaches the dry threshold).
+
+### Slope limiters
+
+The available slope limiters depend on the mesh dimension: 1-D meshes
+support TVB (which requires the `limiterParameter` option) and BJ,
+2-D meshes support Vert (the default for the dam-break family) and
+BJ, and 3-D meshes currently support no limiter besides `None`.
+Unsupported combinations raise a descriptive error at setup time
+instead of failing with an undefined-class message.
+
 ## Tests
 
 Two regression entry points are provided (run them from anywhere with
