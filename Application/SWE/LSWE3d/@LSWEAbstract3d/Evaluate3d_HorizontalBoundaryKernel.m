@@ -1,6 +1,10 @@
 function frhs3d = Evaluate3d_HorizontalBoundaryKernel( obj, edge, fphys3d, fext3d )
 %EVALUATE3D_HORIZONTALBOUNDARYKERNEL Horizontal-boundary kernel of the 3-D SWE
-%   Detailed explanation goes here
+%
+% The open-channel default: a clamped inflow (the external field) on
+% the Clamped faces and a reflecting wall on the SlipWall faces, with
+% an HLL-type horizontal flux. A closed channel overrides this kernel
+% with its own variant.
 
 [ fm, fp ] = edge.matEvaluateSurfValue( fphys3d );
 

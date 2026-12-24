@@ -24,9 +24,13 @@ classdef LSWEAbstract3d < handle
     properties ( SetAccess = protected )
         %> num of mesh
         Nmesh
-        %> physical field
+        %> 2-D fields: fphys2d on the mesh nodes (Np x K x Nfield),
+        %> frhs2d likewise; fext2d on the boundary edge nodes of the
+        %> 2-D mesh (Nfp x Ne x Nfield, boundary-edge order)
         fphys2d, frhs2d, fext2d
-        %> physical field
+        %> 3-D fields: fphys3d on the mesh nodes (Np x K x Nfield),
+        %> frhs3d likewise; fext3d on the boundary edge nodes of the
+        %> 3-D mesh (Nfp x Ne x Nfield, boundary-edge order)
         fphys3d, frhs3d, fext3d
         %> horizontal mesh
         mesh2d
@@ -64,10 +68,12 @@ classdef LSWEAbstract3d < handle
         [ fphys3d ] = matEvaluateVerticalVelocity( obj, mesh3d, fphys2d, fphys3d );
     end
     
-    methods ( Abstract, Access = protected )
-        %> evaluate boundary flux for 2d PCE
+    methods ( Access = protected )
+        %> evaluate boundary flux for 2d PCE (the open-channel default;
+        %> a closed channel overrides it with its own kernel)
         frhs2d = EvaluatePCE2d_BoundaryKernel( obj, edge, fphys2d, fext2d )
-        %> evaluate horizontal flux for 3d momentum equations
+        %> evaluate horizontal flux for 3d momentum equations (the
+        %> open-channel default; a closed channel overrides it)
         frhs3d = Evaluate3d_HorizontalBoundaryKernel( obj, edge, fphys3d, fext3d )
     end
 end

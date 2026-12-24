@@ -67,7 +67,12 @@ classdef NdgPhysMat < NdgPhys
         %>    traces live on the mesh faces, TNfp x K [x Nfield].
         %> @param[in] mesh The ith mesh object
         %> @param[in] fphys The physical field on the ith mesh grid
-        %> @param[in] fext The external field on the ith mesh grid
+        %> @param[in] fext The external field of the ith mesh. Its
+        %> layout follows the boundary API of the mesh: on the 1-D
+        %> meshes the whole mesh nodes (Np x K [x Nfield], indexed by
+        %> the legacy face-node API eidM/eidP); on the 2-D/3-D meshes
+        %> the boundary edge nodes (Nfp x Ne [x Nfield], in the
+        %> boundary-edge order)
         %> @retval[out] fm the variable in local element
         %> @retval[out] fp the variable on adjacent element
         [ fm, fp ] = matEvaluateSurfaceValue( obj, mesh, fphys, fext )
