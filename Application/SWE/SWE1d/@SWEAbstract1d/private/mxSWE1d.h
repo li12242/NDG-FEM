@@ -59,7 +59,10 @@ inline PhysField1d convertMexToPhysField(const mxArray *mxfield) {
   return field;
 }
 
-/** Evaluate the flow rate depending on the depth threshold */
+/** Evaluate the flow rate with the desingularized formula of
+ *  Kurganov and Petrova: u = 2h*hu/(h^2 + max(h^2, hcrit^2)), which
+ *  equals hu/h for h >= hcrit and vanishes smoothly for h -> 0, so
+ *  the q^2/h terms cannot blow up on partially dry nodes. */
 inline void
 evaluateFlowRateByDeptheThreshold(const double hcrit, ///< depth threshold
                                   const double h,     ///< depth
@@ -67,11 +70,10 @@ evaluateFlowRateByDeptheThreshold(const double hcrit, ///< depth threshold
                                   double *u           ///< result velocity
 ) {
   if (h > hcrit) {
-    //     const double sqrt2 = 1.414213562373095;
-    //     double h4 = pow(h, 4);
-    //     *u = sqrt2 * h * hu / sqrt( h4 + max( hcrit, h4 ) );
-    //     *v = sqrt2 * h * hv / sqrt( h4 + max( hcrit, h4 ) );
-    *u = hu / h;
+    const double hh = h * h;
+    const double hc = hcrit * hcrit;
+    const double den = hh + ((hh > hc) ? hh : hc);
+    *u = 2.0 * h * hu / den;
   } else {
     *u = 0.0;
   }

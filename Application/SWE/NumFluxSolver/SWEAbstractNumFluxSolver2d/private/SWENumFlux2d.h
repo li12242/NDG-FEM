@@ -81,8 +81,14 @@ void evaluateFluxTerm2d(const double hmin, ///< water threshold
 ) {
   double u, v;
   if (h > hmin) {
-    u = hu / h;
-    v = hv / h;
+    /* desingularized velocity (Kurganov and Petrova): equals hu/h for
+     h >= hmin and vanishes smoothly as h -> hmin, preventing the
+     q^2/h blow-up on partially dry nodes */
+    const double hh = h * h;
+    const double hc = hmin * hmin;
+    const double den = hh + ((hh > hc) ? hh : hc);
+    u = 2.0 * h * hu / den;
+    v = 2.0 * h * hv / den;
   } else {
     u = 0.0;
     v = 0.0;
