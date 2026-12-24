@@ -14,7 +14,7 @@
 %> This function is part of the NDGOM software. 
 %> @author li12242, Tianjin University, li12242@tju.edu.cn
 %======================================================================
-function [ mesh ] = makeUniformRotationQuadMesh( N, xlim, ylim, Mx, My, bcType, ...
+function [ mesh, BCToV ] = makeUniformRotationQuadMesh( N, xlim, ylim, Mx, My, bcType, ...
     xc, yc, theta )
 checkInput(xlim, ylim, Mx, My, bcType)
 

@@ -1,4 +1,4 @@
-function [ mesh ] = makeUniformTriMesh( N, xlim, ylim, Mx, My, bcType )
+function [ mesh, BCToV ] = makeUniformTriMesh( N, xlim, ylim, Mx, My, bcType )
 checkInput(xlim, ylim, Mx, My, bcType);
 tri = StdTri(N);
 

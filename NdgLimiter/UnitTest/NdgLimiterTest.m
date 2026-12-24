@@ -141,13 +141,11 @@ classdef NdgLimiterTest < matlab.unittest.TestCase
             bc = repmat( enumBoundaryCondition.ZeroGrad, 1, 4 );
             meshA = makeUniformTriMesh( 2, [-1, 1], [-1, 1], 4, 4, bc );
             meshB = makeUniformTriMesh( 2, [-1, 1], [-1, 1], 4, 4, bc );
-            %> shift the vertex numbers of the second mesh so the two
-            %> meshes share no vertices
-            EToVb = meshB.EToV + meshA.Nv;
-            meshB = NdgMesh2d( meshB.cell, meshA.Nv + meshB.Nv, ...
-                [meshA.vx; meshB.vx], [meshA.vy; meshB.vy], ...
-                meshB.K, EToVb, meshB.EToR );
-            meshUnion = [meshA, meshB];
+            %> the disjoint union factory shifts the vertex numbers
+            %> of the second mesh so the two meshes share no vertices
+            [~, bcA] = makeUniformTriMesh( 2, [-1, 1], [-1, 1], 4, 4, bc );
+            meshUnion = NdgMesh2d.assembleUnion( {meshA, meshB}, ...
+                {bcA, bcA} );
             limiter = NdgBJ2d( meshUnion );
             %> a flat field with a spike on the first node of every
             %> cell must trigger the limiter on both meshes
