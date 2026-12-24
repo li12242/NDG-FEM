@@ -8,8 +8,10 @@ for m = 1 : numel( meshUnion )
     end
 
     mesh1 = meshUnion(m);
-    %> todo: there is incorrect for more than 2 meshes, EToM, EToE, EToF
-    %> will be refreshed every time
+    %> The connection routine inherits the previously assembled
+    %> EToM/EToE/EToF, so iterating over every neighbouring mesh
+    %> merges the connections (unions of more than two meshes are
+    %> supported); only the still-free faces are matched.
     [ obj.EToM, obj.EToE, obj.EToF ] = mxAssembleMeshConnection( obj.ind, m, ...
         obj.K, mesh1.K, obj.cell.Nface, mesh1.cell.Nface, ...
         obj.cell.FToV, mesh1.cell.FToV, ...

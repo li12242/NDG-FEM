@@ -163,5 +163,79 @@ classdef UniformMeshTest < matlab.unittest.TestCase
             testCase.verifyLessThan( max( abs( mesh.vy - yr ) ), ...
                 1e-12, 'y vertices must be a rigid rotation' );
         end
+
+        function testThreeMeshUnionConnections(testCase)
+            %> The connection routine must merge the connections
+            %> across a union of more than two meshes: mesh B borders
+            %> both A (to the west) and C (to the north), so after
+            %> connecting the union every mesh must keep both links.
+            %> The meshes share a global vertex numbering, which is
+            %> what the connection matching is based on.
+            testCase.assumeTrue( strcmp( testCase.factoryName, 'tri' ), ...
+                'only the triangular generator is tested here' );
+            mesh = buildLMeshUnion();
+            for m = 1:3
+                mesh(m).ConnectMeshUnion( m, mesh );
+            end
+            %> the shared borders must carry cross-mesh connections
+            testCase.verifyGreaterThanOrEqual( ...
+                sum( mesh(1).EToM(:) == 2 ), 2, 'A must connect to B' );
+            testCase.verifyGreaterThanOrEqual( ...
+                sum( mesh(2).EToM(:) == 1 ), 2, 'B must connect to A' );
+            testCase.verifyGreaterThanOrEqual( ...
+                sum( mesh(2).EToM(:) == 3 ), 2, 'B must connect to C' );
+            testCase.verifyGreaterThanOrEqual( ...
+                sum( mesh(3).EToM(:) == 2 ), 2, 'C must connect to B' );
+            %> the number of cross links must be symmetric
+            testCase.verifyEqual( sum( mesh(1).EToM(:) == 2 ), ...
+                sum( mesh(2).EToM(:) == 1 ), ...
+                'the A-B links must be symmetric' );
+            testCase.verifyEqual( sum( mesh(2).EToM(:) == 3 ), ...
+                sum( mesh(3).EToM(:) == 2 ), ...
+                'the B-C links must be symmetric' );
+            %> A and C only meet at a single vertex, so no A-C links
+            testCase.verifyEqual( sum( mesh(1).EToM(:) == 3 ), 0, ...
+                'A must not connect to C' );
+            testCase.verifyEqual( sum( mesh(3).EToM(:) == 1 ), 0, ...
+                'C must not connect to A' );
+            %> every A-B link must lie on the shared border x = 0
+            [iF, iK] = find( mesh(1).EToM == 2 );
+            for ii = 1:numel( iF )
+                vIds = mesh(1).cell.FToV( :, iF(ii) );
+                xFace = mesh(1).vx( mesh(1).EToV( vIds, iK(ii) ) );
+                testCase.verifyLessThan( max( abs( xFace ) ), 1e-12, ...
+                    'A-B faces must lie on the shared border' );
+            end
+            %> every B-C link must lie on the shared border y = 1
+            [iF, iK] = find( mesh(2).EToM == 3 );
+            for ii = 1:numel( iF )
+                vIds = mesh(2).cell.FToV( :, iF(ii) );
+                yFace = mesh(2).vy( mesh(2).EToV( vIds, iK(ii) ) );
+                testCase.verifyLessThan( max( abs( yFace - 1 ) ), 1e-12, ...
+                    'B-C faces must lie on the shared border' );
+            end
+        end
     end
+end
+
+function mesh = buildLMeshUnion()
+%> Build three 2x2-triangle meshes that share a global vertex
+%> numbering: A spans [-2,0]x[0,1], B spans [0,1]x[0,1] (sharing
+%> the border x=0 with A) and C spans [0,1]x[1,2] (sharing the
+%> border y=1 with B). Each cell (p1,p2,p3,p4) is split into the
+%> lower triangle [p1,p2,p4] and the upper triangle [p1,p4,p3].
+% global vertex coordinates (1..21)
+vx = [ -2 -1 0 -2 -1 0 -2 -1 0 .5 1 .5 1 .5 1 0 .5 1 0 .5 1 ];
+vy = [ 0 0 0 .5 .5 .5 1 1 1 0 0 .5 .5 1 1 1.5 1.5 1.5 2 2 2 ];
+% per-mesh element connectivity, two triangles per cell
+EToVa = [ 1 1 2 2 4 4 5 5; 2 5 3 6 5 8 6 9; 5 4 6 5 8 7 9 8 ];
+EToVb = [ 3 3 10 10 6 6 12 12; 10 12 11 13 12 14 13 15; 12 6 13 12 14 9 15 14 ];
+EToVc = [ 9 9 14 14 16 16 17 17; 14 17 15 18 17 20 18 21; 17 16 18 17 20 19 21 20 ];
+connect = { EToVa, EToVb, EToVc };
+std = getStdCell( 1, enumStdCell.Tri );
+mesh = NdgMesh2d( std, numel(vx), vx, vy, 8, EToVa, ones(1,8) );
+for m = 2:3
+    mesh(m) = NdgMesh2d( std, numel(vx), vx, vy, 8, connect{m}, ...
+        ones(1,8) );
+end
 end
