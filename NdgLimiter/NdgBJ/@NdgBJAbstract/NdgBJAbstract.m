@@ -29,7 +29,7 @@ classdef NdgBJAbstract < NdgAbstractLimiter
     methods
         function obj = NdgBJAbstract( mesh )
             obj = obj@NdgAbstractLimiter( mesh );
-            obj.Nv = mesh(1).Nv; % number of vertex in each mesh is equal
+            obj.Nv = max( [mesh.Nv] ); % the global vertex indices span every mesh
             [ obj.Nvcmax, obj.Nvc, obj.VToK, obj.VToM, obj.VToW ] = ...
                 assembleVertexCellConnect( obj );
             obj.ws = assembleEdgeWeights( obj );
