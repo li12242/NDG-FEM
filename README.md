@@ -126,10 +126,10 @@ An API reference can be generated with Doxygen (requires the m2cpp filter
 shipped in `thirdParty/doxygenMatlab`):
 
 ```
- doxygen doxyfileNDGFEM
+ doxygen Doxyfile
 ```
 
-which writes the HTML pages to `doc/html` (git-ignored).
+which writes the HTML pages to `doc/build/html` (git-ignored).
 
 ## Acknowledgment
 

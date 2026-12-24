@@ -16,6 +16,8 @@ html
 *.zip
 *.fig
 doc/html
+# Doxygen generated manuals (explicit, in case OUTPUT_DIRECTORY changes)
+doc/build/
 debug
 NdgMex
 # Simulation and post-processing outputs (keep inputs/benchmarks tracked)
