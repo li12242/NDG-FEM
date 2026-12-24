@@ -98,5 +98,31 @@ classdef NdgEdgeTest < matlab.unittest.TestCase
                 end
             end
         end
+
+        %> the edge-order gather of the nodal field must agree with the
+        %> own-side trace of matEvaluateSurfValue on both the inner
+        %> and the boundary edges
+        function testGatherFieldToEdge(test)
+            rng( 'default' );
+            mesh = test.meshUnion;
+            Nmesh = numel(mesh);
+            fphys = cell( Nmesh, 1 );
+            for m = 1:Nmesh
+                fphys{m} = rand( mesh(m).cell.Np, mesh(m).K, 2 );
+            end
+            for n1 = 1:Nmesh
+                edges = { mesh(n1).InnerEdge, mesh(n1).BoundaryEdge };
+                for e = 1:2
+                    edge = edges{e};
+                    [ fM, ~ ] = edge.matEvaluateSurfValue( fphys );
+                    %> the own-side trace lives on the owning mesh
+                    m1 = edge.FToM(1, 1);
+                    test.verifyEqual( gatherFieldToEdge( edge, fphys{m1} ), ...
+                        fM, 'AbsTol', test.tol );
+                    test.verifyEqual( gatherFieldToEdge( edge, fphys{m1}, 2 ), ...
+                        fM(:,:,2), 'AbsTol', test.tol );
+                end
+            end
+        end
     end
 end

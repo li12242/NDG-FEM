@@ -23,12 +23,8 @@ end
 counter = 1;
 for t = 1:Ntime
     for m = 1:obj.Nmesh
-        mesh = obj.meshUnion( m );
         edge = obj.meshUnion( m ).BoundaryEdge;
-        
-        ind = edge.FToN1 + repmat(edge.FToE(1, :) - 1, edge.Nfp, 1) * mesh.cell.Np;
-        bot = obj.fphys{m}(:, :, 4);
-        obj.fext{m}(:, :, 4) = bot( ind );
+        obj.fext{m}(:, :, 4) = gatherFieldToEdge( edge, obj.fphys{m}, 4 );
         
         Nbedge = numel( obj.OBEdgeIndex{m} );
         obj.Tide{m}(:, :, t) = reshape( ...

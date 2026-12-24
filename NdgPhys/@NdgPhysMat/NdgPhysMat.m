@@ -59,6 +59,12 @@ classdef NdgPhysMat < NdgPhys
         %> @brief function for calculating the surface point values
         %> @details
         %> Function to calculate the flux term of the equation.
+        %> There are two surface-value APIs that differ only in the
+        %> data layout, which must not be confused:
+        %>  - matEvaluateSurfValue (this class hierarchy, edge order):
+        %>    the traces live on the edge nodes, Nfp x Ne [x Nfield];
+        %>  - matEvaluateSurfaceValue (below, mesh face order): the
+        %>    traces live on the mesh faces, TNfp x K [x Nfield].
         %> @param[in] mesh The ith mesh object
         %> @param[in] fphys The physical field on the ith mesh grid
         %> @param[in] fext The external field on the ith mesh grid

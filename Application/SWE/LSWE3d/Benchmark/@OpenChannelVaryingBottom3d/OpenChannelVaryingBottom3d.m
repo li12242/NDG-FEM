@@ -85,8 +85,7 @@ classdef OpenChannelVaryingBottom3d < LSWEAbstract3d
             % obj.miu = 0;
             %> linear slip parameter
             botEdge = obj.mesh3d.BottomBoundaryEdge;
-            ind = botEdge.FToN1 + (botEdge.FToE(1, :) - 1) .* obj.mesh3d.cell.Np;
-            miu1 = obj.miu( ind );
+            miu1 = gatherFieldToEdge( botEdge, obj.miu );
             [ fm, ~ ] = botEdge.matEvaluateSurfValue( obj.fphys3d );
             
             % obj.K = 0;
