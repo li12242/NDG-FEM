@@ -7,7 +7,7 @@ ftime = obj.getOption('finalTime');
 
 fphys = obj.fphys;
 % init limiter and output file
-hwait = waitbar(0,'Runing MatSolver....');
+hwait = NdgProgressBar( 'Runing MatSolver....' );
 while( time < ftime )
     dt = obj.matUpdateTimeInterval( fphys )*0.5;
     if( time + dt > ftime )
@@ -26,16 +26,22 @@ while( time < ftime )
     fphys = obj.matEvaluateLimiter( fphys );
     fphys = obj.matEvaluatePostFunc( fphys );
     
-    for m = 1:obj.Nmesh
-        obj.meshUnion(m).draw( fphys{m}(:,:,1) );
+    if usejava('desktop')
+        for m = 1:obj.Nmesh
+            obj.meshUnion(m).draw( fphys{m}(:,:,1) );
+        end
+        drawnow;
     end
-    drawnow;
     
     time = time + dt;
     obj.matUpdateOutputResult( time, fphys );
-    waitbar( time/ftime, hwait, 'Runing MatSolver....');
+    if ~isempty( hwait )
+        waitbar( time/ftime, hwait, 'Runing MatSolver....');
+    end
 end
-hwait.delete();
+if ~isempty( hwait )
+    hwait.delete();
+end
 obj.matUpdateFinalResult( time, fphys );
 obj.fphys = fphys;
 end

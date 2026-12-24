@@ -40,8 +40,10 @@ while( time < ftime )
     end
 %     fprintf('processing %f...\n', time/ftime);
 %     obj.draw( fphys );
-    obj.meshUnion(1).draw( fphys{1}(:,:,1) );
-    drawnow;
+    if usejava('desktop')
+        obj.meshUnion(1).draw( fphys{1}(:,:,1) );
+        drawnow;
+    end
     fprintf('processing %f ...\n', time/ftime);
     
     time = time + dt;
