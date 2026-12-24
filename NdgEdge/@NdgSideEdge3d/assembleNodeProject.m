@@ -1,6 +1,12 @@
-function obj = assembleNodeProject( obj, mesh )
+function obj = assembleNodeProject( obj, meshUnion3d )
+%ASSEMBLENODEPROJECT Assemble the node projection of the side edges
+%
+% The halo variants need the whole mesh union to project the ghost
+% faces of the neighbouring meshes; the inner side edges live on the
+% own mesh alone.
 
-% reference element
+% the inner side edges live on the own mesh
+mesh = obj.mesh;
 cell = mesh.cell;
 
 Nfp = obj.Nfp;

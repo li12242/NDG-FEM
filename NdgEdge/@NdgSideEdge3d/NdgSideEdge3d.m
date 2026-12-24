@@ -33,7 +33,9 @@ classdef NdgSideEdge3d < handle
             obj.mesh = mesh;
             obj = assembleMassMatrix( obj, mesh.cell.N, mesh.cell.Nz );
             obj = assembleEdgeConnect( obj, mesh );
-            obj = assembleNodeProject( obj, mesh );
+            %> the halo variants need the whole union to project the
+            %> ghost faces of the neighbouring meshes
+            obj = assembleNodeProject( obj, meshUnion3d );
         end
 
         %> access boundary values at edges

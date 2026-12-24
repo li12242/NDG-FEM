@@ -98,5 +98,44 @@ classdef NdgExtendMesh3dTest < matlab.unittest.TestCase
                 [], 'all' ), test.tol, ...
                 'the column integral of a z-constant field is H*f' );
         end
+        
+        function test_assembleUnion( test )
+            %> the 3d union factory finishes the five edge structures
+            %> of every mesh; the vertex space is inherited from the
+            %> 2d layer, so a disjoint 2d union keeps the meshes
+            %> disconnected all the way up to the 3d edges
+            bc = repmat( enumBoundaryCondition.Clamped, 4, 1 );
+            [ mesh2dA, bcA ] = makeUniformTriMesh( 1, [-1, 1], ...
+                [-1, 1], 3, 3, bc );
+            mesh2dB = makeUniformTriMesh( 1, [-1, 1], [-1, 1], 3, 3, bc );
+            mesh2dU = NdgMesh2d.assembleUnion( {mesh2dA, mesh2dB}, ...
+                {bcA, bcA} );
+            std = StdPrismTri( 1, test.Nz );
+            zs = ones( mesh2dU(1).Nv, 1 );
+            zb = zs - 2.0;
+            meshA = NdgExtendMesh3d( std, mesh2dU(1), zs, zb, test.Nz );
+            meshB = NdgExtendMesh3d( std, mesh2dU(2), zs, zb, test.Nz );
+            meshes = NdgExtendMesh3d.assembleUnion( {meshA, meshB} );
+            
+            for m = 1:2
+                %> the five edge structures must be built
+                test.verifyClass( meshes(m).InnerEdge, 'NdgSideEdge3d' );
+                test.verifyClass( meshes(m).BottomEdge, ...
+                    'NdgBottomInnerEdge3d' );
+                test.verifyClass( meshes(m).BoundaryEdge, 'NdgHaloEdge3d' );
+                test.verifyClass( meshes(m).BottomBoundaryEdge, ...
+                    'NdgBottomHaloEdge3d' );
+                test.verifyClass( meshes(m).SurfaceBoundaryEdge, ...
+                    'NdgSurfaceHaloEdge3d' );
+                %> the disjoint 2d union must keep the meshes
+                %> disconnected in the 3d element connections
+                test.verifyTrue( all( meshes(m).EToM(:) == m ), ...
+                    'the meshes must not connect to each other' );
+            end
+            
+            %> the guards must reject the wrong arguments
+            test.verifyError( @() NdgExtendMesh3d.assembleUnion( meshA ), ...
+                'NdgExtendMesh3d:NotACellArray' );
+        end
     end
 end

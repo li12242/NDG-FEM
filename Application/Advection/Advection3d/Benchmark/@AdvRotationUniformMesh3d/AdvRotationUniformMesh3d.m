@@ -99,7 +99,6 @@ function mesh = makeUniformMesh(N, Nz, M, Mz, type)
     zs = ones(mesh2d.Nv, 1);
     zb = ones(mesh2d.Nv, 1) - 2.0;
     mesh = NdgExtendMesh3d( std, mesh2d, zs, zb, Mz );
-    mesh.InnerEdge = NdgSideEdge3d( mesh, 1 );
-    mesh.BottomEdge = NdgBottomInnerEdge3d( mesh, 1 );
+    mesh = NdgExtendMesh3d.assembleUnion( {mesh} );
 end% func
 
