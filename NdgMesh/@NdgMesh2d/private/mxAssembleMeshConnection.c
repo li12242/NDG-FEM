@@ -66,13 +66,21 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[]) {
   for (int k1 = 0; k1 < K1; k1++) {
     for (int f1 = 0; f1 < Nface1; f1++) {
       const int sk = f1 + k1 * Nface1;
-      EToM1[sk] = MeshId1;
+      /* Inherit the connections assembled so far, so that calling
+       * this routine repeatedly over a union of more than two
+       * meshes merges the results instead of overwriting them. */
+      EToM1[sk] = EToM[sk];
       EToE1[sk] = EToE[sk];
       EToF1[sk] = EToF[sk];
 
       const int ind = (int)EToE[sk] - 1;
 
-      if (ind == k1) {
+      /* Only a face that is still attached to its own element
+       * (EToE == self and EToM == own id) is free to be matched
+       * against the neighbouring mesh. The EToM guard matters:
+       * the neighbour element numbers of the other meshes may
+       * coincide with this element's own number. */
+      if ((ind == k1) && (EToM[sk] == MeshId1)) {
         // mexPrintf("k1 = %d, f1 = %d \n", k1, f1);
 
         int v11 = EToV1[(int)FToV1[f1 * 2] - 1 + k1 * Nv1];
