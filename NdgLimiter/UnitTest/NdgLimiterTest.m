@@ -10,9 +10,10 @@
 %> - NdgVertLimiter2d and NdgBJ2d must keep constant and linear
 %>   fields.
 %>
-%> The limiters and the mesh averaging rely on compiled mex
-%> extensions shipped with the repository; the whole class is skipped
-%> when they are not available.
+%> The limiters and the mesh averaging ship pure-MATLAB fallbacks
+%> alongside the compiled mex extensions, so the suite runs on
+%> installations with and without the mex builds; when the binaries
+%> are present they take precedence.
 %======================================================================
 %> This function is part of the NDG-FEM software.
 %> @author li12242, Tianjin University, li12242@tju.edu.cn
@@ -26,18 +27,6 @@ classdef NdgLimiterTest < matlab.unittest.TestCase
         mesh2d
         %> absolute tolerance
         tol = 1e-12
-    end
-
-    methods (TestClassSetup)
-        function checkMexAvailable(testCase)
-            %> the mesh averaging (cell averages, LAV) relies on the
-            %> compiled mesh-integral mex extension
-            root = fileparts( which('NdgMesh') );
-            mexf = fullfile( root, 'private', ...
-                ['mxGetMeshIntegralValue.', mexext()] );
-            testCase.assumeTrue( isfile( mexf ), ...
-                'the compiled mesh-integral mex is required' );
-        end
     end
 
     methods (TestMethodSetup)
@@ -116,8 +105,6 @@ classdef NdgLimiterTest < matlab.unittest.TestCase
         end
 
         function testVertLimiter2dKeepsConstantField(testCase)
-            testCase.assumeLimiterMex( 'NdgVertLimiter2d', ...
-                'mxVertLimit2d' );
             limiter = NdgVertLimiter2d( testCase.mesh2d );
             mesh = testCase.mesh2d;
             f = 0.75 * ones( mesh.cell.Np, mesh.K, 1 );
@@ -127,14 +114,11 @@ classdef NdgLimiterTest < matlab.unittest.TestCase
         end
 
         function testVertLimiter2dPreservesAveragesAndBounds(testCase)
-            testCase.assumeLimiterMex( 'NdgVertLimiter2d', ...
-                'mxVertLimit2d' );
             limiter = NdgVertLimiter2d( testCase.mesh2d );
             testCase.verifyAveragesAndBounds( limiter );
         end
 
         function testBJ2dKeepsConstantField(testCase)
-            testCase.assumeLimiterMex( 'NdgBJ2d', 'mxBJ2d' );
             limiter = NdgBJ2d( testCase.mesh2d );
             mesh = testCase.mesh2d;
             f = 0.75 * ones( mesh.cell.Np, mesh.K, 1 );
@@ -144,7 +128,6 @@ classdef NdgLimiterTest < matlab.unittest.TestCase
         end
 
         function testBJ2dPreservesAveragesAndBounds(testCase)
-            testCase.assumeLimiterMex( 'NdgBJ2d', 'mxBJ2d' );
             limiter = NdgBJ2d( testCase.mesh2d );
             testCase.verifyAveragesAndBounds( limiter );
         end
@@ -155,7 +138,6 @@ classdef NdgLimiterTest < matlab.unittest.TestCase
             %> multi-mesh sweep ("for m = 1:obj.Nmesh" — an earlier
             %> version iterated "for m = obj.Nmesh" and silently
             %> skipped every mesh but the last one).
-            testCase.assumeLimiterMex( 'NdgBJ2d', 'mxBJ2d' );
             bc = repmat( enumBoundaryCondition.ZeroGrad, 1, 4 );
             meshA = makeUniformTriMesh( 2, [-1, 1], [-1, 1], 4, 4, bc );
             meshB = makeUniformTriMesh( 2, [-1, 1], [-1, 1], 4, 4, bc );
@@ -189,18 +171,70 @@ classdef NdgLimiterTest < matlab.unittest.TestCase
                     num2str(m), ' must be preserved'] );
             end
         end
+        function testBJ2dRecoversGreenGaussGradient(testCase)
+            %> The troubled cells are rebuilt from their cell mean
+            %> plus a scaled GREEN-GAUSS gradient; an earlier release
+            %> accumulated the y-contribution of every boundary
+            %> segment into gx by mistake, which left the y-gradient
+            %> identically zero.
+            mesh = testCase.mesh2d;
+            limiter = NdgBJ2d( mesh );
+            %> a y-ramp with a spike on the first node of every face
+            %> makes every cell troubled, so every cell is rebuilt
+            %> from its Green-Gauss gradient
+            f = mesh.y;
+            vn = mesh.cell.Fmask( 1, : );
+            f( vn, : ) = f( vn, : ) + 1;
+            out = limiter.matLimit( {f}, 1 );
+            fo = out{1};
+            ws = limiter.ws{1};
+            fmask = mesh.cell.Fmask;
+            Nfp = size( fmask, 1 );
+            Nv = size( mesh.EToV, 1 );
+            for k = 1:mesh.K
+                %> independent Green-Gauss gradient of the field
+                gx = 0; gy = 0; sk = 0;
+                for fd = 1:Nv
+                    v1 = fmask( 1, fd );
+                    v2 = fmask( 1, mod( fd, Nv ) + 1 );
+                    dx = mesh.x( v2, k ) - mesh.x( v1, k );
+                    dy = mesh.y( v2, k ) - mesh.y( v1, k );
+                    j = sqrt( dx^2 + dy^2 )/2;
+                    for n = 1:Nfp
+                        sk = sk + 1;
+                        w = ws( sk );
+                        gx = gx + w*j*dy*f( fmask( n, fd ), k );
+                        gy = gy - w*j*dx*f( fmask( n, fd ), k );
+                    end
+                end
+                gx = gx/mesh.LAV( k );
+                gy = gy/mesh.LAV( k );
+                gg = hypot( gx, gy );
+                if gg < 1e-8
+                    continue; %> degenerate gradient, nothing to check
+                end
+                %> least-squares fit of the rebuilt field
+                A = [mesh.x( :, k ), mesh.y( :, k ), ...
+                    ones( mesh.cell.Np, 1 )];
+                c = A \ fo( :, k );
+                cg = hypot( c( 1 ), c( 2 ) );
+                if cg > 1e-8
+                    cosdir = ( c( 1 )*gx + c( 2 )*gy )/( cg*gg );
+                    testCase.verifyGreaterThan( cosdir, 0.99, ...
+                        'the rebuilt slope must point along the gradient' );
+                else
+                    %> fully clipped cell: the rebuild collapses to
+                    %> the cell mean
+                    cvar = mesh.GetMeshAverageValue( f );
+                    testCase.verifyLessThan( ...
+                        max( abs( fo( :, k ) - cvar( k ) ) ), 1e-10, ...
+                        'a fully clipped cell must collapse to its mean' );
+                end
+            end
+        end
     end
 
     methods (Access = protected)
-        %> The 2d limiters rely on compiled mex extensions; skip the
-        %> test when they are not available.
-        function assumeLimiterMex(testCase, clsName, mexName)
-            root = fileparts( which(clsName) );
-            mexf = fullfile( root, 'private', ...
-                [mexName, '.', mexext()] );
-            testCase.assumeTrue( isfile( mexf ), ...
-                ['the compiled ', mexName, ' mex is required'] );
-        end
 
         %> The vertex-based 2d limiters reconstruct towards the
         %> vertex-averaged field, so a linear field is not preserved
