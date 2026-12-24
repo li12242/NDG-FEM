@@ -3,37 +3,36 @@
 %> This problem consider the positivity-perserving methods of the dam break
 %> problem over the non-flat bottom. The exact wet/dry front and its
 %> velocity is given in [1] with
-%> 
+%
 %> [1] Xing Y, Zhang X, Shu C-W. Positivity-preserving high order
 %> well-balanced discontinuous Galerkin methods for the shallow water
 %> equations. Advances in Water Resources 2010;33:1476–93.
 %
+%> See DamBreakPreBalancedUniformMesh2d for the shared option set and
+%> the constructor pattern; this child only builds the mesh of the
+%> domain [-15, 15] x [-2, 2] and sets the initial field: the bed
+%> of the slope tan(alpha), still water of the depth 1 - z upstream
+%> of the dam at x = 0, dry downstream.
 %
 % ======================================================================
-%> This class is part of the NDGOM software. 
+%> This class is part of the NDGOM software.
 %> @author li12242, Tianjin University, li12242@tju.edu.cn
 % ======================================================================
-classdef DamBreakPlanUniformMesh2d < SWEPreBalanced2d
-    
-    properties(Constant)
-        %> wet/dry depth threshold
-        hmin = 1e-6
-        %> gravity acceleration
-        gra = 9.8
-        %> Dam position
-        damPosition = 0
+classdef DamBreakPlanUniformMesh2d < DamBreakPreBalancedUniformMesh2d
+
+    properties( Constant )
         %> topography angle
         alpha = pi/60
     end
-    
+
     methods
-        function obj = DamBreakPlanUniformMesh2d(N, M, cellType)
-            [ mesh ] = makeUniformMesh(N, M, cellType);
-            obj = obj@SWEPreBalanced2d();
-            obj.initPhysFromOptions( mesh );
-        end        
+        function obj = DamBreakPlanUniformMesh2d( N, M, cellType )
+            mesh = makeUniformMesh( N, M, cellType );
+            obj = obj@DamBreakPreBalancedUniformMesh2d( mesh, 2 );
+        end
     end
-    methods(Access=protected)
+
+    methods( Access = protected )
         function fphys = setInitialField( obj )
             fphys = cell( obj.Nmesh, 1 );
             for m = 1:obj.Nmesh
@@ -47,25 +46,8 @@ classdef DamBreakPlanUniformMesh2d < SWEPreBalanced2d
                 fphys{m}(:,:,1) = temp;
             end
         end
-        
-        function [ option ] = setOption( obj, option )
-            ftime = 2;
-            outputIntervalNum = 50;
-            option('startTime') = 0.0;
-            option('finalTime') = ftime;
-            option('outputIntervalType') = enumOutputInterval.DeltaTime;
-            option('outputTimeInterval') = ftime/outputIntervalNum;
-            option('outputCaseName') = mfilename;
-            option('temporalDiscreteType') = enumTemporalDiscrete.RK45;
-            option('limiterType') = enumLimiter.Vert;
-            option('equationType') = enumDiscreteEquation.Strong;
-            option('integralType') = enumDiscreteIntegral.QuadratureFree;
-            option('CoriolisType') = enumSWECoriolis.None;
-            option('WindType') = enumSWEWind.None;
-            option('FrictionType') = enumSWEFriction.None;
-        end
     end
-    
+
 end
 
 function [ mesh ] = makeUniformMesh(N, M, type)
@@ -88,4 +70,3 @@ else
     throw(ME);
 end
 end% func
-
