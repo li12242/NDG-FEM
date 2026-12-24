@@ -99,10 +99,9 @@ classdef TsunamiRunup2d < SWEPreBalanced2d
             boundaryInfo(1).extElevation = data(2, :);
             
             for m = 1:obj.Nmesh
-                mesh = obj.meshUnion(m);
                 edge = obj.meshUnion(m).BoundaryEdge;
-                nodeid = edge.FToN1 + (edge.FToE(1, :) - 1) .* mesh.cell.Np;
-                obj.fext{m}( :, :, 4 ) = obj.fphys{m}( nodeid + mesh.K * mesh.cell.Np * 3 );
+                obj.fext{m}( :, :, 4 ) = gatherFieldToEdge( edge, ...
+                    obj.fphys{m}, 4 );
             end
         end
     end

@@ -169,6 +169,40 @@ classdef AdvWeakFormTest2d < matlab.unittest.TestCase
                 'one output file per mesh' );
         end
         
+        %> re-running a case over an existing output folder must warn
+        %> by default, refuse with outputOverwrite=false and stay
+        %> silent with outputOverwrite=true
+        function testOverwriteGuardForExistingOutput(testCase)
+            cwd = pwd;
+            tmp = tempname;
+            mkdir( tmp );
+            cd( tmp );
+            cleaner = onCleanup( @() cleanUpFolder(cwd, tmp) );
+
+            %> the first run creates the output folder
+            adv = AdvRotationShockUniformMesh2d( 2, 8, enumStdCell.Tri );
+            adv.matSolve();
+
+            %> the default second run warns but overwrites
+            adv = AdvRotationShockUniformMesh2d( 2, 8, enumStdCell.Tri );
+            testCase.verifyWarning( @() adv.matSolve(), ...
+                'NdgPhysMat:OutputExists', ...
+                'over an existing output folder must warn by default' );
+
+            %> the guard must protect the folder when asked to
+            adv = AdvRotationShockUniformMesh2d( 2, 8, enumStdCell.Tri );
+            adv.addOption( 'outputOverwrite', false );
+            testCase.verifyError( @() adv.matSolve(), ...
+                'NdgPhysMat:OutputExists', ...
+                'outputOverwrite=false must refuse to run' );
+
+            %> the opt-in overwrite stays silent
+            adv = AdvRotationShockUniformMesh2d( 2, 8, enumStdCell.Tri );
+            adv.addOption( 'outputOverwrite', true );
+            testCase.verifyWarningFree( @() adv.matSolve(), ...
+                'outputOverwrite=true must not warn' );
+        end
+        
         function testRotationShockEndToEnd(testCase)
             %> the default weak-form rotation benchmark must complete
             %> without NaN, keep the density bounded and keep the
