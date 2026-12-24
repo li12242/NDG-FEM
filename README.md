@@ -51,6 +51,29 @@ pos = makeNdgPostProcessFromNdgPhys( adv );
 err2 = pos.evaluateNormErr2( adv.fphys, adv.evaluateExactField(adv.ftime) );
 ```
 
+## Tests
+
+Two regression entry points are provided (run them from anywhere with
+`run( fullfile( <repo>, <entry point> ) )`):
+
+- `NdgTest.m` — the full regression: every unit-test suite plus a 1d
+  end-to-end smoke test, including the SWE application layer.
+- `NdgQuickTest.m` — the quick regression of the core framework only
+  (standard cells, meshes, edges, limiters, advection weak form, mesh
+  utilities; no SWE), which completes in well under a minute.
+
+The core mex extensions all ship pure-MATLAB fallbacks alongside the
+compiled binaries, so both regressions run on installations with and
+without the mex builds; when the binaries are present they take
+precedence.
+
+A local `pre-push` hook that runs the quick regression before every
+push (and blocks the push on failure) can be installed with
+
+```
+cp .githooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+```
+
 ## Documentation
 
 The `doc/` folder holds the Chinese-language guides:
