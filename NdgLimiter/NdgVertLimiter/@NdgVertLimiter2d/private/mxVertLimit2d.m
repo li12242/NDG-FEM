@@ -4,11 +4,13 @@ function flimit = mxVertLimit2d( fvar, x, y, xc, yc, vx, vy, ...
 %
 % flimit = mxVertLimit2d(fvar, x, y, xc, yc, vx, vy, fvert, fvmin,
 % fvmax, cvar, EToV, Fmask) applies the vertex-based slope limiter:
-% every cell is rebuilt from its cell mean plus the WENO-weighted
-% gradient of its vertex averages (the sub-gradients of consecutive
-% vertex pairs, weighted by 1/(|grad|^2^0.5 + eps)^2), exactly as
-% the mex kernel does. The compiled mex takes precedence when it is
-% available.
+% a cell whose vertex values (the first node of each face) leave the
+% [fvmin, fvmax] band of its vertices is rebuilt from its cell mean
+% plus the WENO-weighted gradient of its vertex averages (the
+% sub-gradients of consecutive vertex pairs, weighted by
+% 1/(|grad|^2^0.5 + eps)^2); the untouched cells pass through
+% unchanged, exactly as the mex kernel does. The compiled mex takes
+% precedence when it is available.
 
 % ======================================================================
 %> This file is part of the NDG-FEM software.
@@ -16,17 +18,35 @@ function flimit = mxVertLimit2d( fvar, x, y, xc, yc, vx, vy, ...
 % ======================================================================
 
 [Np, K] = size( fvar );
+Nv = size( EToV, 1 );
 flimit = zeros( Np, K );
 for k = 1:K
     vid = EToV( :, k );
     cellvx = vx( vid );
     cellvy = vy( vid );
-    cellvf = fvert( vid );
-    % WENO-weighted gradient of the vertex averages
-    [gfx, gfy] = vertexWeightedGradient( cellvx, cellvy, cellvf, ...
-        xc( k ), yc( k ), cvar( k ) );
-    flimit( :, k ) = cvar( k ) + ( x( :, k ) - xc( k ) )*gfx ...
-        + ( y( :, k ) - yc( k ) )*gfy;
+    trouble = false;
+    cellvf = zeros( Nv, 1 );
+    for n = 1:Nv
+        %> the first node of each face is the vertex
+        nodeId = Fmask( 1, n );
+        cellvf( n ) = fvar( nodeId, k );
+        if ( cellvf( n ) > fvmax( vid( n ) ) )
+            trouble = true;
+            cellvf( n ) = fvert( vid( n ) );
+        elseif ( cellvf( n ) < fvmin( vid( n ) ) )
+            trouble = true;
+            cellvf( n ) = fvert( vid( n ) );
+        end
+    end
+    if ( trouble )
+        %> WENO-weighted gradient of the vertex averages
+        [gfx, gfy] = vertexWeightedGradient( cellvx, cellvy, cellvf, ...
+            xc( k ), yc( k ), cvar( k ) );
+        flimit( :, k ) = cvar( k ) + ( x( :, k ) - xc( k ) )*gfx ...
+            + ( y( :, k ) - yc( k ) )*gfy;
+    else
+        flimit( :, k ) = fvar( :, k );
+    end
 end
 end
 

@@ -65,8 +65,13 @@ void evaluateHLLFunc(const double hmin, ///< water threshold
     *Fqxn = Em[1];
     *Fqyn = Em[2];
   } else {
-    mexErrMsgIdAndTxt("Matlab:SWEHLLNumFluxSolver2d:ErrWaveSpeed",
-                      "The wave speed computation occurs an error.");
+    /* Unreachable for physical states (sM <= sP holds unless the
+       inputs are NaN or the states are degenerate). Propagate NaN
+       instead of calling mexErrMsgIdAndTxt, which is undefined
+       behaviour inside an OpenMP parallel region. */
+    *Fhn = NAN;
+    *Fqxn = NAN;
+    *Fqyn = NAN;
   }
   return;
 }

@@ -1,11 +1,12 @@
 #include "mex.h"
 #include "mxSWE2d.h"
+#include <math.h>
 
 #ifdef _OPENMP
 #include <omp.h>
 #endif
 
-#define NRHS 5
+#define NRHS 6
 #define NLHS 1
 #define NVAR 3
 
@@ -23,13 +24,14 @@ void mexFunction(int nlhs, mxArray* plhs[], int nrhs, const mxArray* prhs[]) {
 
   /* get inputs */
   double hcrit = mxGetScalar(prhs[0]);
-  double* fphys = mxGetPr(prhs[1]);
-  double* hc = mxGetPr(prhs[2]);
-  double* qxc = mxGetPr(prhs[3]);
-  double* qyc = mxGetPr(prhs[4]);
+  double gra = mxGetScalar(prhs[1]);
+  double* fphys = mxGetPr(prhs[2]);
+  double* hc = mxGetPr(prhs[3]);
+  double* qxc = mxGetPr(prhs[4]);
+  double* qyc = mxGetPr(prhs[5]);
 
   /* get dimensions */
-  const mwSize* dims = mxGetDimensions(prhs[1]);
+  const mwSize* dims = mxGetDimensions(prhs[2]);
   const size_t Np = dims[0];
   const size_t K = dims[1];
 
@@ -82,8 +84,34 @@ void mexFunction(int nlhs, mxArray* plhs[], int nrhs, const mxArray* prhs[]) {
       h_pos[sk] = theta * (h[sk] - hmean) + hmean;
       qx_pos[sk] = theta * (qx[sk] - qxmean) + qxmean;
       qy_pos[sk] = theta * (qy[sk] - qymean) + qymean;
+    }
 
+    /* Cap the nodal velocity at the local characteristic speed
+       umax = sqrt(2*gra*hmean) + |qmean|/hmean. The positivity
+       scaling drives the minimal depth towards zero while the
+       momentum keeps a finite value, so on dry-front nodes the
+       velocity q/h blows up although the physical solution never
+       exceeds the wave speed; capping those nodes removes the
+       spurious velocity without touching the physical states. */
+    const double umax =
+        sqrt(2.0 * gra * hmean) + sqrt(qxmean * qxmean + qymean * qymean) /
+                                      (hmean > hcrit ? hmean : hcrit);
+    for (int n = 0; n < Np; n++) {
+      size_t sk = k * Np + n;
+      const double qn = sqrt(qx_pos[sk] * qx_pos[sk] + qy_pos[sk] * qy_pos[sk]);
+      if (qn > umax * h_pos[sk]) { // cap the speed at umax
+        const double w = (umax * h_pos[sk]) / qn;
+        qx_pos[sk] *= w;
+        qy_pos[sk] *= w;
+      }
+    }
+
+    for (int n = 0; n < Np; n++) {
+      size_t sk = k * Np + n;
       if (h_pos[sk] < hcrit) {  // dry nodes
+        if (h_pos[sk] < 0.0) { // clean floating-point negative depths
+          h_pos[sk] = 0.0;
+        }
         qx_pos[sk] = 0.0;
         qy_pos[sk] = 0.0;
       }
