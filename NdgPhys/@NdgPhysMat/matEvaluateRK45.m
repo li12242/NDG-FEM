@@ -14,9 +14,10 @@ for n = 1:obj.Nmesh
 end
 fphys = obj.fphys;
 
-visual = makeVisualizationFromNdgPhys( obj );
-
-hwait = waitbar(0,'Runing MatSolver....');
+% The wait bar is only created in interactive sessions; headless runs
+% get a no-op handle, saving the multi-second Java/UI start-up cost
+% (and the per-step updates) of an invisible window.
+hwait = NdgProgressBar( 'Runing MatSolver....' );
 while( time < ftime )
     dt = obj.matUpdateTimeInterval( fphys );
     if( time + dt > ftime )
@@ -39,11 +40,15 @@ while( time < ftime )
     
     time = time + dt;
     obj.matUpdateOutputResult( time, fphys );
-    timeRatio = time / ftime;
-    waitbar( timeRatio, hwait, ...
-        ['Runing MatSolver ', num2str( timeRatio ), '....']);
+    if ~isempty( hwait )
+        timeRatio = time / ftime;
+        waitbar( timeRatio, hwait, ...
+            ['Runing MatSolver ', num2str( timeRatio ), '....']);
+    end
 end
-hwait.delete();
+if ~isempty( hwait )
+    hwait.delete();
+end
 obj.matUpdateFinalResult( time, fphys );
 obj.fphys = fphys;
 

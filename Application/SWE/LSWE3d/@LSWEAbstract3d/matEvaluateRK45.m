@@ -21,10 +21,8 @@ end
 fphys2d = obj.fphys2d;
 fphys3d = obj.fphys3d;
 
-visual = Visual2d( obj.mesh2d );
-
 dt = obj.dt;
-hwait = waitbar(0,'Runing MatSolver....');
+hwait = NdgProgressBar( 'Runing MatSolver....' );
 % try
 while( time < ftime )
     %     dt = obj.matUpdateTimeInterval( fphys2d );
@@ -48,19 +46,21 @@ while( time < ftime )
         end
         % fphys2d = obj.matEvaluateLimiter( fphys2d );
         % fphys2d = obj.matEvaluatePostFunc( fphys2d );
-        % visual.drawResult( fphys2d{1}(:,:,1) );
         % figure; obj.mesh3d.drawHorizonSlice( fphys3d{1}(:, :, 1) )
     end
     
-    % visual.drawResult( fphys2d{1}(:,:,1) );
     % obj.drawVerticalSlice( 20, 1, fphys3d{1}(:, :, 3) * 1e7 );
     time = time + dt;
     obj.matUpdateOutputResult( time, fphys2d, fphys3d );
     
-    timeRatio = time / ftime;
-    waitbar( timeRatio, hwait, ['Runing MatSolver ', num2str( timeRatio ), '....']);
+    if ~isempty( hwait )
+        timeRatio = time / ftime;
+        waitbar( timeRatio, hwait, ['Runing MatSolver ', num2str( timeRatio ), '....']);
+    end
 end
-hwait.delete();
+if ~isempty( hwait )
+    hwait.delete();
+end
 obj.fphys2d = fphys2d;
 obj.fphys3d = fphys3d;
 
