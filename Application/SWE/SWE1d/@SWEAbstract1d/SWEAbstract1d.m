@@ -88,15 +88,6 @@ classdef SWEAbstract1d < NdgPhysMat
     
 %     methods( Access = protected )
 %         %>
-%         function [ fphys ] = matEvaluatePostFunc(obj, fphys)
-%             obj.matUpdateWetDryState( fphys );
-%             for m = 1:obj.Nmesh
-%                 hc = obj.meshUnion(m).GetMeshAverageValue( fphys{m}(:,:,1) );
-%                 qxc = obj.meshUnion(m).GetMeshAverageValue( fphys{m}(:,:,2) );
-%                 fphys{m}(:,:,1:2) = mxEvaluatePostFunc1d( obj.hmin, fphys{m}, hc, qxc );
-%             end
-%             obj.matUpdateWetDryState( fphys );
-%         end
-%     end
+
 end
 

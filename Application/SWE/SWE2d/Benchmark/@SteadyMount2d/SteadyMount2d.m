@@ -31,10 +31,7 @@ classdef SteadyMount2d < SWEWDPreBalanced2d
     end
     
     methods(Access=protected)
-%         function [ fphys ] = matEvaluatePostFunc( obj, fphys )
-%             fphys{1}(:, :, 2) = fphys{1}(:, :, 2) .* 7.5e-1;
-%             fphys{1}(:, :, 3) = fphys{1}(:, :, 3) .* 7.5e-1;
-%         end
+
         
         function fphys = setInitialField( obj )
             fphys = getExactFunction(obj, 0);

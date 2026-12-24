@@ -32,13 +32,7 @@ classdef FlatBathNonlinearStommel < SWEAbstractDBN82d
             [ mesh ] = makeUniformMesh(N, M, cellType );
             obj = obj@SWEAbstractDBN82d();
             obj.initPhysFromOptions( mesh );
-%             obj.fext = obj.setFinalField();
-        end 
-        
-%         function  setFinalField( obj )
-%             ftime = obj.getOption('finalTime');
-%             obj.fext = getExactFunction(obj, ftime);%fext的终止场设为精确解的终止场
-%         end
+
         
     end%methods
     

@@ -84,41 +84,42 @@ classdef NdgMeshTest < matlab.unittest.TestCase
             end
         end
         
-%         function test_Jacobian(test)
-%             switch test.cell.type
-%                 case enumStdCell.Line
-%                     test.verifyEqual(1/2*ones(size(test.mesh.J)), test.mesh.J, 'AbsTol', test.tol);
-%                 case enumStdCell.Tri
-%                     test.verifyEqual(1/4*ones(size(test.mesh.J)), test.mesh.J, 'AbsTol', test.tol);                   
-%                 case enumStdCell.Quad 
-%                     test.verifyEqual(3/2*ones(size(test.mesh.J)), test.mesh.J, 'AbsTol', test.tol); 
-%             end
-%         end
-        
-%         function test_transMatrix(test)
-%             Dr = test.cell.Dr; rx = test.mesh.rx; ry = test.mesh.sx;
-%             Ds = test.cell.Ds; sx = test.mesh.sx; sy = test.mesh.sy;
-%             Dt = test.cell.Dt; tx = test.mesh.tx; ty = test.mesh.tx;
-%             
-%             x = test.mesh.x;
-%             y = test.mesh.y;
-%             z = test.mesh.z;
-%             switch test.cell.type
-%                 case enumStdCell.Line
-%                     test.verifyEqual(ones(size(test.mesh.rx)), ...
-%                         Dr*x.*rx, 'AbsTol', test.tol);
-%                 case enumStdCell.Tri
-%                     test.verifyEqual(ones(size(test.mesh.rx)), ...
-%                         Dr*x.*rx+Ds*x.*sx, 'AbsTol', test.tol);                   
-%                     test.verifyEqual(ones(size(test.mesh.rx)), ...
-%                         Dr*y.*ry+ Ds*y.*sy, 'AbsTol', test.tol);                     
-%                 case enumStdCell.Quad
-%                     test.verifyEqual(ones(size(test.mesh.rx)), ...
-%                         Dr*x.*rx+Ds*x.*sx, 'AbsTol', test.tol);                   
-%                     test.verifyEqual(ones(size(test.mesh.ry)), ...
-%                         Dr*y.*ry+Ds*y.*sy, 'AbsTol', test.tol);                   
-%             end
-%         end
+        function test_Jacobian(test)
+            %> the test meshes are linearly mapped, so their Jacobian
+            %> must be the constant mapping determinant
+            switch test.cell.type
+                case enumStdCell.Line
+                    test.verifyEqual(1/2*ones(size(test.mesh.J)), ...
+                        test.mesh.J, 'AbsTol', test.tol);
+                case enumStdCell.Tri
+                    test.verifyEqual(1/4*ones(size(test.mesh.J)), ...
+                        test.mesh.J, 'AbsTol', test.tol);
+                case enumStdCell.Quad
+                    test.verifyEqual(3/2*ones(size(test.mesh.J)), ...
+                        test.mesh.J, 'AbsTol', test.tol);
+            end
+        end
+
+        function test_transMatrix(test)
+            %> the geometric factors must invert the reference
+            %> derivatives: the chain rule on the linear map gives
+            %> one for both coordinates
+            Dr = test.cell.Dr; rx = test.mesh.rx;
+            Ds = test.cell.Ds; sx = test.mesh.sx;
+            ry = test.mesh.ry; sy = test.mesh.sy;
+            x = test.mesh.x;
+            y = test.mesh.y;
+            switch test.cell.type
+                case enumStdCell.Line
+                    test.verifyEqual(ones(size(test.mesh.rx)), ...
+                        Dr*x.*rx, 'AbsTol', test.tol);
+                case {enumStdCell.Tri, enumStdCell.Quad}
+                    test.verifyEqual(ones(size(test.mesh.rx)), ...
+                        Dr*x.*rx+Ds*x.*sx, 'AbsTol', test.tol);
+                    test.verifyEqual(ones(size(test.mesh.rx)), ...
+                        Dr*y.*ry+ Ds*y.*sy, 'AbsTol', test.tol);
+            end
+        end
     
     end% methods
 end% class
