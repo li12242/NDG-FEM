@@ -1,0 +1,29 @@
+#!/bin/bash
+# pre-push: run the quick core-framework regression (NdgQuickTest.m,
+# ~40 s) and block the push when it fails. Bypass with:
+#     git push --no-verify
+#
+# Install:  cp .githooks/pre-push .git/hooks/pre-push
+#           chmod +x .git/hooks/pre-push
+# Adjust the MATLAB path below to the local installation.
+
+MATLAB=${MATLAB_BIN:-/mnt/beegfs/lilongxiang/app/matlab_r2022a/bin/matlab}
+REPO=$(git rev-parse --show-toplevel) || exit 1
+LOG=$(mktemp /tmp/ndg_prepush.XXXXXX.log)
+
+echo "[pre-push] quick regression (NdgQuickTest) ..."
+timeout 300 "$MATLAB" -batch "run(fullfile('$REPO','NdgQuickTest.m'))" > "$LOG" 2>&1
+code=$?
+
+grep -E "^RESULT" "$LOG"
+if [ $code -ne 0 ]; then
+    echo "[pre-push] FAILED (exit $code) — push blocked."
+    echo "[pre-push] last log lines:"
+    tail -15 "$LOG"
+    echo "[pre-push] full log: $LOG"
+    echo "[pre-push] bypass with: git push --no-verify"
+    exit 1
+fi
+echo "[pre-push] OK — pushing."
+rm -f "$LOG"
+exit 0
