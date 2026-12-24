@@ -1,0 +1,72 @@
+# NDG-FEM 软件开发手册 Doxygen 配置
+# 生成命令（在仓库根目录执行）：doxygen Doxyfile
+# 输出位置：doc/build/html/
+
+DOXYFILE_ENCODING      = UTF-8
+PROJECT_NAME           = "NDG-FEM"
+PROJECT_BRIEF          = "节点间断伽辽金有限元方法（NDG-FEM）软件开发手册"
+OUTPUT_LANGUAGE        = Chinese
+
+# ---------- 输入 ----------
+INPUT                  = . doc
+FILE_PATTERNS          = *.m *.c *.h *.md
+RECURSIVE              = YES
+EXCLUDE                = .git \
+                         thirdParty/doxygenMatlab \
+                         thirdParty/Polylib
+EXCLUDE_PATTERNS       = */mesh/* \
+                         */tide/* \
+                         */HybridMesh/* \
+                         */Benchmark/*
+INPUT_ENCODING         = UTF-8
+
+# MATLAB 代码经 m2cpp.pl 过滤器转为 C++ 语法供 Doxygen 解析
+EXTENSION_MAPPING      = m=C++
+FILTER_PATTERNS        = *.m="perl thirdParty/doxygenMatlab/m2cpp.pl"
+
+# 以 doc/main.md 作为手册主页（Markdown 原生支持）
+USE_MDFILE_AS_MAINPAGE = doc/main.md
+
+# ---------- 提取内容 ----------
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_ANON_NSPACES  = NO
+SORT_MEMBER_DOCS       = NO
+SORT_BRIEF_DOCS        = YES
+
+# 开发手册：展示源码浏览
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+
+# ---------- 输出 ----------
+OUTPUT_DIRECTORY       = doc/build
+GENERATE_LATEX         = NO
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+GENERATE_TREEVIEW      = YES
+DISABLE_INDEX          = NO
+USE_MATHJAX            = YES
+MATHJAX_VERSION        = MathJax_3
+SEARCHENGINE           = YES
+SERVER_BASED_SEARCH    = NO
+
+# ---------- 图形（graphviz 已安装） ----------
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = YES
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = YES
+GRAPHICAL_HIERARCHY    = YES
+DOT_TRANSPARENT        = YES
+
+# ---------- 其他 ----------
+QUIET                  = NO
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_NO_PARAMDOC       = NO
