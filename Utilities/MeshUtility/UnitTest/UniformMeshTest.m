@@ -215,6 +215,79 @@ classdef UniformMeshTest < matlab.unittest.TestCase
                     'B-C faces must lie on the shared border' );
             end
         end
+
+        function testAssembleUnionDisjointKeepsMeshesDisconnected(testCase)
+            %> The disjoint mode renumbers the vertices of every mesh
+            %> into disjoint global ranges, so two physically
+            %> overlapping copies must NOT connect to each other: a
+            %> mistaken numbering overlap would silently weld them.
+            meshA = testCase.plain;
+            meshB = testCase.plain;  % physically identical copy
+            isQuad = contains( testCase.factoryName, 'Quad' );
+            if isQuad
+                [~, bcA] = makeUniformQuadMesh( 1, testCase.xlim, ...
+                    testCase.ylim, testCase.Mx, testCase.My, ...
+                    testCase.bcType );
+            else
+                [~, bcA] = makeUniformTriMesh( 1, testCase.xlim, ...
+                    testCase.ylim, testCase.Mx, testCase.My, ...
+                    testCase.bcType );
+            end
+            BCToV = { bcA, bcA };  % both meshes are the same grid
+            union = NdgMesh2d.assembleUnion( {meshA, meshB}, BCToV );
+
+            %> the vertex ranges must be disjoint: mesh 2 starts
+            %> right after the vertices of mesh 1
+            testCase.verifyEqual( min( union(2).EToV(:) ), ...
+                meshA.Nv + 1, 'the vertex ranges must not overlap' );
+            testCase.verifyEqual( union(2).Nv, meshA.Nv + meshB.Nv, ...
+                'the vertex space must hold both meshes' );
+            testCase.verifyEqual( union(2).vx, [meshA.vx; meshB.vx], ...
+                'AbsTol', 1e-12, 'the coordinates must stack' );
+
+            %> despite the identical geometry, no face of either
+            %> mesh may connect across the meshes
+            testCase.verifyEqual( sum( union(1).EToM(:) == 2 ), 0, ...
+                'mesh 1 must not connect to mesh 2' );
+            testCase.verifyEqual( sum( union(2).EToM(:) == 1 ), 0, ...
+                'mesh 2 must not connect to mesh 1' );
+
+            %> every mesh must still finish its own edges, with the
+            %> boundary types carried over from the local pairs
+            for m = 1:2
+                testCase.verifyGreaterThan( union(m).BoundaryEdge.Ne, 0, ...
+                    'the boundary edges must be built' );
+                testCase.verifyEqual( double( union(m).BoundaryEdge.ftype ), ...
+                    double( meshA.BoundaryEdge.ftype ), ...
+                    'the renumbered boundary pairs must keep their type' );
+            end
+        end
+
+        function testAssembleUnionGuards(testCase)
+            %> the union factory must reject the wrong arguments
+            %> loudly (unknown mode, non-cell mesh list, and a shared
+            %> mode with inconsistent vertex spaces)
+            meshA = testCase.plain;
+            bc = repmat( enumBoundaryCondition.ZeroGrad, 1, 4 );
+            [ ~, BCToV ] = makeUniformTriMesh( 1, [0, 1], [0, 1], 2, 2, bc );
+
+            testCase.verifyError( @() NdgMesh2d.assembleUnion( ...
+                {meshA}, BCToV, 'nested' ), 'NdgMesh2d:UnknownUnionMode' );
+            testCase.verifyError( @() NdgMesh2d.assembleUnion( ...
+                meshA, BCToV ), 'NdgMesh2d:NotACellArray' );
+            %> the disjoint mode needs one local pair array per mesh
+            testCase.verifyError( @() NdgMesh2d.assembleUnion( ...
+                {meshA, testCase.plain}, BCToV ), ...
+                'NdgMesh2d:WrongBCToVLayout' );
+
+            %> the shared mode requires every mesh to carry the same
+            %> global vertex space: same vertex count, but different
+            %> coordinates, must be rejected
+            meshB = makeUniformTriMesh( 1, [-1, 1], [0, 2], 2, 2, bc );
+            testCase.verifyError( @() NdgMesh2d.assembleUnion( ...
+                {meshA, meshB}, BCToV, 'shared' ), ...
+                'NdgMesh2d:InconsistentVertexSpace' );
+        end
     end
 end
 

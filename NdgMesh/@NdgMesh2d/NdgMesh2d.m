@@ -59,4 +59,8 @@ classdef NdgMesh2d < NdgMesh
         val = assembleExteriorValue( obj, edgeVal, bcType )
     end% methods
     
+    methods( Static )
+        % assemble the edge structures of a mesh union in one call
+        meshes = assembleUnion( meshes, BCToV, mode )
+    end% methods
 end

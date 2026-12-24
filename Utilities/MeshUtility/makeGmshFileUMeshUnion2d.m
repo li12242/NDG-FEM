@@ -60,24 +60,11 @@ if Nquad > 0
 end
 
 if (Ntri > 0) && (Nquad > 0)
-    mesh = [triMesh, quadMesh];
-    mesh(1).ConnectMeshUnion( 1, mesh);
-    mesh(1).InnerEdge = NdgInnerEdge2d( mesh, mesh(1).ind );
-    mesh(1).BoundaryEdge = NdgHaloEdge2d( mesh, mesh(1).ind, BCToV );
-    
-    mesh(2).ConnectMeshUnion( 2, mesh);
-    mesh(2).InnerEdge = NdgInnerEdge2d( mesh, mesh(2).ind );
-    mesh(2).BoundaryEdge = NdgHaloEdge2d( mesh, mesh(2).ind, BCToV );
-elseif (Ntri > 0) && (Nquad == 0)
-    mesh = triMesh;
-    mesh.ConnectMeshUnion( 1, mesh);
-    mesh.InnerEdge = NdgInnerEdge2d( mesh, 1 );
-    mesh.BoundaryEdge = NdgHaloEdge2d( mesh, mesh.ind, BCToV );
-elseif (Nquad > 0) && (Ntri == 0)
-    mesh = quadMesh;
-    mesh.ConnectMeshUnion( 1, mesh);
-    mesh.InnerEdge = NdgInnerEdge2d( mesh, 1 );
-    mesh.BoundaryEdge = NdgHaloEdge2d( mesh, mesh.ind, BCToV );
+    mesh = NdgMesh2d.assembleUnion( {triMesh, quadMesh}, BCToV, 'shared' );
+elseif (Ntri > 0)
+    mesh = NdgMesh2d.assembleUnion( {triMesh}, BCToV, 'shared' );
+elseif (Nquad > 0)
+    mesh = NdgMesh2d.assembleUnion( {quadMesh}, BCToV, 'shared' );
 end
 
 end
