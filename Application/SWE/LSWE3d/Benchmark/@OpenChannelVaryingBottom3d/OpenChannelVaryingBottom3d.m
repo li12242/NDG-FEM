@@ -56,10 +56,6 @@ classdef OpenChannelVaryingBottom3d < LSWEAbstract3d
     end
     
     methods ( Access = protected )
-        %> evaluate boundary flux for 2d PCE
-        frhs2d = EvaluatePCE2d_BoundaryKernel( obj, edge, fphys2d, fext2d )
-        %> evaluate horizontal flux for 3d momentum equations
-        frhs3d = Evaluate3d_HorizontalBoundaryKernel( obj, edge, fphys3d, fext3d )
         %> update external fields
         matUpdateExternalField( obj, time, fphys2d, fphys3d );
         [eta, u] = matEvaluateExactSolution( obj, xb, zb, time );
