@@ -24,10 +24,10 @@ classdef DamBreakWetUniformMesh1d < SWEConventional1d
             fphys = cell( obj.Nmesh, 1 );
             for m = 1:obj.Nmesh
                 mesh = obj.meshUnion(m);
-                fphys{1} = zeros(mesh.cell.Np, mesh.K, obj.Nfield);
+                fphys{m} = zeros(mesh.cell.Np, mesh.K, obj.Nfield);
                 ind = (mesh.xc < obj.x0);
-                fphys{1}(:,  ind, 1) = obj.h0;
-                fphys{1}(:, ~ind, 1) = obj.h1;
+                fphys{m}(:,  ind, 1) = obj.h0;
+                fphys{m}(:, ~ind, 1) = obj.h1;
             end
         end
         
@@ -50,32 +50,17 @@ classdef DamBreakWetUniformMesh1d < SWEConventional1d
         function [ fext ] = getExactFunction( obj, time )
             fext = cell( obj.Nmesh, 1 );
             for m = 1:obj.Nmesh
-                fext{m} = zeros(obj.meshUnion(m).cell.Np, obj.meshUnion(m).K, obj.Nfield);
-                [ h, u ] = getExtFunc1d(obj, obj.meshUnion(m).x, time);
-                hu = h.*u;
+                mesh = obj.meshUnion(m);
+                fext{m} = zeros(mesh.cell.Np, mesh.K, obj.Nfield);
+                [ h, u ] = getExactDamBreak1d( obj.gra, obj.h0, obj.h1, ...
+                    obj.x0, mesh.x, time );
+                hu = h .* u;
                 fext{m}(:,:,1) = h;
                 fext{m}(:,:,2) = hu;
             end
-            
         end
     end
     
-end
-
-function [h, u] = getExtFunc1d(obj, x, time)
-time = max(time, realmin); % guard division by zero at time == 0
-h = zeros(size(x));
-u = zeros(size(x));
-temp = (x - obj.x0)/time;
-c0 = sqrt(obj.gra .* obj.h0);
-% left part
-ind = (temp < -c0 );
-h(ind) = obj.h0;
-u(ind) = 0;
-% middle part
-ind = (temp > -c0 ) & ( temp < 2*c0 );
-h(ind) = (2*c0 - temp(ind) ).^2/obj.gra/obj.gra;
-u(ind) = 2/3*(c0 + temp(ind) );
 end
 
 function [ mesh ] = makeUniformMesh( N, M )

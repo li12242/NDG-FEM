@@ -15,7 +15,7 @@ color = {[1, 0, 0], [0, 0, 1], [0.2, 0.9, 0.2]};
 for n = 1:numel(time)
     step = find( obj.outputFile.outputTime >= time(n), 1 );
     fphys{1} = obj.outputFile.readOutputResult( step );
-    fext = obj.GetExactFunction( obj.outputFile.outputTime(step) - dt );
+    fext = obj.getExactFunction( obj.outputFile.outputTime(step) - dt );
     
     fphyInterp = pos.InterpGaugeResult( fphys );
     fextInterp = pos.InterpGaugeResult( fext );
