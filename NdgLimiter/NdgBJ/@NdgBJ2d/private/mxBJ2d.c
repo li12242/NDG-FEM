@@ -163,7 +163,10 @@ void cal_gg_gradient(double *f_Q, double *x, double *y, int Np,              // 
             double w = ws[sk++];
 
             *gx += j * w * dy * f_Q[node_id];
-            *gx -= j * w * dx * f_Q[node_id];
+            /* the former release accumulated this contribution into
+             * *gx by mistake, which left the y-gradient identically
+             * zero; the segment normal is (dy, -dx) */
+            *gy -= j * w * dx * f_Q[node_id];
 
 #if DEBUG
 // mexPrintf("f=%d, n=%d, nid=%d, j=%f, w=%f, gx=%f, gy=%f, area=%f\n",
