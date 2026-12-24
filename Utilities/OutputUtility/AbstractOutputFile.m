@@ -1,5 +1,5 @@
 classdef AbstractOutputFile < handle
-    %OUTPUTABSTRACT Summary of this class goes here
+    %ABSTRACTOUTPUTFILE Abstract output file of the solver results
     %   Detailed explanation goes here
     
     properties ( SetAccess = protected )

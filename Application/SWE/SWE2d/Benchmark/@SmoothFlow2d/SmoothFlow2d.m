@@ -1,5 +1,5 @@
 classdef SmoothFlow2d < SWEAbstractDBN62d
-    %SMOOTHFLOW2D Summary of this class goes here
+    %SMOOTHFLOW2D Smooth-flow benchmark of the 2-D SWE
     %   Detailed explanation goes here
     
     properties(Constant)

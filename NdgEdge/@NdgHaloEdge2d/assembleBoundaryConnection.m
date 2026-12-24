@@ -1,5 +1,5 @@
 function [ obj ] = assembleBoundaryConnection( obj, BCToV )
-%ASSEMBLEBOUNDARYCONNECTION Summary of this function goes here
+%ASSEMBLEBOUNDARYCONNECTION Assemble the connection of the boundary faces and vertices
 %   Detailed explanation goes here
 
 Ne = obj.Ne;

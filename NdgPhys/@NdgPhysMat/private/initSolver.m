@@ -1,5 +1,5 @@
 function [ adv, vis ] = initSolver( physMat )
-%INITSOLVER Summary of this function goes here
+%INITSOLVER Create the advection and diffusion solvers from the options
 %   Detailed explanation goes here
 
 integralType = physMat.getOption('integralType');

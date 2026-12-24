@@ -1,5 +1,5 @@
 classdef CloseChannel3d < LSWEAbstract3d
-    %OPENCHANNEL3D Summary of this class goes here
+    %CLOSECHANNEL3D Closed-channel benchmark of the 3-D SWE
     %   Detailed explanation goes here
     
     properties (Constant)

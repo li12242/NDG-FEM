@@ -1,5 +1,5 @@
 classdef ConstAdvSinUniformMesh2d < AdvAbstractOBFlow2d
-    %CONSTADVSINUNIFORMMESH2D Summary of this class goes here
+    %CONSTADVSINUNIFORMMESH2D Constant advection of a sine field on a uniform mesh
     %   Detailed explanation goes here
     
     properties

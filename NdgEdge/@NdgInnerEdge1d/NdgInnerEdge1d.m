@@ -1,5 +1,5 @@
 classdef NdgInnerEdge1d < NdgInnerEdge
-    %NDGINNEREDGE1D Summary of this class goes here
+    %NDGINNEREDGE1D Inner edge of the 1-D mesh union
     %   Detailed explanation goes here
     
     methods

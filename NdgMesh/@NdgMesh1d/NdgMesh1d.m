@@ -1,5 +1,5 @@
 classdef NdgMesh1d < NdgMesh
-    %LINE_MESH Summary of this class goes here
+    %NDGMESH1D 1-D mesh with line cells
     %   Detailed explanation goes here
     
     properties(Constant)
@@ -32,10 +32,6 @@ classdef NdgMesh1d < NdgMesh
     end% methods
     
     methods
-        %> \brief refine elements
-        obj = refine(obj, refine_level);
-        %> \brief draw mesh
-        draw( obj, zvar );
         %> construction function
         function obj = NdgMesh1d( cell, Nv, vx, K, EToV, EToR, BCToV )
             if ( nargin < 7 )

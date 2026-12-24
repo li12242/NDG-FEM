@@ -1,5 +1,5 @@
 function [ fM, fP ] = matEvaluateSurfValue( obj, fphys )
-%MATEVALUATESURFVALUE Summary of this function goes here
+%MATEVALUATESURFVALUE Evaluate both traces on the vertical side faces
 %   Detailed explanation goes here
 
 m = obj.FToM;

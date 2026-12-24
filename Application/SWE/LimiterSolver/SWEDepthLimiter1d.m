@@ -1,5 +1,5 @@
 classdef SWEDepthLimiter1d
-    %SWEDEPTHLIMITER1D Summary of this class goes here
+    %SWEDEPTHLIMITER1D Limit the water depth and discharge of the 1-D SWE
     %   Detailed explanation goes here
     
     methods

@@ -1,5 +1,5 @@
 classdef AbstractAnalysis < handle
-    %ABSTRACTPOSTPROCESS Summary of this class goes here
+    %ABSTRACTANALYSIS Abstract analysis of the output files
     %   Detailed explanation goes here
     
     properties

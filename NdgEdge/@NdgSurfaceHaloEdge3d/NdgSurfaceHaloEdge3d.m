@@ -1,5 +1,5 @@
 classdef NdgSurfaceHaloEdge3d < NdgBottomHaloEdge3d
-    %NDGSURFACEHALOEDGE3D Summary of this class goes here
+    %NDGSURFACEHALOEDGE3D Halo edge on the top surface of the 3-D mesh
     %   Detailed explanation goes here
     
     methods

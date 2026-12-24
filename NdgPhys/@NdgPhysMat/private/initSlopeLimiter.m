@@ -1,5 +1,5 @@
 function [ limiter ] = initSlopeLimiter( physMat )
-%INITSLOPELIMITER Summary of this function goes here
+%INITSLOPELIMITER Create the slope limiter from the options
 %   Detailed explanation goes here
 
 if physMat.option.isKey('limiterType')

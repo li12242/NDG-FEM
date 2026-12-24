@@ -1,5 +1,5 @@
 classdef ConstAdvGmshMesh2d < AdvAbstractConstFlow2d
-    %CONSTADVGMSHMESH2D Summary of this class goes here
+    %CONSTADVGMSHMESH2D Constant advection on a Gmsh triangular mesh
     %   Detailed explanation goes here
     
     properties( Constant )

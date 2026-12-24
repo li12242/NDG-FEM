@@ -1,5 +1,5 @@
 function obj = assembleEdgeConnect( obj, mesh, mesh2d )
-%ASSEMBLEEDGECONNECT Summary of this function goes here
+%ASSEMBLEEDGECONNECT Assemble the edge connection from the 2-D mesh
 %   Detailed explanation goes here
 
 Kh = mesh2d.K;

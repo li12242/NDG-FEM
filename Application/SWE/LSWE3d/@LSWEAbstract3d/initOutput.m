@@ -1,5 +1,5 @@
 function initOutput( obj, mesh2d, mesh3d )
-%INITOUTPUT Summary of this function goes here
+%INITOUTPUT Initialize the coupled 2-D and 3-D output files
 %   Detailed explanation goes here
 
 obj.outputFile = LSWEOutput3d( obj.casename, obj.Nfield2d, obj.outputTimeInterval );

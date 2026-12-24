@@ -1,5 +1,5 @@
 function AnimationSurfaceLevel( obj )
-%ANIMATIONSURFACELEVEL Summary of this function goes here
+%ANIMATIONSURFACELEVEL Animate the surface elevation over the output steps
 %   Detailed explanation goes here
 
 visual = Visual2d( obj.mesh2d );

@@ -1,5 +1,5 @@
 function frhs3d = Evaluate3d_HorizontalBoundaryKernel( obj, edge, fphys3d, fext3d )
-%EVALUATE3D_HORIZONTALBOUNDARYKERNEL Summary of this function goes here
+%EVALUATE3D_HORIZONTALBOUNDARYKERNEL Horizontal-boundary kernel of the 3-D SWE
 %   Detailed explanation goes here
 
 [ fm, fp ] = edge.matEvaluateSurfValue( fphys3d );

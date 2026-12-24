@@ -1,5 +1,5 @@
 classdef DamBreakSepUniformMesh2d < SWEPreBalanced2d
-    %DAMBREAKSEPUNIFORMMESH2D Summary of this class goes here
+    %DAMBREAKSEPUNIFORMMESH2D Dam-break benchmark on a separated uniform mesh
     %   Detailed explanation goes here
     
     properties(Constant)

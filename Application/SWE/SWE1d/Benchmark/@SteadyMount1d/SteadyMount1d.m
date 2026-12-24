@@ -1,5 +1,5 @@
 classdef SteadyMount1d < SWEWD1d
-    %STEADYMOUNT1D Summary of this class goes here
+    %STEADYMOUNT1D Steady flow over a mount benchmark (1-D)
     %   Detailed explanation goes here
     
     properties(Constant)

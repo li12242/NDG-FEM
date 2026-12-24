@@ -1,5 +1,5 @@
 classdef LSWEOutput3d < NcOutput
-    %LSWEOUTPUT3D Summary of this class goes here
+    %LSWEOUTPUT3D NetCDF output of the 3-D SWE
     %   Detailed explanation goes here
     
     properties ( Constant )

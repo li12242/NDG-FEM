@@ -1,5 +1,5 @@
 function [ windSolver ] = initWindSolver( obj )
-%INITWINDSOLVER Summary of this function goes here
+%INITWINDSOLVER Build the wind solver from the options
 %   Detailed explanation goes here
 
 if obj.option.isKey('WindType') % the option exist

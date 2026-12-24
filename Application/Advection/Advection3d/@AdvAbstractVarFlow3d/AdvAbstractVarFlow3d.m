@@ -1,5 +1,5 @@
 classdef AdvAbstractVarFlow3d < NdgPhysMat
-    %ADVABSTRACTVARFLOW3D Summary of this class goes here
+    %ADVABSTRACTVARFLOW3D Abstract 3-D advection solver with a variable flow field
     %   Detailed explanation goes here
     
     properties(Constant)

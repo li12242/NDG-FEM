@@ -1,5 +1,5 @@
 function [ fint3d ] = VerticalIntegralField( obj, field3d )
-%VERTICALINTEGRALFIELD Summary of this function goes here
+%VERTICALINTEGRALFIELD Integrate a 3-D field from the bottom up to each node
 %   Detailed explanation goes here
 
 Np2 = obj.mesh2d.cell.Np;

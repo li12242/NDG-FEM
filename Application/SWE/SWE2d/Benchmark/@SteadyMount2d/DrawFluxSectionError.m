@@ -1,5 +1,5 @@
 function DrawFluxSectionError( obj )
-%DRAWFLUXSECTIONERROR Summary of this function goes here
+%DRAWFLUXSECTIONERROR Draw the error of the flux along the mount section
 %   Detailed explanation goes here
 
 figure(1);

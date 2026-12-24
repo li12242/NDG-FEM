@@ -1,5 +1,5 @@
 function AnalysisResult2d( obj )
-%ANALYSISRESULT Summary of this function goes here
+%ANALYSISRESULT2D Analyse the depth-averaged 2-D result of the OpenChannel3d
 %   Detailed explanation goes here
 
 OutstepNum = obj.outputFile.outputStep;

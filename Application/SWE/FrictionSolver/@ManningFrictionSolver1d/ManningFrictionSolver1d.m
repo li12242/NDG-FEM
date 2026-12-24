@@ -1,5 +1,5 @@
 classdef ManningFrictionSolver1d < AbstractFrictionTermSolver
-    %MANNINGFRICTIONSOLVER Summary of this class goes here
+    %MANNINGFRICTIONSOLVER1D Manning bottom friction of the 1-D SWE
     %   Detailed explanation goes here
     
     properties

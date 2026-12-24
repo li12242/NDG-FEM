@@ -1,5 +1,5 @@
 function matEvaluateRHS( obj, fphys2d, fphys3d )
-%MATEVALUATERHS Summary of this function goes here
+%MATEVALUATERHS Assemble the right-hand side of the 3-D SWE
 %   Detailed explanation goes here
 
 for m = 1:obj.Nmesh

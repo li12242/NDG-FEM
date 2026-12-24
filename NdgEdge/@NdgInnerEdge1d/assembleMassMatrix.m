@@ -1,5 +1,5 @@
 function obj = assembleMassMatrix( obj )
-%ASSEMBLEMASSMATRIX Summary of this function goes here
+%ASSEMBLEMASSMATRIX Assemble the mass matrix of the 1-D inner edge
 %   Detailed explanation goes here
 
 cell = StdPoint( obj.mesh.cell.N );

@@ -1,5 +1,5 @@
 function [ numfluxSolver ] = initNumFluxSolver( obj )
-%INITNUMFLUXSOLVER Summary of this function goes here
+%INITNUMFLUXSOLVER Build the numerical flux solver from the options
 %   Detailed explanation goes here
 
 if obj.option.isKey('NumFluxType')

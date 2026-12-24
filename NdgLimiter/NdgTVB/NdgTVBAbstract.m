@@ -1,5 +1,5 @@
 classdef NdgTVBAbstract < NdgAbstractLimiter
-    %NDGTVBABSTRACT Summary of this class goes here
+    %NDGTVBABSTRACT Abstract TVB limiter with the generalized minmod function
     %   Detailed explanation goes here
     
     properties

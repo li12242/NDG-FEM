@@ -1,5 +1,5 @@
 classdef enumSWERegion < int8
-    %ENUMSWEREGION Summary of this class goes here
+    %ENUMSWEREGION Partially-wet region identifiers of the SWE
     %   Detailed explanation goes here
     
     enumeration

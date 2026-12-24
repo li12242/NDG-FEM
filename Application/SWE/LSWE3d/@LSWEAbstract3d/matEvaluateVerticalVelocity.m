@@ -1,5 +1,5 @@
 function [ W ] = matEvaluateVerticalVelocity( obj, mesh3d, fphys2d, fphys3d )
-%MATEVALUATEVERTICALVELOCITY Summary of this function goes here
+%MATEVALUATEVERTICALVELOCITY Recover the vertical velocity from the 3-D solution
 %   Detailed explanation goes here
 
 % fphys3d(:, :, 6) = mesh3d.Extend2dField( fphys2d(:, :, 1) - fphys2d(:, :, 5) );

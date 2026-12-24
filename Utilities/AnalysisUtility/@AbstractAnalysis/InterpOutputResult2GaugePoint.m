@@ -1,5 +1,5 @@
 function [ data ] = InterpOutputResult2GaugePoint( obj, step )
-%INTERPOUTPUTRESULT2GAUGEPOINT Summary of this function goes here
+%INTERPOUTPUTRESULT2GAUGEPOINT Interpolate an output step onto the gauge points
 %   Detailed explanation goes here
 
 Nstep = obj.phys.outputFile(1).outputStep;
