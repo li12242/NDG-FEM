@@ -148,6 +148,47 @@ classdef NdgLimiterTest < matlab.unittest.TestCase
             limiter = NdgBJ2d( testCase.mesh2d );
             testCase.verifyAveragesAndBounds( limiter );
         end
+
+        function testBJ2dLimitsEveryMeshOfTheUnion(testCase)
+            %> A union of two meshes with disjoint vertex numberings:
+            %> both must be limited. This locks the loop bound of the
+            %> multi-mesh sweep ("for m = 1:obj.Nmesh" — an earlier
+            %> version iterated "for m = obj.Nmesh" and silently
+            %> skipped every mesh but the last one).
+            testCase.assumeLimiterMex( 'NdgBJ2d', 'mxBJ2d' );
+            bc = repmat( enumBoundaryCondition.ZeroGrad, 1, 4 );
+            meshA = makeUniformTriMesh( 2, [-1, 1], [-1, 1], 4, 4, bc );
+            meshB = makeUniformTriMesh( 2, [-1, 1], [-1, 1], 4, 4, bc );
+            %> shift the vertex numbers of the second mesh so the two
+            %> meshes share no vertices
+            EToVb = meshB.EToV + meshA.Nv;
+            meshB = NdgMesh2d( meshB.cell, meshA.Nv + meshB.Nv, ...
+                [meshA.vx; meshB.vx], [meshA.vy; meshB.vy], ...
+                meshB.K, EToVb, meshB.EToR );
+            meshUnion = [meshA, meshB];
+            limiter = NdgBJ2d( meshUnion );
+            %> a flat field with a spike on the first node of every
+            %> cell must trigger the limiter on both meshes
+            f = cell( 2, 1 );
+            for m = 1:2
+                mesh = meshUnion(m);
+                f{m} = 0.5 * ones( mesh.cell.Np, mesh.K, 1 );
+                f{m}(1, :, 1) = 1.5;
+            end
+            out = limiter.matLimit( f, 1 );
+            for m = 1:2
+                testCase.verifyTrue( any( out{m}(:) ~= f{m}(:) ), ...
+                    ['the limiter must modify the field of mesh ', ...
+                    num2str(m)] );
+                %> the limiter preserves the cell averages
+                mesh = meshUnion(m);
+                avg0 = mesh.GetMeshAverageValue( f{m}(:,:,1) );
+                avg1 = mesh.GetMeshAverageValue( out{m}(:,:,1) );
+                testCase.verifyLessThan( max( abs( avg1 - avg0 ) ), ...
+                    1e-10, ['the cell averages of mesh ', ...
+                    num2str(m), ' must be preserved'] );
+            end
+        end
     end
 
     methods (Access = protected)
