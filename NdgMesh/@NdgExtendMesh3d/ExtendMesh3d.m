@@ -1,3 +1,11 @@
+%> @brief Extend the 2-D horizontal mesh into a stacked 3-D prismatic mesh.
+%>
+%> The element-to-vertex, element-to-element, element-to-face and
+%> element-to-mesh connections of the layered mesh are assembled by
+%> stacking Nz copies of the 2-D mesh; EToL records the element index
+%> of every horizontal layer.
+%>
+%> \ingroup NdgMesh
 function obj = ExtendMesh3d( obj, cell, mesh2d, Nz )
     Kh = mesh2d.K;
     Kloc = obj.K;

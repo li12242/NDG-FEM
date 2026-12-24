@@ -1,3 +1,9 @@
+%> @brief Build and cache the edge-node connection used by the mesh-based (eidM/eidP) solvers.
+%>
+%> The layout is (TNfp x K): the rows of column k stack the face nodes
+%> of element k face by face, mirroring the legacy 1d edge API.
+%>
+%> \ingroup NdgMesh
 function [eidM, eidP, eidtype] = assembleEdgeNode( obj )
 %ASSEMBLEEDGENODE Build and cache the edge-node connection used by the
 % mesh-based (eidM/eidP) solvers, mirroring the 1d legacy API:

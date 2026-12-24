@@ -1,6 +1,7 @@
 %> @brief class of solving strong form equations with the Gauss quadrature formula
 %> 
 %> 
+%> \ingroup NdgPhys
 classdef NdgGaussQuadStrongFormSolver < handle
     properties
         %> inverse mass matrix of each element

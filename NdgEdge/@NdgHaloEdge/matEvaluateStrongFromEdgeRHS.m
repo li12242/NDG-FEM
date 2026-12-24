@@ -1,3 +1,10 @@
+%> @brief Assemble the strong-form RHS of the halo edges against a
+%> single-valued flux.
+%>
+%> Only the local side of every halo edge is updated; the exterior side
+%> lives in the neighbouring mesh.
+%>
+%> \ingroup NdgEdge
 function [ frhs ] = matEvaluateStrongFromEdgeRHS( obj, fluxM, fluxS )
 
 frhs = mxEvaluateStrongFormEdgeRHS( ...

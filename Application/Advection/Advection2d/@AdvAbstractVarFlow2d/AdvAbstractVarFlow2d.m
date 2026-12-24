@@ -1,3 +1,10 @@
+%> @brief Abstract base class for 2-D advection solvers with a variable flow field.
+%>
+%> Stores the traced scalar in field 1 and the variable velocity
+%> components in fields 2-3, and implements the mat* surface-value,
+%> flux, upwind numerical-flux and Clamped boundary-condition
+%> routines shared by all variable-flow 2-D advection solvers.
+%> \ingroup Advection
 classdef AdvAbstractVarFlow2d < NdgPhysMat
     
     properties (Constant)

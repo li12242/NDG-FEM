@@ -1,3 +1,10 @@
+%> @brief Evaluate the vertical orthogonal polynomial of the prism basis.
+%
+%> The global basis index is mapped to the vertical polynomial index,
+%> whose normalized Legendre polynomial is evaluated at the vertical
+%> coordinate t.
+%>
+%> \ingroup NdgCell
 function [ f ] = EvaluateVerticalOrthogonalFunc( obj, td, t )
 %EVALUATEVERTICALORTHOGONALFUNC Evaluate the vertical orthogonal polynomial
 %   Detailed explanation goes here

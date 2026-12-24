@@ -1,3 +1,10 @@
+%> @brief Assemble the cell measure and the characteristic length of every element.
+%>
+%> LAV is the measure (length or area) of every element and charLength
+%> is the characteristic length used, e.g., by the limiters; both are
+%> obtained by integrating the unit field over the quadrature nodes.
+%>
+%> \ingroup NdgMesh
 function obj = GetCellSize( obj )
 
 % Jacobian determination on each quadrature points

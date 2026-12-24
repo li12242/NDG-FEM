@@ -1,3 +1,9 @@
+%> @brief The constant troubled-cell detector.
+%>
+%> The detector flags no cell as troubled, so every field passes the
+%> check unchanged.
+%>
+%> \ingroup NdgLimiter
 classdef NdgConDetector < NdgAbstractDetector
     
     methods

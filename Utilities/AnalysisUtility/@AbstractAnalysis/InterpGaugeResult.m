@@ -1,3 +1,9 @@
+%> @brief Interpolate a physical field at the gauge points.
+%>
+%> The field is evaluated with the pre-computed interpolation
+%> matrices of each gauge point.
+%> \ingroup PostProcess
+
 function data = InterpGaugeResult( obj, fphys )
 
 Nfield = size( fphys{1}, 3 );

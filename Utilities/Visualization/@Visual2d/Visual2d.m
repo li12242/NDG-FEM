@@ -1,3 +1,6 @@
+%> @brief Visualization class for the 2-D meshes and results.
+%> \ingroup Utilities
+
 classdef Visual2d < AbstractVisual
     properties (SetAccess = protected)
         %> vertex list in sub-element

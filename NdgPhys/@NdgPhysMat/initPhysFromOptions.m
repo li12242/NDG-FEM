@@ -1,4 +1,5 @@
 %> @brief Initialize the soler with the options, fphysical field and solver methods.
+%> \ingroup NdgPhys
 function initPhysFromOptions( obj, mesh )
     % call the superclass methods
     initPhysFromOptions@NdgPhys( obj, mesh );

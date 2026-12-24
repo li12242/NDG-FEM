@@ -1,3 +1,10 @@
+%> @brief Pure-MATLAB fallback of the mesh integral mex extension.
+%>
+%> Returns the 1 x K row of the element integrals of a nodal field
+%> (Np x K); the compiled mex takes precedence when it is available
+%> (see the detailed comment below).
+%>
+%> \ingroup NdgMesh
 function integralValue = mxGetMeshIntegralValue( nodeVal, wq, J, Vq )
 %MXGETMESHINTEGRALVALUE Pure-MATLAB fallback of the mex extension.
 %

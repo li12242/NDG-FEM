@@ -1,3 +1,9 @@
+%> @brief Make a uniform 1-D mesh on an interval.
+%>
+%> The interval is split into K elements with the given boundary
+%> condition types.
+%> \ingroup MeshUtility
+
 function [ mesh ] = makeUniformMesh1d( N, xlim, K, bcType )
 
 Nv = K + 1;

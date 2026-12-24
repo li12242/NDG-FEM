@@ -1,3 +1,9 @@
+%> @brief Find the mesh and cell indices containing each gauge point.
+%>
+%> A point belongs to a cell when it lies on the same side of every
+%> edge of the cell.
+%> \ingroup PostProcess
+
 function [ gaugeMesh, gaugeCell ] = accessGaugePointLocation( obj )
 
     gaugeMesh = zeros( obj.Ng, 1 );

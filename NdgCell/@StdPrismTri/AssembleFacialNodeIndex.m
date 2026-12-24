@@ -1,3 +1,10 @@
+%> @brief Assemble the face-node index mask (Fmask) of the reference triangular prism.
+%
+%> The three vertical faces and the top/bottom horizontal faces are
+%> identified from the constant coordinate of the reference prism
+%> nodes.
+%>
+%> \ingroup NdgCell
 function Fmask = AssembleFacialNodeIndex(obj)
 
 maxnfp = max(obj.Nfp);

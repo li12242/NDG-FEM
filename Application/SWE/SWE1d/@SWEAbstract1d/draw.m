@@ -1,3 +1,10 @@
+%> @brief Plot the free-surface elevation and discharge of the 1-D solution.
+%>
+%> On the first call the free-surface elevation (h + z) and the
+%> discharge are drawn along the mesh graph; subsequent calls only
+%> update the YData of the stored figure handles.
+%>
+%> \ingroup SWE
 function draw( obj, varargin )
 
 if nargin == 1

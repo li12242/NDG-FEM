@@ -1,3 +1,10 @@
+%> @brief The abstract vertex-based slope limiter class.
+%>
+%> The class assembles the vertex-to-cell connectivity of the mesh
+%> union and leaves the limiter function itself (matLimit) to the
+%> concrete subclasses.
+%>
+%> \ingroup NdgLimiter
 classdef NdgVertLimiter < NdgAbstractLimiter
     
     properties( SetAccess = protected )

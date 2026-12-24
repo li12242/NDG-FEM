@@ -1,3 +1,11 @@
+%> @brief Compute the interpolation nodes of the reference triangular prism.
+%
+%> The nodes are the tensor product of the warp-and-blend triangle
+%> nodes (horizontal) and the LGL line nodes (vertical); the
+%> horizontal node set is also stored for the horizontal Vandermonde
+%> matrix.
+%>
+%> \ingroup NdgCell
 function EvaluateNodeCoor( obj, Nh, Nz )
     
     [ Nph, r1, s1 ] = tri_node_coor_func( Nh );

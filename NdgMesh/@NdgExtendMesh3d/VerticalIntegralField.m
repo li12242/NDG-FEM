@@ -1,3 +1,10 @@
+%> @brief Integrate a 3-D field from the bottom up to every vertical node layer.
+%>
+%> For each node layer of the extended mesh the returned field is the
+%> vertical integral of the input field from the bottom up to that
+%> layer, so the top layer carries the full column integral.
+%>
+%> \ingroup NdgMesh
 function [ fint3d ] = VerticalIntegralField( obj, field3d )
 %VERTICALINTEGRALFIELD Integrate a 3-D field from the bottom up to each node
 %   Detailed explanation goes here

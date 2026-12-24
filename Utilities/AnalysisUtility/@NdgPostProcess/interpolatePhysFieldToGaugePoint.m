@@ -1,3 +1,8 @@
+%> @brief Interpolate a physical field at the given gauge points.
+%>
+%> Gauge points outside of the mesh domain are skipped.
+%> \ingroup PostProcess
+
 function [ gaugeValue ] = interpolatePhysFieldToGaugePoint( obj, fphys, xg, yg, zg )
 Ng = numel( xg );
 gaugeValue = zeros(Ng, obj.Nvar);

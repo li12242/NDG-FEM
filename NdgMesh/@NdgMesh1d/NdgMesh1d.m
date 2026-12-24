@@ -1,3 +1,10 @@
+%> @brief One-dimensional mesh object built from line cells.
+%>
+%> The mesh assembles the boundary condition type of each face, the
+%> legacy edge-node connection (eidM/eidP) and the outward normal
+%> vector on the facial nodes at construction time.
+%>
+%> \ingroup NdgMesh
 classdef NdgMesh1d < NdgMesh
     %NDGMESH1D 1-D mesh with line cells
     %   Detailed explanation goes here

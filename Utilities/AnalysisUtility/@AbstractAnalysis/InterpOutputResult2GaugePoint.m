@@ -1,3 +1,9 @@
+%> @brief Interpolate one output step of the results onto the gauge points.
+%>
+%> The field is read from the output file of each mesh and evaluated
+%> with the pre-computed interpolation matrices.
+%> \ingroup PostProcess
+
 function [ data ] = InterpOutputResult2GaugePoint( obj, step )
 %INTERPOUTPUTRESULT2GAUGEPOINT Interpolate an output step onto the gauge points
 %   Detailed explanation goes here

@@ -1,3 +1,7 @@
+%> @brief Assemble the mass matrix of the 2-D halo edge from the
+%> standard line element.
+%>
+%> \ingroup NdgEdge
 function obj = assembleMassMatrix( obj )
 
 cell = StdLine( obj.mesh.cell.N );

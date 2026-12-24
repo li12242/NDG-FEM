@@ -1,3 +1,10 @@
+%> @brief Quadrature-free solver in weak form.
+%> 
+%> The weak form integrates by parts, so the transposed
+%> differentiation matrices of the superclass are combined with the
+%> quadrature-free Vandermonde matrix Vq to evaluate the volume
+%> term on each mesh.
+%> \ingroup NdgPhys
 classdef NdgGaussQuadWeakFormSolver < NdgGaussQuadStrongFormSolver
     
     methods

@@ -1,3 +1,8 @@
+%> @brief Build the vertex connectivity of the sub-cells of the prism-quad reference element.
+%>
+%> Each prism layer is split into 8-node (hexahedron-like) sub-cells.
+%> \ingroup Utilities
+
 function [ Ncell, EToV ] = InitQuadConnect2d(N, Nz)
     %InitQuadConnect2d - Description
     %

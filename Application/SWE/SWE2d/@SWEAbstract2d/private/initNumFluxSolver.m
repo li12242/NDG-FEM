@@ -1,3 +1,9 @@
+%> @brief Build the numerical-flux solver from the options.
+%>
+%> Returns the HLL, Lax-Friedrichs or Roe approximate Riemann
+%> solver selected by the NumFluxType option (default: HLL).
+%>
+%> \ingroup SWE
 function [ numfluxSolver ] = initNumFluxSolver( obj )
 %INITNUMFLUXSOLVER Build the numerical flux solver from the options
 %   Detailed explanation goes here

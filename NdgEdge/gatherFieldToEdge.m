@@ -21,6 +21,8 @@
 %>                   the output drops the field dimension
 %> @retval val      Field on the edge nodes of the owning side, in
 %>                   the edge order: Nfp x Ne [x Nfield]
+%>
+%> \ingroup NdgEdge
 %======================================================================
 %> This function is part of the NDG-FEM software.
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

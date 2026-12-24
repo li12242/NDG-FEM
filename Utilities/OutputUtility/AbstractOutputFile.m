@@ -1,3 +1,6 @@
+%> @brief Abstract output file class defining the output interface of the solver results.
+%> \ingroup Utilities
+
 classdef AbstractOutputFile < handle
     %ABSTRACTOUTPUTFILE Abstract output file of the solver results
     %   Detailed explanation goes here

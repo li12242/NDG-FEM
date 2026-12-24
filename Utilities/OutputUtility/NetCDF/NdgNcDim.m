@@ -1,3 +1,8 @@
+%> @brief Handle class of a NetCDF dimension with its name and length.
+%>
+%> A length of zero denotes the unlimited dimension.
+%> \ingroup Utilities
+
 classdef NdgNcDim < handle
     
     properties(SetAccess=private)

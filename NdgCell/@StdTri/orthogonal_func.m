@@ -1,3 +1,9 @@
+%> @brief Evaluate the ind-th orthogonal basis function of the reference triangle at (r, s).
+%
+%> The 2-D orthonormal (Koornwinder) polynomial is the product of two
+%> Jacobi polynomials on the collapsed square coordinates (a, b).
+%>
+%> \ingroup NdgCell
 function [ fval ] = orthogonal_func(obj, N, td, r, s, t)
 %ORTHOGONAL_FUNC Get the values of the orthgonal basis
 %   Get the i-th orthgonal function value at the coordinate (r,s,t)

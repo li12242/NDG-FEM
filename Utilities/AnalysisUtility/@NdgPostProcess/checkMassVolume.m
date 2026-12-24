@@ -1,3 +1,9 @@
+%> @brief Check and plot the relative change of the total mass over the output steps.
+%>
+%> The integral of the variable is computed for every output step and
+%> the deviation from the first step is plotted.
+%> \ingroup PostProcess
+
 function [ mass ] = checkMassVolume( obj, varId )
 
 time = ncread( obj.outputFile{1}, 'time' );

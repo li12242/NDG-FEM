@@ -1,3 +1,10 @@
+%> @brief Surface-elevation limiter of the 2-D SWE.
+%>
+%> The surface elevation is limited first and the water depth is
+%> backed out from it on the wet cells, then the two discharges hu
+%> and hv are limited.
+%>
+%> \ingroup SWE
 classdef SWEElevationLimiter2d
     
     methods

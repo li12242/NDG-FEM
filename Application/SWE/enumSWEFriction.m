@@ -1,3 +1,8 @@
+%> @brief Bottom friction type enumeration for the SWE.
+%>
+%> Selects the none, linear, quadratic or Manning friction option.
+%>
+%> \ingroup SWE
 classdef enumSWEFriction < int8
     
     enumeration

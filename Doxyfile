@@ -9,7 +9,7 @@ OUTPUT_LANGUAGE        = Chinese
 
 # ---------- 输入 ----------
 INPUT                  = . doc
-FILE_PATTERNS          = *.m *.c *.h *.md
+FILE_PATTERNS          = *.m *.c *.h *.md *.dox
 RECURSIVE              = YES
 EXCLUDE                = .git \
                          thirdParty/doxygenMatlab \
@@ -63,7 +63,6 @@ COLLABORATION_GRAPH    = YES
 INCLUDE_GRAPH          = YES
 INCLUDED_BY_GRAPH      = YES
 GRAPHICAL_HIERARCHY    = YES
-DOT_TRANSPARENT        = YES
 
 # ---------- 其他 ----------
 QUIET                  = NO

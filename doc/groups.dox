@@ -1,0 +1,58 @@
+/**
+ * @defgroup Framework 框架入口 (Framework)
+ * @brief 仓库级入口脚本：环境配置、 mex 编译、回归测试。
+ */
+
+/**
+ * @defgroup NdgCell 标准单元 (Standard Cells)
+ * @brief 一维线单元、二维三角形/四边形单元与三维棱柱单元的
+ *        插值节点、基函数与微分算子矩阵。
+ */
+
+/**
+ * @defgroup NdgMesh 计算网格 (Meshes)
+ * @brief 非结构化网格对象，存储单元几何、连接关系与区域标记。
+ */
+
+/**
+ * @defgroup NdgEdge 边与边界 (Edges)
+ * @brief 内部边/边界面装配与数值通量计算所需的面连接信息。
+ */
+
+/**
+ * @defgroup NdgLimiter 斜率限制器 (Limiters)
+ * @brief TVB、Barth-Jespersen 等限制器及间断探测器，抑制
+ *        间断附近的数值振荡。
+ */
+
+/**
+ * @defgroup NdgPhys 物理场基类 (Physical Field Base)
+ * @brief 以矩阵形式计算物理场右端项的抽象基类，为各类求解器
+ *        提供时间离散、通量装配的公共框架。
+ */
+
+/**
+ * @defgroup Advection 对流方程求解器 (Advection Solvers)
+ * @brief 一维/二维/三维对流方程的 NDG 弱形式求解器与标准算例。
+ */
+
+/**
+ * @defgroup SWE 浅水方程求解器 (SWE Solvers)
+ * @brief 一维/二维/三维（含层化三维）浅水方程求解器、数值通量
+ *        与开边界条件。
+ */
+
+/**
+ * @defgroup MeshUtility 网格工具 (Mesh Utilities)
+ * @brief 均匀网格生成、单元面积/法向量计算等网格处理工具。
+ */
+
+/**
+ * @defgroup PostProcess 后处理 (Post-processing)
+ * @brief NetCDF 结果读取、测点插值、绘图动画与误差诊断。
+ */
+
+/**
+ * @defgroup Utilities 其他工具 (Utilities)
+ * @brief 未归入上述模块的通用辅助函数。
+ */

@@ -1,3 +1,9 @@
+%> @brief Initialize the VTK points and cell connectivity from the 2-D mesh.
+%>
+%> The high-order cells are split into linear sub-cells (triangles or
+%> quadrilaterals) according to the standard-cell type.
+%> \ingroup Utilities
+
 function initFromMesh( obj, mesh )
 %initFromMesh - Description
 %

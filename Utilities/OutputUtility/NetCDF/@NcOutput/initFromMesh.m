@@ -1,3 +1,9 @@
+%> @brief Create the NetCDF output file (and the VTK output) from the mesh.
+%>
+%> The dimensions (time, elements, nodes, variables) and the variables
+%> are defined from the mesh, and the file is created on disk.
+%> \ingroup Utilities
+
 function initFromMesh( obj, mesh )
 
 % set vtk output

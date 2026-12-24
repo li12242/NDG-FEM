@@ -1,3 +1,10 @@
+%> @brief Example script showing how to define and write a NetCDF output file.
+%>
+%> It builds the dimensions and variables of a test case, defines the
+%> NetCDF file and writes the total variable through the output-file
+%> factory getOutputFile.
+%> \ingroup Utilities
+
 Nt = 20;
 Nfield = 3;
 Nv = 10;

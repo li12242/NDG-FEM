@@ -1,3 +1,9 @@
+%> @brief Gauss-Legendre nodes and weights on [-1, 1].
+%>
+%> Pure-MATLAB fallback of the zwgl mex extension; the compiled mex
+%> takes precedence when it is available.
+%>
+%> \ingroup Utilities
 function [ z, w ] = zwgl( np )
 %ZWGL Pure-MATLAB fallback of the zwgl mex extension.
 %

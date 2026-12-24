@@ -1,3 +1,10 @@
+%> @brief The 2d Barth-Jespersen slope limiter.
+%>
+%> The limiter evaluates the vertex bounds of the cell means and
+%> rebuilds the troubled cells of every mesh with the Barth-Jespersen
+%> kernel mxBJ2d.
+%>
+%> \ingroup NdgLimiter
 classdef NdgBJ2d < NdgBJAbstract
 
     methods

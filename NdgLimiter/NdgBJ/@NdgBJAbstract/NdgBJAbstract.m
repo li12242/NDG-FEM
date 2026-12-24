@@ -3,6 +3,8 @@
 %> The class assembles the vertex-to-cell connectivity and the edge
 %> weights shared by the Barth-Jespersen limiters, and leaves the
 %> limiter function itself (matLimit) to the concrete subclasses.
+%>
+%> \ingroup NdgLimiter
 % ======================================================================
 %> This class is part of the NDG-FEM software.
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

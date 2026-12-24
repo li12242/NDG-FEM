@@ -1,3 +1,6 @@
+%> @brief Interpolate the result of one output step at the given gauge points.
+%> \ingroup PostProcess
+
 function [ gaugeValue ] = interpolateOutputStepResultToGaugePoint( obj, xg, yg, zg, outputStep )
 Ng = numel( xg );
 gaugeValue = zeros(Ng, obj.Nvar);

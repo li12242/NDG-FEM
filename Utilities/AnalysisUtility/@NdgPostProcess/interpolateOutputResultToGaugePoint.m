@@ -1,3 +1,8 @@
+%> @brief Return the numerical result interpolated at the input gauge points.
+%>
+%> See the detailed description of the interpolation steps below.
+%> \ingroup PostProcess
+
 %> \brief Return interpolation of numerical result at input gauge points.
 %> \details Function `interpolateOutputResultToGaugePoint` interpolate the
 %> numerical results at gauge points with three steps:

@@ -1,3 +1,12 @@
+%> @brief Assemble the node projection, normals and boundary
+%> coordinates of the halo side edges.
+%>
+%> Matches the interpolation nodes of the two sides of every halo face
+%> (the exterior side may live in a different mesh of the union),
+%> computes the outward normal and surface Jacobian, and stores the
+%> coordinates of the boundary nodes.
+%>
+%> \ingroup NdgEdge
 function [ obj ] = assembleNodeProject( obj, mesh )
 %ASSEMBLENODEPROJECT Assemble the vertex-to-node projection of the halo edge
 %   Detailed explanation goes here

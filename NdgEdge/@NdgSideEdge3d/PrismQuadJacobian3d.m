@@ -1,3 +1,7 @@
+%> @brief Compute the outward normal and surface Jacobian on a
+%> quadrilateral face of a quadrilateral prism element.
+%>
+%> \ingroup NdgEdge
 function [ nx, ny, nz, Js ] = PrismQuadJacobian3d( obj, mesh, f1, e1, fid )
     rx = mesh.rx( fid, e1 ); ry = mesh.ry( fid, e1 ); rz = mesh.rz( fid, e1 );
     sx = mesh.sx( fid, e1 ); sy = mesh.sy( fid, e1 ); sz = mesh.sz( fid, e1 );

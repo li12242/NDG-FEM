@@ -1,3 +1,6 @@
+%> @brief Write the time and the physical field of the current step into the NetCDF file.
+%> \ingroup Utilities
+
 function outputResult( obj, time, field )
     % output time
     startInd = obj.outputStep;

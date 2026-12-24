@@ -1,3 +1,10 @@
+%> @brief Gauss-quadrature weak-form advection RHS solver for 2-D meshes.
+%> 
+%> Evaluates the RHS of the advection term with the weak form on 2-D
+%> meshes: the flux is evaluated at the quadrature nodes and only the
+%> numerical surface flux is lifted; the inverse mass matrix closes
+%> the projection onto the solution nodes.
+%> \ingroup NdgPhys
 classdef NdgGaussQuadWeakFormAdvSolver2d < NdgGaussQuadWeakFormSolver & NdgAbstractAdvSolver
     
     methods

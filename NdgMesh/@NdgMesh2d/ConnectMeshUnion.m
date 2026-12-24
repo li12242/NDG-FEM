@@ -1,3 +1,10 @@
+%> @brief Connect the still-free faces of this mesh to the neighbouring meshes of a union.
+%>
+%> The connection routine iterates over every neighbouring mesh and
+%> inherits the previously assembled EToM/EToE/EToF, so unions of more
+%> than two meshes are merged; only the still-free faces are matched.
+%>
+%> \ingroup NdgMesh
 function ConnectMeshUnion( obj, meshId, meshUnion )
 
 obj.ind = meshId;

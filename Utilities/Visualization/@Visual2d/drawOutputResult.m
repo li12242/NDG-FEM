@@ -1,3 +1,6 @@
+%> @brief Draw (or update) the field of one output step read from the output file.
+%> \ingroup Utilities
+
 function drawOutputResult( obj, outputObj, step, fieldId )
     field = outputObj.readOutputResult(step);
     

@@ -1,3 +1,11 @@
+%> @brief Assemble the right-hand side of the coupled 2-D/3-D LSWE.
+%>
+%> Pure-MATLAB kernels build the depth-averaged 2-D PCE (volume and
+%> surface integrals plus the boundary kernel) and the 3-D momentum
+%> equation (volume, side-surface, top/bottom and boundary kernels)
+%> for every mesh union.
+%>
+%> \ingroup SWE
 function matEvaluateRHS( obj, fphys2d, fphys3d )
 %MATEVALUATERHS Assemble the right-hand side of the 3-D SWE
 %   Detailed explanation goes here

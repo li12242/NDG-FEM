@@ -1,3 +1,7 @@
+%> @brief Project the vertex values onto the inner-edge nodes by
+%> linear interpolation along the edge.
+%>
+%> \ingroup NdgEdge
 function [ fnode ] = proj_vert2node( obj, fvert )
 %PROJ_VERT2NODE Project the vertex values onto the inner-edge nodes
 %   Detailed explanation goes here

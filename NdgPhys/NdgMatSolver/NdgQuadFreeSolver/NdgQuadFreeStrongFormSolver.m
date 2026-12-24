@@ -1,3 +1,10 @@
+%> @brief Base class of the quadrature-free strong-form solvers.
+%> 
+%> Assembles and stores the differentiation matrices, the geometric
+%> factors, the Jacobian determinant, the outward normal vectors and
+%> the LIFT matrix of each mesh, which the strong-form solvers use to
+%> evaluate the volume and surface terms.
+%> \ingroup NdgPhys
 classdef NdgQuadFreeStrongFormSolver < handle
     
     properties ( SetAccess = protected )

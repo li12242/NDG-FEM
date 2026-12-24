@@ -1,3 +1,11 @@
+%> @brief Draw the nodal field on the 2-D mesh with trisurf.
+%>
+%> Each element is split into sub-triangles and the field is drawn with
+%> trisurf. The sub-element triangulation is assembled on the first
+%> call and the surface handle is reused (updated) by the later calls,
+%> so the function can also be used for animations.
+%>
+%> \ingroup NdgMesh
 function draw( obj, zvar )
 
 % draw the nodal field on the 2d mesh with trisurf.

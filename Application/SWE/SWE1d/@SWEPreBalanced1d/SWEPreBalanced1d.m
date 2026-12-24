@@ -1,3 +1,10 @@
+%> @brief Pre-balanced 1-D shallow water solver.
+%>
+%> Evaluates the volume flux on the pre-balanced formulation and
+%> adds the corresponding topography source term, so that the
+%> lake-at-rest state is preserved exactly.
+%>
+%> \ingroup SWE
 classdef SWEPreBalanced1d < SWEConventional1d
     
     methods( Hidden )

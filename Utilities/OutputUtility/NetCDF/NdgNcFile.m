@@ -15,15 +15,16 @@ classdef NdgNcFile < handle
     
     methods
         %======================================================================
-        %> @brief Brief description of the function
+        %> @brief Construct an NdgNcFile from a filename, dimensions and
+        %> variables.
+        %> \ingroup Utilities
         %>
-        %> More detailed description.
+        %> The file itself is not created or opened here; the NetCDF file
+        %> on disk is created lazily and opened on demand.
         %>
-        %> @param arg1 First argument
-        %> @param arg2 Second argument
-        %>
-        %> @retval out1 return value for the first output variable
-        %> @retval out2 return value for the second output variable
+        %> @param filename Name of the NetCDF file to manage.
+        %> @param ncdim    Array of NdgNcDim dimensions of the file.
+        %> @param ncvar    Array of NdgNcVar variables of the file.
         %======================================================================
         %> This function is part of the NDGOM software.
         %> @author li12242, Tianjin University, li12242@tju.edu.cn

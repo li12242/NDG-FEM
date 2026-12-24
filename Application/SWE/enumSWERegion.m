@@ -1,3 +1,9 @@
+%> @brief Partially-wet region type enumeration for the SWE.
+%>
+%> Identifies sponge, wet, dry and partially-wet (flood/dam-break)
+%> cells used by the well-balanced wet/dry treatment.
+%>
+%> \ingroup SWE
 classdef enumSWERegion < int8
     %ENUMSWEREGION Partially-wet region identifiers of the SWE
     %   Detailed explanation goes here

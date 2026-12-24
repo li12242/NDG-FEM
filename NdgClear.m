@@ -1,3 +1,9 @@
+%> @brief Remove the NDG-FEM paths and delete all compiled mex files.
+%
+%> The removal is anchored to the repository root, so it can be
+%> invoked from any working directory.
+%>
+%> \ingroup Framework
 function NdgClear
 % NdgClear Remove the NDG-FEM paths and delete all compiled mex files.
 %

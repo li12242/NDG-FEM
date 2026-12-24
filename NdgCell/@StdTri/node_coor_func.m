@@ -1,3 +1,10 @@
+%> @brief Compute the interpolation nodes on the reference triangle.
+%
+%> The warp-and-blend construction places the nodes on an
+%> equilateral triangle, blends and warps every edge towards the LGL
+%> nodes, and maps the resulting coordinates back to (r, s).
+%>
+%> \ingroup NdgCell
 function [Np,r,s,t] = node_coor_func(obj, nOrder)
 % Compute (x,y) nodes in equilateral triangle for polynomial of order
 alpopt = [0.0000 0.0000 1.4152 0.1001 0.2751 0.9800 1.0999 ...

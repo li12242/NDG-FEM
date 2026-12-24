@@ -1,3 +1,6 @@
+%> @brief Write the field of a given step into a legacy (ASCII) VTK unstructured-grid file.
+%> \ingroup Utilities
+
 function outputStepResult( obj, step, field )
 %myFun - Description
 %

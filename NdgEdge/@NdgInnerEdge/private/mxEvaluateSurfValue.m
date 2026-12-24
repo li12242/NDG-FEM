@@ -1,3 +1,10 @@
+%> @brief Gather the two trace values of every inner-edge face node
+%> (pure-MATLAB fallback of the mex extension).
+%>
+%> fM is gathered from the element FToE(1) at its local nodes FToN1
+%> and fP from the element FToE(2) at FToN2 of the nodal field fphys.
+%>
+%> \ingroup NdgEdge
 function [ fM, fP ] = mxEvaluateSurfValue( FToE, FToN1, FToN2, fphys )
 %MXEVALUATESURFVALUE Pure-MATLAB fallback of the mex extension.
 %

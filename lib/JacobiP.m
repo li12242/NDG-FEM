@@ -1,3 +1,9 @@
+%> @brief Evaluate the orthonormal Jacobi polynomial P_n^{(alpha,beta)}.
+%>
+%> Pure-MATLAB fallback of the JacobiP mex extension; the compiled
+%> mex takes precedence when it is available.
+%>
+%> \ingroup Utilities
 function p = JacobiP( r, alpha, beta, n )
 %JACOBIP Pure-MATLAB fallback of the JacobiP mex extension.
 %

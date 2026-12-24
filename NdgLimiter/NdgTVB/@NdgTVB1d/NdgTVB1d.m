@@ -1,3 +1,10 @@
+%> @brief The 1d TVB slope limiter.
+%>
+%> Cells whose boundary-value difference exceeds the TVB threshold
+%> are rebuilt from their cell mean plus the generalized-minmod slope
+%> of the boundary differences and the neighbour cell means.
+%>
+%> \ingroup NdgLimiter
 classdef NdgTVB1d < NdgTVBAbstract
     %NDGTVB1D TVB slope limiter on the 1-D mesh
     %   Detailed explanation goes here

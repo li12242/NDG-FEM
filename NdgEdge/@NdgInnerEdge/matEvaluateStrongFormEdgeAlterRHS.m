@@ -1,3 +1,7 @@
+%> @brief Assemble the alternating-flux strong-form edge RHS of the
+%> inner edges.
+%>
+%> \ingroup NdgEdge
 function [ frhs ] = matEvaluateStrongFormEdgeAlterRHS( obj, fluxM, fluxP )
 
 frhs = mxEvaluateStrongFormEdgeAlterRHS( ...

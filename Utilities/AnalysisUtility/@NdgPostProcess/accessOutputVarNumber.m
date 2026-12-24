@@ -1,3 +1,6 @@
+%> @brief Get the number of variable fields stored in the output files.
+%> \ingroup PostProcess
+
 function [ Nvar ] = accessOutputVarNumber( obj )
 %ACCESSOUTPUTVARNUMBER Number of variables stored in the output file
 %   Detailed explanation goes here

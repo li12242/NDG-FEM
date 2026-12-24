@@ -1,3 +1,9 @@
+%> @brief Extend a 2-D field onto the 3-D prismatic mesh by vertical replication.
+%>
+%> The 2-D nodal field is copied onto every vertical layer of the
+%> extended mesh, giving a 3-D nodal field constant along z.
+%>
+%> \ingroup NdgMesh
 function [ field3d ] = Extend2dField( obj, field2d )
 %EXTEND2DFIELD Extend a 2-D field onto the 3-D prismatic mesh
 %   Detailed explanation goes here

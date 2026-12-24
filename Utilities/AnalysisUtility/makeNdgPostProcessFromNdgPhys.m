@@ -1,3 +1,11 @@
+%> @brief Build an NdgPostProcess object for a finished solver run.
+%>
+%> The mesh union and the output case name of the physical solver are
+%> wrapped so that the recorded NetCDF results can be analysed and
+%> visualized. The solver must have run with the option
+%> 'outputCaseName' set.
+%> \ingroup PostProcess
+
 function [ physPost ] = makeNdgPostProcessFromNdgPhys( phys )
 %MAKE NDGPOSTPROCESSFROMNDGPHYS Build an NdgPostProcess for a solver run.
 %   physPost = makeNdgPostProcessFromNdgPhys( phys ) wraps the mesh union

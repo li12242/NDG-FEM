@@ -1,3 +1,11 @@
+%> @brief Assemble the edge structures of a 2-D mesh union in one call.
+%>
+%> The vertices of the meshes are renumbered into one global numbering
+%> ('disjoint' mode) or checked for consistency with a shared numbering
+%> ('shared' mode), then every mesh is finished with ConnectMeshUnion and
+%> its InnerEdge and BoundaryEdge (see the detailed comment below).
+%>
+%> \ingroup NdgMesh
 function [ meshes ] = assembleUnion( meshes, BCToV, mode )
 %ASSEMBLEUNION Assemble the edge structures of a mesh union in one call.
 %

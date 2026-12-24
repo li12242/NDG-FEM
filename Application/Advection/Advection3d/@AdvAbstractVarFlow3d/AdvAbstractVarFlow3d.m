@@ -1,3 +1,10 @@
+%> @brief Abstract base class for 3-D advection solvers with a variable flow field.
+%>
+%> Stores the traced scalar in field 1 and the variable velocity
+%> components in fields 2-4, and implements the mat* flux, surface
+%> numerical flux (upwind) and Clamped boundary-condition routines
+%> shared by all variable-flow 3-D advection solvers.
+%> \ingroup Advection
 classdef AdvAbstractVarFlow3d < NdgPhysMat
     %ADVABSTRACTVARFLOW3D Abstract 3-D advection solver with a variable flow field
     %   Detailed explanation goes here

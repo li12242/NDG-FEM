@@ -1,3 +1,10 @@
+%> @brief Abstract solver class for the 3-D shallow water equations.
+%>
+%> Declares the wet/dry depth threshold and gravity constants, the
+%> physical/variable field layout, and holds the source-term, numerical
+%> flux and limiter solvers used by concrete 3-D SWE solvers.
+%>
+%> \ingroup SWE
 classdef SWEAbstract3d < handle
     %SWEABSTRACT3D Abstract solver of the 3-D SWE
     %   Detailed explanation goes here

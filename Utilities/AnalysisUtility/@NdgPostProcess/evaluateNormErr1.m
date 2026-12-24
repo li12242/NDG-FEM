@@ -11,6 +11,7 @@
 %> the error are calculated from the formula for each variable field.
 %>
 %> @retval err Vector of the L2 norm error for each variable field.
+%> \ingroup PostProcess
 %======================================================================
 %> This function is part of the NDGOM software.
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

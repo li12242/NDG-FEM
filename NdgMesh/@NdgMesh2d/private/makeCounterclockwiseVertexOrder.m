@@ -1,3 +1,10 @@
+%> @brief Reorder the vertices of each element counterclockwise.
+%>
+%> The vertex order of every element is replaced by the counterclockwise
+%> hull order computed with convhull, so every element has a positive
+%> signed area.
+%>
+%> \ingroup NdgMesh
 function [ EToV ] = makeCounterclockwiseVertexOrder( EToV, vx, vy )
 K = size(EToV, 2);
 for k = 1:K

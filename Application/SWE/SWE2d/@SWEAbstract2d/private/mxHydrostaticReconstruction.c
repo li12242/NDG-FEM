@@ -20,10 +20,12 @@ typedef struct {
 /// \brief Implement the hydraostatic reconstruction
 /// \details Details about the HR method can be found in Hou et. al. (2013)
 void evaluateHydrostaticReconstructValue(
-    const double hmin,                     ///< water depth threshold
-    const int ind,                         ///< index
-    SurfNodeField fM, SurfNodeField fP,    ///< input
-    SurfNodeField fM1, SurfNodeField fP1)  ///< result
+    const double hmin,   ///< water depth threshold
+    const int ind,       ///< index
+    SurfNodeField fM,    ///< input field on the local element
+    SurfNodeField fP,    ///< input field on the adjacent element
+    SurfNodeField fM1,   ///< reconstructed field on the local element
+    SurfNodeField fP1)   ///< reconstructed field on the adjacent element
 //---------------------------------------------------------
 {
   double zstar = max(fM.z[ind], fP.z[ind]);

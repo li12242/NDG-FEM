@@ -1,3 +1,9 @@
+%> @brief Initialize the sub-triangulation used to visualize the 2-D mesh.
+%>
+%> The high-order cells are split into linear sub-cells (triangles),
+%> which are stored in the tri connectivity matrix.
+%> \ingroup Utilities
+
 function obj = InitVisual2d(obj)
 
     % init SEToV

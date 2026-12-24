@@ -1,3 +1,11 @@
+%> @brief Construct the standard cell object of the given type and order.
+%
+%> For the 3-D prism cells the horizontal and the vertical polynomial
+%> orders may differ; the optional third argument gives the vertical
+%> order, which defaults to the isotropic choice Nz = N. The quad
+%> prism is not implemented yet and raises an error instead.
+%>
+%> \ingroup NdgCell
 function [ stdCell ] = getStdCell( N, type, Nz )
 %GETSTDCELL Construct the standard cell object of the given type and order.
 %

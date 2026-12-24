@@ -1,3 +1,11 @@
+%> @brief 1-D shallow water solver with the well-balanced wet/dry treatment.
+%>
+%> Extends the pre-balanced 1-D model with the wet/dry state
+%> classification of Li (2018), labelling every element as wet, dry,
+%> partially wet dam-break or partially wet flood, and re-applies
+%> the wet/dry update in the post-process of each stage.
+%>
+%> \ingroup SWE
 classdef SWEWD1d < SWEPreBalanced1d
     
     methods

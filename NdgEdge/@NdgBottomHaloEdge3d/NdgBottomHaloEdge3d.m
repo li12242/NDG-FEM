@@ -1,3 +1,9 @@
+%> @brief Halo edge on the bottom surface of the 3-D mesh.
+%>
+%> Represents the exterior faces on the lowermost layer of the vertical
+%> mesh, storing their boundary condition type.
+%>
+%> \ingroup NdgEdge
 classdef NdgBottomHaloEdge3d < NdgBottomInnerEdge3d
     %NDGBOTTOMHALOEDGE3D Halo edge on the bottom surface of the 3-D mesh
     %   Detailed explanation goes here

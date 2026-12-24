@@ -1,3 +1,11 @@
+%> @brief Assign the boundary-condition type of each halo edge from
+%> the BCToV vertex list.
+%>
+%> Matches the two vertices of every boundary edge against the
+%> boundary-condition vertex pairs and stores the resulting type as an
+%> enumBoundaryCondition array.
+%>
+%> \ingroup NdgEdge
 function [ obj ] = assembleBoundaryConnection( obj, BCToV )
 %ASSEMBLEBOUNDARYCONNECTION Assemble the connection of the boundary faces and vertices
 %   Detailed explanation goes here

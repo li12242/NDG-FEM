@@ -1,3 +1,11 @@
+%> @brief Two-dimensional mesh object for a single type of 2-D elements.
+%>
+%> The mesh contains only one type of elements (triangle or
+%> quadrilateral) and provides several input methods to create the
+%> object; the edge-node connection and the drawing caches are filled
+%> on demand.
+%>
+%> \ingroup NdgMesh
 %> Create the 2d mesh object. The object is inherited from the mesh
 %> object and has special treatment for the 2d elements (triangle and
 %> quadrilateral). The mesh object contains only one type of elements,

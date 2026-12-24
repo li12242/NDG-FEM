@@ -1,3 +1,10 @@
+%> @brief Boundary kernel of the 2-D PCE equation of the LSWE.
+%>
+%> The open-channel default: the external field clamps the trace on
+%> the Clamped faces and a reflecting wall on the SlipWall faces. A
+%> closed channel overrides this kernel with its own variant.
+%>
+%> \ingroup SWE
 function frhs2d = EvaluatePCE2d_BoundaryKernel( obj, edge, fphys2d, fext2d )
 %EVALUATEPCE2D_BOUNDARYKERNEL Boundary kernel on the 2-D PCE surface
 %

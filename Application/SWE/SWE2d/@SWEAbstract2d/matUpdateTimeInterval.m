@@ -1,4 +1,5 @@
-%> \brief determine the time interval
+%> @brief determine the time interval
+%> \ingroup SWE
 function [ dt ] = matUpdateTimeInterval( obj, fphys )
 dt = nan;
 for m = 1:obj.Nmesh

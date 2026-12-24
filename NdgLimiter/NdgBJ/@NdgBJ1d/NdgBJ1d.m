@@ -5,6 +5,8 @@
 %> calling matLimit would fail with a missing-method error. Fail with
 %> an explicit message instead, so that the unsupported usage is
 %> reported as such.
+%>
+%> \ingroup NdgLimiter
 % ======================================================================
 %> This class is part of the NDG-FEM software.
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

@@ -1,3 +1,9 @@
+%> @brief Evaluate the derivative of the orthonormal Jacobi polynomial.
+%>
+%> Pure-MATLAB fallback of the GradJacobiP mex extension; the
+%> compiled mex takes precedence when it is available.
+%>
+%> \ingroup Utilities
 function dp = GradJacobiP( r, alpha, beta, n )
 %GRADJACOBIP Pure-MATLAB fallback of the GradJacobiP mex extension.
 %

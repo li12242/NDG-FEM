@@ -1,6 +1,7 @@
 /**
- * \file Evaluate Lax–Friedrichs numerical flux function
- * \details
+ * @file mxEvaluate.c
+ * @brief Lax–Friedrichs numerical flux function.
+ * @details
  * For more details, please see Giraldo et al. (2002).
  *
  * [1] Giraldo FX, Hesthaven JS, Warburton T. Nodal High-Order Discontinuous

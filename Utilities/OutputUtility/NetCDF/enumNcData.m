@@ -1,3 +1,6 @@
+%> @brief Enumeration of the NetCDF external data types.
+%> \ingroup Utilities
+
 classdef enumNcData < int8
     
     enumeration

@@ -1,3 +1,10 @@
+%> @brief The abstract TVB limiter with the generalized minmod function.
+%>
+%> The class stores the TVB parameter M and provides the integral
+%> means of the field and of its neighbour cells, together with the
+%> generalized minmod function shared by the TVB limiters.
+%>
+%> \ingroup NdgLimiter
 classdef NdgTVBAbstract < NdgAbstractLimiter
     %NDGTVBABSTRACT Abstract TVB limiter with the generalized minmod function
     %   Detailed explanation goes here

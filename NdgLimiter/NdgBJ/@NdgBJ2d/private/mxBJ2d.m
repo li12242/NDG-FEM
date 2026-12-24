@@ -1,3 +1,11 @@
+%> @brief Pure-MATLAB fallback of the 2d Barth-Jespersen mex kernel.
+%>
+%> Cells whose vertex-node values exceed the local vertex bounds are
+%> rebuilt from their cell mean plus a scaled Green-Gauss gradient,
+%> with the scale alpha from Kuzmin (2010), Eq. (16), exactly as the
+%> compiled mex kernel does.
+%>
+%> \ingroup NdgLimiter
 function flimit = mxBJ2d( f_Q, x, y, f_mean, xc, yc, area, v_min, ...
     v_max, fmask, EToV, ws )
 %MXBJ2D Pure-MATLAB fallback of the mex extension.

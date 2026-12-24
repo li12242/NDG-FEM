@@ -1,3 +1,10 @@
+%> @brief March the physical field with the 5-stage 4th-order Runge-Kutta scheme.
+%> 
+%> Runs the temporal loop from "startTime" to "finalTime": each step
+%> performs five RK stages with the low-storage RK45 coefficients,
+%> applies the limiter and the post function, and reports the
+%> progress through an optional progress bar.
+%> \ingroup NdgPhys
 function matEvaluateRK45( obj )
 
 Nmesh = obj.Nmesh;

@@ -1,3 +1,6 @@
+%> @brief Enumeration of the VTK cell types.
+%> \ingroup Utilities
+
 classdef enumVtkCell < int8
     
     enumeration

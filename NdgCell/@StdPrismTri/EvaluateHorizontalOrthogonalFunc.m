@@ -1,3 +1,10 @@
+%> @brief Evaluate the horizontal orthogonal polynomial of the prism basis.
+%
+%> The global basis index is mapped to the index of the triangular
+%> basis, whose orthonormal (Koornwinder) polynomial is evaluated at
+%> (r, s).
+%>
+%> \ingroup NdgCell
 function [ f ] = EvaluateHorizontalOrthogonalFunc( obj, N1, td, r, s )
 
 td1 = mod( td - 1, obj.Nph ) + 1;

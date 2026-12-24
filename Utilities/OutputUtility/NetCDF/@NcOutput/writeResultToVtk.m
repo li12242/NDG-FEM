@@ -1,3 +1,6 @@
+%> @brief Write a given field of one output step to a VTK file.
+%> \ingroup Utilities
+
 function writeResultToVtk(obj, step, field)
 %myFun - Description
 %

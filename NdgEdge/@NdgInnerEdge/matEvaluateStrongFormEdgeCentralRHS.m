@@ -1,3 +1,7 @@
+%> @brief Assemble the central-flux strong-form edge RHS of the inner
+%> edges.
+%>
+%> \ingroup NdgEdge
 function [ frhs ] = matEvaluateStrongFormEdgeCentralRHS( obj, fluxM, fluxP )
 
 frhs = mxEvaluateStrongFormEdgeCentralRHS( ...

@@ -1,3 +1,9 @@
+%> @brief Allocate the 2-D/3-D field arrays and initialize the output.
+%>
+%> Registers the mesh unions, allocates the frhs/fext arrays on the
+%> 2-D and 3-D meshes, and sets up the NetCDF output file.
+%>
+%> \ingroup SWE
 function initPhysFromOptions( obj, mesh2d, mesh3d )
 
     % set mesh object

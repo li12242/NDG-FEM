@@ -1,3 +1,10 @@
+%> @brief Draw the horizontal slices of a 3-D nodal field, one layer per figure.
+%>
+%> The patch handles of the slices are created on the first call and
+%> updated (reused) by the later calls, so the function can also be
+%> used for animations.
+%>
+%> \ingroup NdgMesh
 function drawHorizonSlice( obj, nodeField3d )
 
 Nhp = obj.mesh2d.cell.Np;

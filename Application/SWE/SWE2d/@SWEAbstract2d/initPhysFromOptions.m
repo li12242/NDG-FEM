@@ -1,3 +1,11 @@
+%> @brief Initialize the 2-D SWE solver from the configuration options.
+%>
+%> Calls the superclass initializer, updates the wet/dry states,
+%> precomputes the bed-slope gradient and builds the Coriolis,
+%> friction, wind, numerical-flux and limiter solvers from the
+%> options.
+%>
+%> \ingroup SWE
 function initPhysFromOptions( obj, mesh )
 
 % call the superclass methods

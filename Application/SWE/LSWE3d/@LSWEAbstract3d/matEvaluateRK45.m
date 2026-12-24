@@ -1,3 +1,11 @@
+%> @brief March the coupled 2-D/3-D LSWE in time with a 5-stage RK scheme.
+%>
+%> Each stage re-evaluates the external field and the right-hand
+%> side, updates the depth and the horizontal velocity fields, and
+%> recovers the vertical velocity; the solution is dumped at the
+%> output time intervals.
+%>
+%> \ingroup SWE
 function matEvaluateRK45( obj )
 
 Nmesh = obj.Nmesh;

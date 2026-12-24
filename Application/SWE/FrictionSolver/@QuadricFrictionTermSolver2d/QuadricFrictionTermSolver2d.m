@@ -1,3 +1,10 @@
+%> @brief Quadratic-drag bottom friction solver for the 2-D SWE.
+%>
+%> The evaluateFrictionTermRHS method subtracts g*r^2*|q|/h^(1/3)
+%> times each discharge from the momentum right-hand side on the wet
+%> cells, i.e. a drag proportional to the squared velocity.
+%>
+%> \ingroup SWE
 classdef QuadricFrictionTermSolver2d < AbstractFrictionTermSolver
     
     properties

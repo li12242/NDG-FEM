@@ -1,3 +1,11 @@
+%> @brief Assemble the strong-form RHS of the halo (exterior boundary)
+%> edges on the local side (pure-MATLAB fallback of the mex extension).
+%>
+%> The jump (fluxM - fluxS) is lifted through the face mass matrix Mb,
+%> weighted by the face Jacobian Js and scattered back onto the face
+%> nodes of the local element only.
+%>
+%> \ingroup NdgEdge
 function frhs = mxEvaluateStrongFormEdgeRHS( invM, Mb, FToE, FToN1, ...
     Js, J, fluxM, fluxS )
 %MXEVALUATESTRONGFORMEDGERHS Pure-MATLAB fallback of the mex extension.

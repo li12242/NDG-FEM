@@ -5,9 +5,10 @@
 %>
 %> @param Mx number of elements on x axis;
 %> @param My number of elements on y axis;
-%> @param face_type boundary types for north, sourth, west, east boundaries;
+%> @param bcType boundary types for north, sourth, west, east boundaries;
 %>
 %> @retval BCToV boundary types and the index of vertices on edges
+%> \ingroup MeshUtility
 %======================================================================
 %> This function is part of the NDGOM software. 
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

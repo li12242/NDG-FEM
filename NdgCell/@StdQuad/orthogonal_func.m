@@ -1,3 +1,10 @@
+%> @brief Evaluate the ind-th orthogonal basis function of the reference square.
+%
+%> The tensor-product basis is the product of two Legendre (Jacobi)
+%> polynomials in r and s, using the j-major ordering that matches
+%> the reference data and the cut-off filter.
+%>
+%> \ingroup NdgCell
 function [ fval ] = orthogonal_func(obj, N, ind, r, s, t)
 
 % j-major basis ordering (second index varies fastest), which matches the

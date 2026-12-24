@@ -1,3 +1,9 @@
+%> @brief Create the slope limiter from the options.
+%> 
+%> Builds the limiter requested by the "limiterType" option for the
+%> mesh dimension of the solver (1-D: None, TVB, BJ; 2-D: None, Vert,
+%> BJ; 3-D: None), and returns the non-limiter by default.
+%> \ingroup NdgPhys
 function [ limiter ] = initSlopeLimiter( physMat )
 %INITSLOPELIMITER Create the slope limiter from the options
 %

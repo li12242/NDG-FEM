@@ -1,3 +1,11 @@
+%> @brief 2-D shallow water solver with the well-balanced wet/dry treatment.
+%>
+%> Extends the pre-balanced 2-D model with the wet/dry state
+%> classification of Li (2018) and a post-process that zeroes the
+%> higher-order modes of the depth and discharge in the partially
+%> wet and dry cells.
+%>
+%> \ingroup SWE
 classdef SWEWDPreBalanced2d < SWEPreBalanced2d
     
     methods( Hidden )

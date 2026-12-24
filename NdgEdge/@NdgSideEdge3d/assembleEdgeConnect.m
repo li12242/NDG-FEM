@@ -1,3 +1,10 @@
+%> @brief Assemble the edge connectivity of the vertical side faces
+%> from the 2-D inner edges.
+%>
+%> Extrudes every 2-D inner edge through the Nz vertical layers of the
+%> 3-D mesh and fills FToE, FToF, FToM and FToV of the edge object.
+%>
+%> \ingroup NdgEdge
 function obj = assembleEdgeConnect( obj, mesh )
 
 edge2d = mesh.mesh2d.InnerEdge;

@@ -1,3 +1,10 @@
+%> @brief Create the advection and diffusion solvers from the options.
+%> 
+%> Selects the advection solver for the mesh dimension according to
+%> the "integralType" (quadrature-free or Gauss quadrature) and
+%> "equationType" (strong or weak) options, and returns the null
+%> viscosity solver as the diffusion solver.
+%> \ingroup NdgPhys
 function [ adv, vis ] = initSolver( physMat )
 %INITSOLVER Create the advection and diffusion solvers from the options
 %   Detailed explanation goes here

@@ -1,3 +1,9 @@
+%> @brief Initialize the VTK points and cell connectivity from the 3-D mesh.
+%>
+%> The high-order prism cells are split into linear sub-cells according
+%> to the standard-cell type.
+%> \ingroup Utilities
+
 function initFromMesh( obj, mesh )
     %initFromMesh - Description
     %

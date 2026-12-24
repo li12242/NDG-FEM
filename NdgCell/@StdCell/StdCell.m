@@ -11,6 +11,7 @@
 %>  tri = StdTri(2); % the maximum degree of the basis polynomial is 2.
 %> @endcode
 %>
+%> \ingroup NdgCell
 % ======================================================================
 %> The public interface of StdCell includes:
 %> @code
@@ -139,12 +140,17 @@ classdef StdCell < handle
             [ obj.Fmask ] = obj.assembleFacialNodeIndex();
         end
         
-        %> @brief Evaluate all the nodal basis function values at points
-        %> @param[in] obj The StdCell class
-        %> @param[in] r,s,t The node coordinate
-        %> @param[out] func The basis function values at points
+        
         [ func ] = nodal_func(obj, r, s, t);
         
+        %> @brief Evaluate the r-, s- and t-derivatives of the ind-th
+        %> orthogonal basis function at the given points.
+        %> @param[in] obj The StdCell class
+        %> @param[in] ind The index of the orthogonal basis function
+        %> @param[in] r,s,t The node coordinates
+        %> @retval dfr The r-derivative of the basis function at the points
+        %> @retval dfs The s-derivative of the basis function at the points
+        %> @retval dft The t-derivative of the basis function at the points
         function [ dfr, dfs, dft ] = orthogonal_derivative_func(obj, ind, r, s, t)
             [ dfr, dfs, dft ] = obj.derivative_orthogonal_func( obj.N, ind, r, s, t );
         end

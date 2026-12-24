@@ -1,3 +1,10 @@
+%> @brief Compute the quadrature nodes and weights of the reference triangle.
+%
+%> A tensor-product Gaussian rule on the collapsed square (triquad,
+%> written by Greg von Winckel) provides the (rq, sq) nodes and the
+%> wq weights.
+%>
+%> \ingroup NdgCell
 function [Nq, rq, sq, tq, wq] = quad_coor_func( obj, N )
 % third party function, see references
 qOrd = N+1;

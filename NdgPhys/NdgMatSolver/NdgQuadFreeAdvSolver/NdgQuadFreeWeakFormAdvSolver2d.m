@@ -1,3 +1,9 @@
+%> @brief Quadrature-free weak-form advection RHS solver for 2-D meshes.
+%> 
+%> Evaluates the RHS of the advection term with the weak form on 2-D
+%> meshes: the geometric factors act on the field values before the
+%> mass matrix, and only the numerical surface flux is lifted.
+%> \ingroup NdgPhys
 classdef NdgQuadFreeWeakFormAdvSolver2d < NdgQuadFreeWeakFormSolver & ...
         NdgAbstractAdvSolver
     

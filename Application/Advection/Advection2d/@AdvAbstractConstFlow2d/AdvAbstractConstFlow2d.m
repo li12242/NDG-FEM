@@ -1,3 +1,9 @@
+%> @brief Abstract base class for 2-D advection solvers with a constant flow field.
+%>
+%> Advection of a scalar by the constant velocity (u0, v0) declared by
+%> concrete subclasses, with upwind surface numerical flux, edge- and
+%> mesh-based surface values, and Clamped boundary handling.
+%> \ingroup Advection
 classdef AdvAbstractConstFlow2d < NdgPhysMat
     
     properties( Constant )

@@ -1,3 +1,9 @@
+%> @brief Surface-elevation limiter of the 1-D SWE.
+%>
+%> The surface elevation is limited first and the water depth is
+%> backed out from it, then the discharge hu is limited.
+%>
+%> \ingroup SWE
 classdef SWEElevationLimiter1d
     %SWEELEVATIONLIMITER1D Limit the surface elevation and back out the depth
     %   Detailed explanation goes here

@@ -18,11 +18,14 @@
 %> The result preserves the number of field dimensions of the input:
 %> a 2d input (Nfp x Ne) yields a 2d output (TNfp x K).
 %>
+%> @param[in] obj The NdgMesh2d object
 %> @param[in] edgeVal Boundary values in the boundary-edge order,
 %>                   Nfp x Ne [x Nfield]
 %> @param[in] bcType Boundary condition type of the faces to fill
 %> @retval val      Boundary values in the mesh face layout,
 %>                  TNfp x K [x Nfield], zero except on those faces
+%>
+%> \ingroup NdgMesh
 %======================================================================
 %> This function is part of the NDG-FEM software.
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

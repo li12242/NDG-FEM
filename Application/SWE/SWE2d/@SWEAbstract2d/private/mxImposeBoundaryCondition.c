@@ -106,15 +106,23 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[]) {
 }
 
 /** \brief Impose boundary condition to the next node */
-void imposeBoundaryCondition(const double gra,  ///< gravity acceleration
-                             NdgEdgeType type,  ///< boundary node type
-                             const double nx,   ///< outward normal vector
-                             const double ny,   ///< outward normal vector
-                             const double hM, const double huM,
-                             const double hvM, const double zM, const double hE,
-                             const double huE, const double hvE,
-                             const double zE, double *hP, double *huP,
-                             double *hvP, double *zP) {
+void imposeBoundaryCondition(const double gra,   ///< gravity acceleration
+                             NdgEdgeType type,   ///< boundary node type
+                             const double nx,    ///< outward normal vector
+                             const double ny,    ///< outward normal vector
+                             const double hM,    ///< water depth at local node
+                             const double huM,   ///< x-flux at local node
+                             const double hvM,   ///< y-flux at local node
+                             const double zM,    ///< bottom elevation at local node
+                             const double hE,    ///< water depth at exterior node
+                             const double huE,   ///< x-flux at exterior node
+                             const double hvE,   ///< y-flux at exterior node
+                             const double zE,    ///< bottom elevation at exterior node
+                             double *hP,         ///< imposed water depth
+                             double *huP,        ///< imposed x-flux
+                             double *hvP,        ///< imposed y-flux
+                             double *zP)        ///< imposed bottom elevation
+{
   // assign the local node values
   *zP = zM;
 

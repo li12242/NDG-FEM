@@ -1,3 +1,11 @@
+%> @brief Ad-hoc check that the paired surface nodes of the halo
+%> edges coincide geometrically.
+%>
+%> Builds the halo edges of a hybrid 2-D advection mesh union and
+%> prints the coordinate differences of the paired nodes, which should
+%> vanish up to round-off.
+%>
+%> \ingroup NdgEdge
 adv = AdvRotationHybridMesh2d( 1 );
 mesh = adv.meshUnion;
 edge1 = NdgHaloEdge2d( mesh, 1 );

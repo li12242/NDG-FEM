@@ -1,3 +1,10 @@
+%> @brief The 2d vertex-based slope limiter.
+%>
+%> The limiter evaluates the vertex averages of the cell means and
+%> rebuilds the troubled cells of every mesh with the vertex slope
+%> limiter kernel mxVertLimit2d.
+%>
+%> \ingroup NdgLimiter
 classdef NdgVertLimiter2d < NdgVertLimiter
     
     methods

@@ -1,3 +1,6 @@
+%> @brief Draw the output results as an animation and save it to an AVI video.
+%> \ingroup PostProcess
+
 function drawAnimation( obj, fildId, frameRate, videoName )
 
 video = VideoWriter( [videoName, '.avi'] );

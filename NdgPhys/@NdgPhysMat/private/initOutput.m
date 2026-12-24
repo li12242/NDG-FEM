@@ -1,3 +1,10 @@
+%> @brief Create the output object of each mesh from the options.
+%> 
+%> Reads the "outputTimeInterval", "outputCaseName" and
+%> "outputType" options to build the NetCDF or VTK output object of
+%> every mesh, and guards the existing output of a previous run
+%> against a silent overwrite.
+%> \ingroup NdgPhys
 function [ outputObj ] = initOutput( physMat, mesh )
 %INITOUTPUT Create the output object of each mesh
 %   Detailed explanation goes here

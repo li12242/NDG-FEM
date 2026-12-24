@@ -4,6 +4,8 @@
 %> counts, the vertex stratification and the horizontal node
 %> coordinates) and the inverse property of the 2d-3d field transfers
 %> Extend2dField / VerticalColumnIntegralField.
+%>
+%> \ingroup NdgMesh
 % ======================================================================
 %> This class is part of the NDG-FEM software.
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

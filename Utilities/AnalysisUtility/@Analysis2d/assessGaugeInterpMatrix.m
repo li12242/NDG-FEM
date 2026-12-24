@@ -1,3 +1,9 @@
+%> @brief Build the interpolation matrix of the nodal functions at each gauge point.
+%>
+%> The local coordinates of the gauge point are obtained from the area
+%> coordinates inside its containing cell.
+%> \ingroup PostProcess
+
 function [ Vg ] = assessGaugeInterpMatrix( obj )
     Vg = cell(obj.Ng, 1);
 

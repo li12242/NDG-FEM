@@ -1,3 +1,10 @@
+%> @brief Quadrature-free strong-form advection RHS solver for 2-D meshes.
+%> 
+%> Evaluates the RHS of the advection term with the strong form on
+%> 2-D meshes: the surface flux correction of the inner and boundary
+%> edges is added to the volume term built from the geometric factors
+%> and the differentiation matrices of each mesh.
+%> \ingroup NdgPhys
 classdef NdgQuadFreeStrongFormAdvSolver2d < NdgQuadFreeStrongFormSolver & ...
         NdgAbstractAdvSolver
     

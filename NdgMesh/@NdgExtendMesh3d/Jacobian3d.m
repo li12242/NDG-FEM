@@ -1,3 +1,10 @@
+%> @brief Assemble the 3-D Jacobian and the inverse geometric factors.
+%>
+%> The Jacobian J, the vertical metric Jz and the inverse derivatives
+%> (rx, sx, tx, ..., tz) of the geometric map are assembled on every
+%> node of the extended mesh.
+%>
+%> \ingroup NdgMesh
 function obj = Jacobian3d(obj, cell)
 
 xr = cell.Dr * obj.x; xs = cell.Ds * obj.x; xt = cell.Dt * obj.x;

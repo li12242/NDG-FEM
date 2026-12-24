@@ -9,8 +9,10 @@
 %>     pos = makeNdgPostProcessFromNdgPhys(adv);
 %>     err2 = pos.evaluateNormErr2(adv.fphys, fexact);
 %>
+%> @param[in] obj The solver object
 %> @param[in] time Physical time of the exact solution
 %> @retval fexact Exact solution on the nodes of each mesh (cell array)
+%> \ingroup Advection
 %======================================================================
 %> This function is part of the NDG-FEM software.
 %> @author li12242, Tianjin University, li12242@tju.edu.cn

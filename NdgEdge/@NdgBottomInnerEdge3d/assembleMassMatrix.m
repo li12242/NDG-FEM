@@ -1,3 +1,7 @@
+%> @brief Assemble the mass matrix of the bottom-surface inner edges
+%> from the 2-D standard element.
+%>
+%> \ingroup NdgEdge
 function obj = assembleMassMatrix( obj, N, Nz )
     
     if ( obj.mesh.cell.type == enumStdCell.PrismTri )

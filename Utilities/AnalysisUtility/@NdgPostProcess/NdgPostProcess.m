@@ -1,3 +1,10 @@
+%> @brief Post-process class for the analysis of the NetCDF output results.
+%>
+%> It opens the output files of every mesh of the mesh union and
+%> provides norm-error evaluation, gauge-point interpolation and
+%> drawing of the recorded results.
+%> \ingroup PostProcess
+
 classdef NdgPostProcess < handle
     
     properties
@@ -41,8 +48,13 @@ classdef NdgPostProcess < handle
         %======================================================================
         %> \brief draw output physical field
         %>
-        %> More detailed description.
+        %> Redraw the selected physical field of every output step with
+        %> the given time interval, reusing the figure handles after the
+        %> first draw.
         %>
+        %> \param obj The NdgPostProcess object
+        %> \param delta Time interval between two drawn output steps
+        %> \param fieldId Index of the drawn field in the output variables
         %> \param physField external field
         %======================================================================
         function drawResult( obj, delta, fieldId, physField )

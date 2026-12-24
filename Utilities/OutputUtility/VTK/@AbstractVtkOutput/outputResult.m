@@ -1,3 +1,6 @@
+%> @brief Write the current result through outputStepResult and increase the output step counter.
+%> \ingroup Utilities
+
 function outputResult(obj, time, field)
 %outputResult - Description
 %

@@ -1,3 +1,4 @@
+%> \ingroup NdgCell
 classdef StdPrismQuad < handle
     
     properties ( Constant )
@@ -114,7 +115,7 @@ classdef StdPrismQuad < handle
         %> @param[in] r The node coordinate
         %> @param[in] s The node coordinate
         %> @param[in] t The node coordinate
-        %> @param[out] func The basis function values at points
+        %> @retval func The basis function values at points
         function [ func ] = nodal_func(obj, r, s, t)
             func = zeros(numel(r), obj.Np);
             for n = 1:obj.Np

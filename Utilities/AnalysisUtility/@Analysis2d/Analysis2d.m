@@ -1,3 +1,6 @@
+%> @brief Gauge-point analysis class for the 2-D meshes.
+%> \ingroup PostProcess
+
 classdef Analysis2d < AbstractAnalysis
     properties (SetAccess = protected)
         
