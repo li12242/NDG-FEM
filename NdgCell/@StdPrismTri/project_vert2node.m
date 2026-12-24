@@ -1,5 +1,5 @@
 function [ node_val ] = project_vert2node( obj, vert_val )
-%PROJECT_VERT2NODE Summary of this function goes here
+%PROJECT_VERT2NODE Project the vertex values onto the nodal points
 %   Detailed explanation goes here
 
 t1 = 0.5*( (1-obj.t)*vert_val(1,:) + (1+obj.t)*vert_val(4,:) );

@@ -1,5 +1,5 @@
 classdef NdgBottomHaloEdge3d < NdgBottomInnerEdge3d
-    %NDGBOTTOMHALOEDGE3D Summary of this class goes here
+    %NDGBOTTOMHALOEDGE3D Halo edge on the bottom surface of the 3-D mesh
     %   Detailed explanation goes here
     
     properties ( SetAccess = protected )

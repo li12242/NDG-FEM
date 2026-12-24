@@ -1,5 +1,5 @@
 function [ field2d ] = VerticalColumnIntegralField( obj, field3d )
-%VERTICALINTEGRALFIELD Summary of this function goes here
+%VERTICALCOLUMNINTEGRALFIELD Integrate a 3-D field over each vertical column
 %   Detailed explanation goes here
 
 Np2 = obj.mesh2d.cell.Np;

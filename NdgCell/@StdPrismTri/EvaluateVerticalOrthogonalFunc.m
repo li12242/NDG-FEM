@@ -1,5 +1,5 @@
 function [ f ] = EvaluateVerticalOrthogonalFunc( obj, td, t )
-%EVALUATEVERTICALORTHOGONALFUNC Summary of this function goes here
+%EVALUATEVERTICALORTHOGONALFUNC Evaluate the vertical orthogonal polynomial
 %   Detailed explanation goes here
 
 td2 = ceil( td / obj.Nph );

@@ -1,5 +1,5 @@
 function [ field3d ] = Extend2dField( obj, field2d )
-%EXTEND2DFIELD Summary of this function goes here
+%EXTEND2DFIELD Extend a 2-D field onto the 3-D prismatic mesh
 %   Detailed explanation goes here
 
 K2d = obj.mesh2d.K;

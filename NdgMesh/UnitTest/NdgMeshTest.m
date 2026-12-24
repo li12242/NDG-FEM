@@ -6,7 +6,7 @@
 %> @author li12242, Tianjin University, li12242@tju.edu.cn
 % ======================================================================
 classdef NdgMeshTest < matlab.unittest.TestCase
-    %UMESHTEST Summary of this class goes here
+    %NDGMESHTEST Unit tests of the mesh objects
     %   Detailed explanation goes here
     
     properties(MethodSetupParameter)

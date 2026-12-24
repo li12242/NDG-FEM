@@ -1,5 +1,5 @@
 function matUpdateOutputResult( obj, time, fphys2d, fphys3d )
-%MATUPDATEOUTPUTRESULT Summary of this function goes here
+%MATUPDATEOUTPUTRESULT Store the current 2-D and 3-D results
 %   Detailed explanation goes here
 
 for m = obj.Nmesh

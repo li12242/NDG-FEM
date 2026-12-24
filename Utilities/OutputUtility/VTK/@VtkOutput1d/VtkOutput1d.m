@@ -1,5 +1,5 @@
 classdef VtkOutput1d < AbstractVtkOutput
-    %VTKOUTPUT1D Summary of this class goes here
+    %VTKOUTPUT1D VTK output of the 1-D solver
     %   Detailed explanation goes here
     
     methods (Access = public)

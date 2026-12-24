@@ -1,5 +1,5 @@
 function [ obj ] = assembleNodeProject( obj, mesh )
-%ASSEMBLENODEPROJECT Summary of this function goes here
+%ASSEMBLENODEPROJECT Assemble the vertex-to-node projection of the halo edge
 %   Detailed explanation goes here
 
 mesh1 = obj.mesh;

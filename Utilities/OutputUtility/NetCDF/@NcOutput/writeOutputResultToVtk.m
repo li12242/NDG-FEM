@@ -1,5 +1,5 @@
 function writeOutputResultToVtk( obj, step, fieldId )
-%WRITEOUTPUTRESULTTOVTK Summary of this function goes here
+%WRITEOUTPUTRESULTTOVTK Write one output step into a VTK file
 %   Detailed explanation goes here
 
 field = obj.readOutputResult( step );

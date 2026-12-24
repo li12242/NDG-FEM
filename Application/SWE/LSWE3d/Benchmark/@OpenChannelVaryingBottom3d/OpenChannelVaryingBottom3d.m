@@ -1,5 +1,5 @@
 classdef OpenChannelVaryingBottom3d < LSWEAbstract3d
-    %OPENCHANNELVARYINGBOTTOM Summary of this class goes here
+    %OPENCHANNELVARYINGBOTTOM3D Open-channel benchmark with a varying bottom
     %   Detailed explanation goes here
     
     properties ( Constant )

@@ -1,5 +1,5 @@
 function DrawSurfEta( obj )
-%DRAWSURFETA Summary of this function goes here
+%DRAWSURFETA Draw the surface plot of the elevation
 %   Detailed explanation goes here
 
 time = [0.12, 0.24, 0.36, 0.48, 0.6];

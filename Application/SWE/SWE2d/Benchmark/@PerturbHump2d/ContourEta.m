@@ -1,5 +1,5 @@
 function ContourEta( obj )
-%CONTOURETA Summary of this function goes here
+%CONTOURETA Draw the contours of the surface elevation
 %   Detailed explanation goes here
 
 time = [0.12, 0.24, 0.36, 0.48, 0.6];

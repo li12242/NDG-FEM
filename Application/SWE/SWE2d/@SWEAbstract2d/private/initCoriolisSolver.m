@@ -1,5 +1,5 @@
 function [ coriolisSolver ] = initCoriolisSolver( obj )
-%INITCORIOLISSOLVER Summary of this function goes here
+%INITCORIOLISSOLVER Build the Coriolis solver from the options
 %   Detailed explanation goes here
 
 if obj.option.isKey('CoriolisType') % the option exist

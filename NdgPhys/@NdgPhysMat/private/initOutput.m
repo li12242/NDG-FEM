@@ -1,5 +1,5 @@
 function [ outputObj ] = initOutput( physMat, mesh )
-%INITOUTPUTFILE Summary of this function goes here
+%INITOUTPUT Create the output object of each mesh
 %   Detailed explanation goes here
 
 if physMat.option.isKey('outputTimeInterval')

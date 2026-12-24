@@ -1,5 +1,5 @@
 classdef SWEElevationLimiter1d
-    %SWEELEVATIONLIMITER1D Summary of this class goes here
+    %SWEELEVATIONLIMITER1D Limit the surface elevation and back out the depth
     %   Detailed explanation goes here
     
     methods

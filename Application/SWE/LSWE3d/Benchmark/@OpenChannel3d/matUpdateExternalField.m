@@ -1,5 +1,5 @@
 function matUpdateExternalField( obj, time, fphys2d, fphys3d )
-%MATUPDATEEXTERNALFIELD Summary of this function goes here
+%MATUPDATEEXTERNALFIELD Update the external field of the open channel
 %   Detailed explanation goes here
 
 eta = obj.a * cos( obj.omega * time );

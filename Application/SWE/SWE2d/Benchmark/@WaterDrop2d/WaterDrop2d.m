@@ -1,5 +1,5 @@
 classdef WaterDrop2d < SWEPreBalanced2d
-    %WATERDROP2D Summary of this class goes here
+    %WATERDROP2D Water-drop benchmark of the 2-D SWE
     %   Detailed explanation goes here
     
     properties(Constant)

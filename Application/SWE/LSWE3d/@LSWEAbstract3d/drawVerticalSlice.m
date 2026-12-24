@@ -1,5 +1,5 @@
 function drawVerticalSlice( obj, cellId_2, nodeId_2, field3d )
-%DRAWVERTICALSLICE Summary of this function goes here
+%DRAWVERTICALSLICE Draw a vertical slice of the 3-D field
 %   Detailed explanation goes here
 
 persistent p_handle

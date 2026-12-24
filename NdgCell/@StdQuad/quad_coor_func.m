@@ -14,7 +14,7 @@
 %> @author li12242, Tianjin University, li12242@tju.edu.cn
 %======================================================================
 function [Nq, rq, sq, tq, wq] = quad_coor_func(obj, N)
-%QUADRATURE_NODE_FUNC Summary of this function goes here
+%QUAD_COOR_FUNC Quadrature nodes and weights of the reference quad
 %   Detailed explanation goes here
 
 np = N+1;

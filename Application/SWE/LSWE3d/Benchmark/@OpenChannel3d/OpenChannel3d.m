@@ -1,5 +1,5 @@
 classdef OpenChannel3d < LSWEAbstract3d
-    %OPENCHANNEL3D Summary of this class goes here
+    %OPENCHANNEL3D Open-channel benchmark of the 3-D SWE
     %   Detailed explanation goes here
     
     properties (Constant)

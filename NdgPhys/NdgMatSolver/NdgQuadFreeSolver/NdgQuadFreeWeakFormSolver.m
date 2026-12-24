@@ -1,5 +1,5 @@
 classdef NdgQuadFreeWeakFormSolver < NdgQuadFreeStrongFormSolver
-    %NDGQUADFREEWEAKFORMSLVER Summary of this class goes here
+    %NDGQUADFREEWEAKFORMSOLVER Quadrature-free solver in weak form
     %   Detailed explanation goes here
     
     properties

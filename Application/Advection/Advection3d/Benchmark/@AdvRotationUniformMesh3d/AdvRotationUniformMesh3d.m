@@ -1,5 +1,5 @@
 classdef AdvRotationUniformMesh3d < AdvAbstractVarFlow3d
-    %ADVROTATIONUNIFORMMESH3D Summary of this class goes here
+    %ADVROTATIONUNIFORMMESH3D Solid-body rotation benchmark on the uniform 3-D mesh
     %   Detailed explanation goes here
     
     properties

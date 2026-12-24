@@ -1,5 +1,5 @@
 function [ eta, u ] = matEvaluateExactSolution( obj, xb, zb, time )
-%MATEVALUATEEXACTSOLUTION Summary of this function goes here
+%MATEVALUATEEXACTSOLUTION Exact solution of the varying-bottom open channel
 %   Detailed explanation goes here
 
 I = sqrt( -1 );

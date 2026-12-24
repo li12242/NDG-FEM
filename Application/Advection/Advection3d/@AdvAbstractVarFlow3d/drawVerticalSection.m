@@ -1,5 +1,5 @@
 function drawVerticalSection( x, y )
-%DRAWVERTICALSECTION Summary of this function goes here
+%DRAWVERTICALSECTION Draw the vertical section of the 3-D field
 %   Detailed explanation goes here
 
 

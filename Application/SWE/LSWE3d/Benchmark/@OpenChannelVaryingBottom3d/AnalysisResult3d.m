@@ -1,5 +1,5 @@
 function AnalysisResult3d( obj )
-%ANALYSISRESULT3D Summary of this function goes here
+%ANALYSISRESULT3D Analyse the 3-D result of the OpenChannelVaryingBottom3d
 %   Detailed explanation goes here
 
 OutstepNum = obj.outputFile.outputStep;

@@ -1,5 +1,5 @@
 classdef TsunamiRunup1d < SWEWD1d
-    %TSUNAMIRUNUP Summary of this class goes here
+    %TSUNAMIRUNUP1D Tsunami runup benchmark (1-D)
     %   Detailed explanation goes here
     
     properties(Constant)

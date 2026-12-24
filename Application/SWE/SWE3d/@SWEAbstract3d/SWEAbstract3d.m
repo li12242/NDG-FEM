@@ -1,5 +1,5 @@
 classdef SWEAbstract3d < handle
-    %SWEABSTRACT3D Summary of this class goes here
+    %SWEABSTRACT3D Abstract solver of the 3-D SWE
     %   Detailed explanation goes here
     
     properties (Abstract, Constant)

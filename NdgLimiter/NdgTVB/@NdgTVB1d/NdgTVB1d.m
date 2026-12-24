@@ -1,5 +1,5 @@
 classdef NdgTVB1d < NdgTVBAbstract
-    %NDGTVB1D Summary of this class goes here
+    %NDGTVB1D TVB slope limiter on the 1-D mesh
     %   Detailed explanation goes here
     
     properties

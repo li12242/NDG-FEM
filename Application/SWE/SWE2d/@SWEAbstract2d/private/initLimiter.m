@@ -1,5 +1,5 @@
 function [ limiterSolver ] = initLimiter( obj )
-%INITLIMITER Summary of this function goes here
+%INITLIMITER Build the limiter solver from the options
 %   Detailed explanation goes here
 
 if obj.option.isKey('SWELimiterType')

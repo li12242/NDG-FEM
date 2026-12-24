@@ -1,5 +1,5 @@
 function [ frictionSolver ] = initFrictionSolver( obj )
-%INITFRICTIONSOLVER Summary of this function goes here
+%INITFRICTIONSOLVER Build the bottom-friction solver from the options
 %   Detailed explanation goes here
 
 if obj.option.isKey('FrictionType') % the option exist

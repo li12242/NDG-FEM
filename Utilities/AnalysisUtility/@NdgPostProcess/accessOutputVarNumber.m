@@ -1,5 +1,5 @@
 function [ Nvar ] = accessOutputVarNumber( obj )
-%ACCESSOUTPUTVARNUMBER Summary of this function goes here
+%ACCESSOUTPUTVARNUMBER Number of variables stored in the output file
 %   Detailed explanation goes here
 
 outputVarNum = zeros( obj.Nmesh, 1 );

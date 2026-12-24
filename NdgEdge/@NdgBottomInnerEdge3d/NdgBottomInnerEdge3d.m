@@ -1,5 +1,5 @@
 classdef NdgBottomInnerEdge3d < handle
-    %NDGHORIZONEDGE3D Summary of this class goes here
+    %NDGBOTTOMINNEREDGE3D Inner edge on the bottom surface of the 3-D mesh
     %   Detailed explanation goes here
     
     properties ( SetAccess = protected )
